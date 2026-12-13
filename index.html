@@ -597,50 +597,62 @@
           </div>
         </div>
 
-        <!-- Text & Arcana Controls RIGHT UNDER THE PREVIEW -->
+        <!-- Frame Styles & Text Controls -->
         <div class="panel">
-          <div class="field-top" style="margin-bottom:6px;">
-            <span class="field-title">Tarot Text & Arcana</span>
+          <div class="field-top" style="margin-bottom:8px;">
+            <span class="field-title">Frame Style & Ratio</span>
             <div class="seg" id="ratioSeg">
-              <button type="button" class="active" data-ratio="portrait">2:3 Tarot</button>
+              <button type="button" class="active" data-ratio="portrait">2:3 Card</button>
               <button type="button" data-ratio="square">1:1 Icon</button>
             </div>
           </div>
 
-          <div class="chip-strip" id="arcanaPresets" style="margin-bottom:8px;">
-            <button type="button" class="tpl-chip active" data-num="XVIII" data-tit="THE MOON">XVIII · The Moon</button>
-            <button type="button" class="tpl-chip" data-num="XIX" data-tit="THE SUN">XIX · The Sun</button>
-            <button type="button" class="tpl-chip" data-num="XVII" data-tit="THE STAR">XVII · The Star</button>
-            <button type="button" class="tpl-chip" data-num="I" data-tit="THE MAGICIAN">I · Magician</button>
-            <button type="button" class="tpl-chip" data-num="XV" data-tit="THE DEVIL">XV · Devil</button>
-            <button type="button" class="tpl-chip" data-num="0" data-tit="THE FOOL">0 · The Fool</button>
-            <button type="button" class="tpl-chip" data-num="XIII" data-tit="DEATH">XIII · Death</button>
-            <button type="button" class="tpl-chip" data-num="VI" data-tit="THE LOVERS">VI · Lovers</button>
+          <span class="sub-label">Aesthetic & Editorial</span>
+          <div class="chip-strip" id="frameStyleStripA" style="margin-bottom:8px;">
+            <button type="button" class="tpl-chip" data-fr="polaroid">📷 Polaroid</button>
+            <button type="button" class="tpl-chip" data-fr="film">🎞 35mm Photoroll</button>
+            <button type="button" class="tpl-chip" data-fr="cyber">⚔ Cybersigilism</button>
+            <button type="button" class="tpl-chip" data-fr="elegant">✧ Elegant Frame</button>
+            <button type="button" class="tpl-chip" data-fr="none">Clean</button>
           </div>
 
-          <div class="grid-3" style="margin-bottom:10px;">
-            <div>
-              <span class="sub-label">Numeral</span>
-              <input id="fNumeral" class="input mono" value="XVIII" placeholder="XVIII" />
-            </div>
-            <div style="grid-column: span 2;">
-              <span class="sub-label">Main Title (e.g. THE MOON)</span>
-              <input id="fTarotTitle" class="input" value="THE MOON" placeholder="THE MOON / SONA NAME" />
-            </div>
-          </div>
-          <div style="margin-bottom:12px;">
-            <span class="sub-label">Subtitle (optional, e.g. character name or epithet)</span>
-            <input id="fTarotSub" class="input" value="" placeholder="e.g. ZEROTH · leave blank to hide" />
-          </div>
-
-          <span class="sub-label">Frame Design</span>
-          <div class="chip-strip" id="frameStyleStrip">
+          <span class="sub-label">Tarot & Mystical</span>
+          <div class="chip-strip" id="frameStyleStripB" style="margin-bottom:10px;">
             <button type="button" class="tpl-chip active" data-fr="baroque">✦ Baroque Ribbon</button>
             <button type="button" class="tpl-chip" data-fr="deco">❖ Art Deco</button>
             <button type="button" class="tpl-chip" data-fr="arcana">☾ Classic Arcana</button>
             <button type="button" class="tpl-chip" data-fr="rope">✧ Mystic Rope</button>
             <button type="button" class="tpl-chip" data-fr="medallion">★ Twin Medallion</button>
-            <button type="button" class="tpl-chip" data-fr="none">Clean</button>
+          </div>
+
+          <!-- Tarot Presets (auto-shown for Tarot styles) -->
+          <div id="tarotPresetsWrap">
+            <span class="sub-label">Quick Tarot Presets</span>
+            <div class="chip-strip" id="arcanaPresets" style="margin-bottom:8px;">
+              <button type="button" class="tpl-chip active" data-num="XVIII" data-tit="THE MOON">XVIII · The Moon</button>
+              <button type="button" class="tpl-chip" data-num="XIX" data-tit="THE SUN">XIX · The Sun</button>
+              <button type="button" class="tpl-chip" data-num="XVII" data-tit="THE STAR">XVII · The Star</button>
+              <button type="button" class="tpl-chip" data-num="I" data-tit="THE MAGICIAN">I · Magician</button>
+              <button type="button" class="tpl-chip" data-num="XV" data-tit="THE DEVIL">XV · Devil</button>
+              <button type="button" class="tpl-chip" data-num="0" data-tit="THE FOOL">0 · The Fool</button>
+              <button type="button" class="tpl-chip" data-num="XIII" data-tit="DEATH">XIII · Death</button>
+              <button type="button" class="tpl-chip" data-num="VI" data-tit="THE LOVERS">VI · Lovers</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div id="numeralFieldWrap">
+              <span class="sub-label" id="numeralLabel">Numeral</span>
+              <input id="fNumeral" class="input mono" value="XVIII" placeholder="XVIII / 01A" />
+            </div>
+            <div id="titleFieldWrap" style="grid-column: span 2;">
+              <span class="sub-label">Title / Caption (leave blank to hide)</span>
+              <input id="fTarotTitle" class="input" value="THE MOON" placeholder="Title, caption, or Sona name..." />
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <span class="sub-label">Subtitle / Date (optional)</span>
+            <input id="fTarotSub" class="input" value="" placeholder="e.g. ZEROTH · Dec 2026 · leave blank to hide" />
           </div>
 
           <span class="sub-label">Decor Overlays</span>
@@ -1038,11 +1050,15 @@
 
       // Viewport geometry per style
       let vx = 0, vy = 0, vw = W, vh = H;
-      if (st === 'baroque')    { vx = 62; vy = 66; vw = W - 124; vh = H - 156; }
-      else if (st === 'deco')  { vx = 86; vy = 86; vw = W - 172; vh = H - 230; }
-      else if (st === 'arcana'){ vx = 52; vy = 96; vw = W - 104; vh = H - 208; }
-      else if (st === 'rope')  { vx = 56; vy = 56; vw = W - 112; vh = H - 112; }
+      if (st === 'baroque')        { vx = 62; vy = 66; vw = W - 124; vh = H - 156; }
+      else if (st === 'deco')      { vx = 86; vy = 86; vw = W - 172; vh = H - 230; }
+      else if (st === 'arcana')    { vx = 52; vy = 96; vw = W - 104; vh = H - 208; }
+      else if (st === 'rope')      { vx = 56; vy = 56; vw = W - 112; vh = H - 112; }
       else if (st === 'medallion') { vx = 112; vy = 54; vw = W - 224; vh = H - 224; }
+      else if (st === 'polaroid')  { vx = 48; vy = 48; vw = W - 96; vh = H - 216; }
+      else if (st === 'film')      { vx = 72; vy = 56; vw = W - 144; vh = H - 112; }
+      else if (st === 'cyber')     { vx = 30; vy = 30; vw = W - 60; vh = H - 60; }
+      else if (st === 'elegant')   { vx = 44; vy = 44; vw = W - 88; vh = H - 88; }
 
       // Clip & Draw Artwork
       ctx.save();
@@ -1332,6 +1348,199 @@
       }
 
       // ===================================================================
+      // 6. POLAROID (Classic Thick Chin + Tactile Inner Frame + Italic Caption)
+      // ===================================================================
+      if (st === 'polaroid') {
+        // Subtle inner frame edge around photo
+        ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(vx, vy, vw, vh);
+
+        // Soft paper divider line on dark matte
+        const isDarkBg = ['#141417', '#151D2E', '#28161C', '#16211B', '#2A203A'].includes(bg);
+        const capCol = isDarkBg ? '#F2EFE9' : '#24221F';
+
+        if (title) {
+          ctx.fillStyle = capCol;
+          ctx.font = 'italic 500 42px "Newsreader", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title, W / 2, vy + vh + (sub ? 86 : 102));
+        }
+        if (sub) {
+          ctx.fillStyle = capCol;
+          ctx.globalAlpha = 0.62;
+          ctx.font = '500 18px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(sub.toUpperCase(), W / 2, vy + vh + 126);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // ===================================================================
+      // 7. 35MM PHOTOROLL (Authentic Film Rebate, Sprocket Holes & Edge Marks)
+      // ===================================================================
+      if (st === 'film') {
+        // Ensure dark film rebate bars on sides & top/bottom
+        ctx.fillStyle = '#111114';
+        ctx.fillRect(0, 0, vx, H);
+        ctx.fillRect(vx + vw, 0, W - (vx + vw), H);
+        ctx.fillRect(0, 0, W, vy);
+        ctx.fillRect(0, vy + vh, W, H - (vy + vh));
+
+        // Sprocket holes (rounded rectangles down left & right)
+        ctx.fillStyle = bg === '#141417' ? '#26262B' : bg;
+        ctx.globalAlpha = 0.88;
+        const holeW = 28, holeH = 38, gap = 64;
+        for (let hy = 28; hy < H - 30; hy += gap) {
+          ctx.beginPath(); ctx.roundRect(22, hy, holeW, holeH, 6); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(W - 22 - holeW, hy, holeW, holeH, 6); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Crisp hairline around photo aperture
+        ctx.strokeStyle = ink;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(vx, vy, vw, vh);
+        ctx.globalAlpha = 1;
+
+        // Film stock edge markings
+        ctx.fillStyle = ink;
+        ctx.font = '600 16px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`KODAK 400TX   ▶ ${num || '18A'}`, vx, 36);
+        ctx.textAlign = 'right';
+        ctx.fillText(sub ? sub.toUpperCase() : '35MM', vx + vw, 36);
+
+        if (title) {
+          ctx.textAlign = 'left';
+          ctx.fillText(title.toUpperCase(), vx, H - 20);
+        }
+        ctx.textAlign = 'right';
+        ctx.fillText(`▲ ${num || '18A'}`, vx + vw, H - 20);
+      }
+
+      // ===================================================================
+      // 8. CYBERSIGILISM (Sharp Chrome Thorn Filigree & Gothic Cross-Stars)
+      // ===================================================================
+      if (st === 'cyber') {
+        ctx.strokeStyle = ink;
+        ctx.fillStyle = ink;
+
+        // Hairline outer & inner chrome rails
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(vx, vy, vw, vh);
+        ctx.globalAlpha = 1;
+
+        // Sweeping sharp cybersigil thorn clusters in all 4 corners
+        [[vx, vy, 1, 1], [vx + vw, vy, -1, 1], [vx, vy + vh, 1, -1], [vx + vw, vy + vh, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(sx, sy);
+
+          // Primary spiked thorn sweep along top & side
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-4, 150);
+          ctx.bezierCurveTo(6, 75, 10, 26, 26, 26);
+          ctx.bezierCurveTo(26, 10, 75, 6, 150, -4);
+          ctx.stroke();
+
+          // Secondary inner tendril curving inward + sharp barb
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(14, 104);
+          ctx.quadraticCurveTo(28, 42, 62, 62);
+          ctx.quadraticCurveTo(42, 28, 104, 14);
+          ctx.stroke();
+
+          // Diagonal cyber needle piercing corner
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-8, -8);
+          ctx.lineTo(74, 74);
+          ctx.stroke();
+
+          // Sharp needle star at intersection
+          drawStar4(34, 34, 14);
+          drawStar4(74, 74, 7);
+          ctx.restore();
+        });
+
+        // Top & bottom center gothic needle sigil
+        [vy, vy + vh].forEach((my, idx) => {
+          const dir = idx === 0 ? 1 : -1;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(W/2 - 90, my);
+          ctx.quadraticCurveTo(W/2 - 22, my + 12 * dir, W/2, my + 24 * dir);
+          ctx.quadraticCurveTo(W/2 + 22, my + 12 * dir, W/2 + 90, my);
+          ctx.stroke();
+          drawStar4(W/2, my + 12 * dir, 12);
+        });
+
+        // Optional sleek translucent title pill at bottom
+        if (title) {
+          const tw = Math.min(vw - 120, Math.max(220, title.length * 20 + 64));
+          ctx.fillStyle = 'rgba(12, 12, 16, 0.72)';
+          ctx.beginPath(); ctx.roundRect(W/2 - tw/2, vy + vh - 68, tw, 40, 20); ctx.fill();
+          ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = ink;
+          ctx.font = '600 18px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title.toUpperCase().split('').join(' '), W/2, vy + vh - 42);
+        }
+      }
+
+      // ===================================================================
+      // 9. ELEGANT EDITORIAL FRAME (Refined Double Hairline + Diamond Plaque)
+      // ===================================================================
+      if (st === 'elegant') {
+        ctx.strokeStyle = ink;
+        ctx.fillStyle = ink;
+
+        // Crisp double museum frame
+        ctx.lineWidth = 2.5; ctx.strokeRect(vx, vy, vw, vh);
+        ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.strokeRect(vx - 14, vy - 14, vw + 28, vh + 28); ctx.globalAlpha = 1;
+
+        // Delicate corner squares + filigree lines
+        [[vx, vy, 1, 1], [vx + vw, vy, -1, 1], [vx, vy + vh, 1, -1], [vx + vw, vy + vh, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+          ctx.save(); ctx.translate(cx, cy); ctx.scale(sx, sy);
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-14, -14, 14, 14);
+          ctx.beginPath(); ctx.arc(-7, -7, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+
+        // Midpoint tiny diamonds
+        [[W/2, vy - 14], [W/2, vy + vh + 14], [vx - 14, H/2], [vx + vw + 14, H/2]].forEach(([dx, dy]) => {
+          ctx.beginPath(); ctx.moveTo(dx, dy - 7); ctx.lineTo(dx + 6, dy); ctx.lineTo(dx, dy + 7); ctx.lineTo(dx - 6, dy); ctx.closePath(); ctx.fill();
+        });
+
+        // Minimal bottom editorial plaque
+        if (title) {
+          const pw = Math.min(vw - 80, Math.max(250, title.length * 18 + 80));
+          const ph = sub ? 64 : 44;
+          const py = vy + vh - ph / 2;
+          ctx.fillStyle = bg;
+          ctx.fillRect(W/2 - pw/2, py, pw, ph);
+          ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
+          ctx.strokeRect(W/2 - pw/2, py, pw, ph);
+
+          ctx.fillStyle = ink; ctx.textAlign = 'center';
+          ctx.font = '600 22px "Newsreader", Georgia, serif';
+          ctx.fillText(title, W/2, py + (sub ? 30 : 29));
+          if (sub) {
+            ctx.globalAlpha = 0.72;
+            ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(sub.toUpperCase().split('').join(' '), W/2, py + 50);
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+
+      // ===================================================================
       // OPTIONAL DECOR OVERLAYS
       // ===================================================================
       if (dec.stars && st !== 'none') {
@@ -1361,10 +1570,24 @@
       $('fTarotTitle').value = b.dataset.tit;
       drawFrame();
     }));
-    document.querySelectorAll('#frameStyleStrip .tpl-chip').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#frameStyleStrip .tpl-chip').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); frameState.style = b.dataset.fr; drawFrame();
+    const TAROT_STYLES = new Set(['baroque', 'deco', 'arcana', 'rope', 'medallion']);
+    function syncFrameContextUI() {
+      const isTarot = TAROT_STYLES.has(frameState.style);
+      const isFilm = frameState.style === 'film';
+      $('tarotPresetsWrap').classList.toggle('hidden', !isTarot);
+      $('numeralFieldWrap').classList.toggle('hidden', !(isTarot || isFilm));
+      $('titleFieldWrap').style.gridColumn = (isTarot || isFilm) ? 'span 2' : 'span 3';
+      $('numeralLabel').textContent = isFilm ? 'Frame #' : 'Numeral';
+    }
+    const allFrameBtns = document.querySelectorAll('#frameStyleStripA .tpl-chip, #frameStyleStripB .tpl-chip');
+    allFrameBtns.forEach(b => b.addEventListener('click', () => {
+      allFrameBtns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      frameState.style = b.dataset.fr;
+      syncFrameContextUI();
+      drawFrame();
     }));
+    syncFrameContextUI();
     document.querySelectorAll('#decorStrip .tpl-chip').forEach(b => b.addEventListener('click', () => {
       b.classList.toggle('active'); frameState.decor[b.dataset.dec] = b.classList.contains('active'); drawFrame();
     }));
