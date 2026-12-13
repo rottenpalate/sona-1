@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Sona Studio · Persona, Lorebook & Frame Editor</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('sona_v1_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #111112;
+      --surface: #18181A;
+      --surface-2: #121214;
+      --surface-3: #222225;
+      --pill-active: #E8E3D9;
+      --pill-active-ink: #141416;
+      --ink: #F2EFE9;
+      --ink-2: #9B9890;
+      --ink-3: #686660;
+      --line: rgba(255, 255, 255, 0.075);
+      --line-2: rgba(255, 255, 255, 0.14);
+      --accent: #D7C8AE;
+      --blue: #7AB3F0;
+      --blue-bg: rgba(122, 179, 240, 0.13);
+      --ok: #78C29B;
+      --ok-bg: rgba(120, 194, 155, 0.12);
+      --warn: #E2B86B;
+      --warn-bg: rgba(226, 184, 107, 0.12);
+      --danger: #E07A72;
+      --danger-bg: rgba(224, 122, 114, 0.12);
+      --r-xl: 18px;
+      --r-lg: 14px;
+      --r-md: 11px;
+      --r-sm: 8px;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: 'Newsreader', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      color-scheme: dark;
+    }
+
+    [data-theme="light"] {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --surface-2: #FAF9F6;
+      --surface-3: #EFECE5;
+      --pill-active: #1A1A1C;
+      --pill-active-ink: #F7F5F0;
+      --ink: #19191B;
+      --ink-2: #686660;
+      --ink-3: #9A978F;
+      --line: rgba(25, 25, 27, 0.08);
+      --line-2: rgba(25, 25, 27, 0.16);
+      --accent: #8C7352;
+      --blue: #2266B3;
+      --blue-bg: rgba(34, 102, 179, 0.10);
+      --ok: #26734D;
+      --ok-bg: rgba(38, 115, 77, 0.10);
+      --warn: #A16A17;
+      --warn-bg: rgba(161, 106, 23, 0.10);
+      --danger: #C24940;
+      --danger-bg: rgba(194, 73, 64, 0.10);
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 54px;
+    }
+
+    .app { max-width: 600px; margin: 0 auto; }
+
+    /* Sticky Header */
+    .header-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px 9px;
+    }
+
+    .sona-mini { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+
+    .avatar-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      border: 1px solid var(--line-2);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--ink-2);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .avatar-ring img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .avatar-ring.has-img img { display: block; }
+    .avatar-ring.has-img span { display: none; }
+
+    .sona-meta { min-width: 0; flex: 1; }
+    .hdr-name-in {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.15;
+      outline: none;
+      padding: 1px 0;
+    }
+    .hdr-name-in::placeholder { color: var(--ink-2); opacity: 0.7; }
+
+    .hdr-sub-row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-2); }
+    .hdr-pro-in {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      outline: none;
+      width: 78px;
+    }
+    .hdr-pro-in:focus { color: var(--ink); }
+    .hdr-pro-in::placeholder { color: var(--ink-3); }
+    .tok-dot { font-family: var(--mono); font-size: 10.5px; color: var(--accent); white-space: nowrap; }
+
+    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      height: 31px;
+      padding: 0 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .icon-btn.primary { background: var(--pill-active); color: var(--pill-active-ink); border-color: transparent; }
+
+    /* 4-Tab Bar */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      padding: 4px 12px 10px;
+    }
+    .tab-pill {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .tab-pill.active { background: var(--pill-active); color: var(--pill-active-ink); border-color: transparent; }
+
+    .content { padding: 15px 14px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Panels, Stats, Controls */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-cell { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 9px 6px; text-align: center; }
+    .stat-cell strong { display: block; font-family: var(--mono); font-size: 15px; color: var(--ink); }
+    .stat-cell span { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+
+    .field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .field-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .field-hint { font-size: 12px; color: var(--ink-3); margin-bottom: 8px; line-height: 1.4; }
+    .sub-label { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+
+    .editor-box { position: relative; }
+    .textarea, .input, .select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 11px 13px;
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.58;
+      outline: none;
+    }
+    .input, .select {
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 9px 11px;
+      border-radius: var(--r-md);
+    }
+    .textarea.sans { font-family: var(--sans); font-size: 13px; }
+    .textarea.mono, .input.mono { font-family: var(--mono); font-size: 12px; }
+    .textarea { min-height: 180px; resize: vertical; padding-right: 38px; }
+    .textarea:focus, .input:focus, .select:focus { border-color: var(--line-2); background: var(--surface); }
+
+    .expand-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      color: var(--ink-2);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .seg button.active { background: var(--pill-active); color: var(--pill-active-ink); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn {
+      border: 1px solid var(--line-2);
+      background: var(--surface-3);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn.primary { background: var(--pill-active); color: var(--pill-active-ink); border-color: transparent; }
+    .btn.danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+    .btn.sm { padding: 4px 10px; font-size: 11px; }
+    .btn.xs { padding: 3px 7px; font-size: 11px; border-radius: 7px; }
+
+    /* Template Strip */
+    .chip-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      margin-bottom: 10px;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .tpl-chip {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tpl-chip:hover, .tpl-chip.active { border-color: var(--accent); color: var(--ink); background: var(--surface-3); }
+
+    /* Markdown Preview Box */
+    .md-preview {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 14px 15px;
+      min-height: 180px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+    .md-preview h1, .md-preview h2, .md-preview h3 { font-family: var(--serif); margin: 0.6em 0 0.25em; color: var(--ink); }
+    .md-preview h1:first-child, .md-preview h2:first-child, .md-preview h3:first-child { margin-top: 0; }
+    .md-preview p { margin-bottom: 0.6em; }
+    .md-preview ul, .md-preview ol { margin: 0.3em 0 0.7em 1.3em; }
+    .md-preview li { margin-bottom: 0.2em; }
+    .md-preview blockquote { border-left: 2.5px solid var(--accent); padding-left: 10px; color: var(--ink-2); margin: 0.5em 0; font-style: italic; }
+    .md-preview code { font-family: var(--mono); font-size: 12px; background: var(--surface-3); padding: 1px 5px; border-radius: 5px; }
+    .md-preview hr { border: none; border-top: 1px solid var(--line-2); margin: 0.8em 0; }
+
+    /* Live Sona Health Feedback */
+    .health-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .h-row { font-size: 12px; padding: 7px 10px; border-radius: var(--r-sm); line-height: 1.45; }
+    .h-row.ok { background: var(--ok-bg); color: var(--ok); }
+    .h-row.warn { background: var(--warn-bg); color: var(--warn); }
+    .h-row.info { background: var(--blue-bg); color: var(--blue); }
+
+    /* =====================================================================
+       AVATAR FRAME DECOR STUDIO
+       ===================================================================== */
+    .canvas-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    #frameCanvas {
+      max-width: 280px;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      background: #141416;
+    }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      outline: 1px solid var(--line-2);
+    }
+    .swatch.active { border-color: var(--ink); transform: scale(1.1); }
+    .range-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    /* =====================================================================
+       LOREBOOK TAB (BLUE = CONSTANT, GREEN = KEYWORD, + @yhul CREDIT)
+       ===================================================================== */
+    .credit-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.48;
+      margin-bottom: 10px;
+    }
+    .credit-banner strong { color: var(--ink); }
+
+    details.lb-entry {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 12px 13px;
+      margin-bottom: 10px;
+    }
+    details.lb-entry.is-blue { border-left: 3px solid var(--blue); }
+    details.lb-entry.is-green { border-left: 3px solid var(--ok); }
+    details.lb-entry.is-off { opacity: 0.62; border-left: 3px solid var(--ink-3); }
+    details.lb-entry > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    details.lb-entry > summary::-webkit-details-marker { display: none; }
+    .lb-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .lb-dot.blue { background: var(--blue); }
+    .lb-dot.green { background: var(--ok); }
+    .lb-dot.off { background: var(--ink-3); }
+    .lb-sum-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .lb-sum-title { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-sum-sub { font-size: 10.5px; color: var(--ink-2); font-family: var(--mono); margin-top: 1px; }
+    .lb-sum-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .lb-body { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); }
+
+    details.lb-sec {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+    details.lb-sec > summary { list-style: none; cursor: pointer; font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; }
+    details.lb-sec > summary::-webkit-details-marker { display: none; }
+    .lb-sec-body { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; color: var(--ink-2); }
+    .check-grid label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    /* Tips / Guide Cards */
+    .tip-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 14px 15px;
+      margin-bottom: 11px;
+    }
+    .tip-card h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .tip-card p, .tip-card li { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+    .tip-card ul { margin: 6px 0 0 16px; }
+    .tip-card li { margin-bottom: 4px; }
+    .vs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .vs-box { padding: 9px 10px; border-radius: var(--r-md); font-size: 12px; line-height: 1.45; }
+    .vs-box.bad { background: var(--danger-bg); color: var(--danger); }
+    .vs-box.good { background: var(--ok-bg); color: var(--ok); }
+
+    /* Dropdown & Modal */
+    .menu-wrap { position: relative; }
+    .dropdown {
+      position: absolute;
+      right: 0;
+      top: 36px;
+      width: 188px;
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+      display: none;
+      z-index: 60;
+    }
+    .dropdown.open { display: block; }
+    .dropdown button {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dropdown button:hover { background: var(--surface-3); }
+    .dropdown hr { border: none; border-top: 1px solid var(--line); margin: 5px 0; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: color-mix(in srgb, var(--bg) 97%, transparent);
+      backdrop-filter: blur(12px);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      padding: 14px 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .modal-ta {
+      flex: 1;
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.65;
+      outline: none;
+      resize: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--pill-active);
+      color: var(--pill-active-ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 95;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none; }
+    @media (max-width: 390px) { .vs-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast">Done</div>
+  <input type="file" id="avatarFile" class="hidden" accept="image/*" />
+  <input type="file" id="importLoreFile" class="hidden" accept=".json,application/json" />
+  <input type="file" id="importSonaFile" class="hidden" accept=".json,application/json" />
+
+  <!-- Fullscreen Focus Modal -->
+  <div class="modal-bg" id="focusModal">
+    <div class="modal-head">
+      <div>
+        <strong id="focusTitle" style="font-size:14px;">Edit</strong>
+        <span id="focusTok" style="font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-left:8px;">0 tok</span>
+      </div>
+      <button type="button" class="btn primary sm" id="closeFocusBtn">Done</button>
+    </div>
+    <textarea class="modal-ta" id="focusTa"></textarea>
+  </div>
+
+  <div class="app">
+    <div class="header-wrap">
+      <header class="header-top">
+        <div class="sona-mini">
+          <div class="avatar-ring" id="avatarBtn" title="Tap to set Sona Picture">
+            <img id="hdrAvatarImg" alt="Sona Avatar" />
+            <span>+Pic</span>
+          </div>
+          <div class="sona-meta">
+            <input id="hdrNameIn" class="hdr-name-in" placeholder="Untitled Sona" />
+            <div class="hdr-sub-row">
+              <input id="hdrProIn" class="hdr-pro-in" placeholder="she/her" />
+              <span>·</span>
+              <span class="tok-dot" id="hdrTok">0 tok</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hdr-actions">
+          <button type="button" class="icon-btn" id="btnCopySona">Copy</button>
+          <div class="menu-wrap">
+            <button type="button" class="icon-btn primary" id="btnExportMenu">Export ▾</button>
+            <div class="dropdown" id="exportDropdown">
+              <button type="button" id="doCopyMd"><span>Copy Sona Text</span><span style="opacity:0.5;font-size:10px;">MD</span></button>
+              <button type="button" id="doExportSonaJson"><span>Export Sona JSON</span><span style="opacity:0.5;font-size:10px;">.json</span></button>
+              <button type="button" id="doImportSona"><span>Import Sona JSON</span><span style="opacity:0.5;font-size:10px;">📂</span></button>
+              <hr />
+              <button type="button" id="doExportAvatar"><span>Export Framed Avatar</span><span style="opacity:0.5;font-size:10px;">PNG</span></button>
+              <button type="button" id="doExportLore"><span>Export Sona Lorebook</span><span style="opacity:0.5;font-size:10px;">.json</span></button>
+              <hr />
+              <button type="button" id="doToggleTheme"><span>Switch Theme</span><span id="themeIcon">☀</span></button>
+              <button type="button" id="doReset" style="color:var(--danger);"><span>Reset All</span><span>↺</span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tab-bar">
+        <button type="button" class="tab-pill active" data-view="sona">Sona</button>
+        <button type="button" class="tab-pill" data-view="frame">Frame</button>
+        <button type="button" class="tab-pill" data-view="lorebook">Lorebook</button>
+        <button type="button" class="tab-pill" data-view="guide">Tips</button>
+      </nav>
+    </div>
+
+    <div class="content">
+      <!-- ============================================================ -->
+      <!-- TAB 1: SONA BUILDER + TEMPLATES + MARKDOWN LIVE PREVIEW      -->
+      <!-- ============================================================ -->
+      <main class="view active" id="view-sona">
+        <div class="stat-grid">
+          <div class="stat-cell"><strong id="stSonaTok">0</strong><span>Sona Tok</span></div>
+          <div class="stat-cell"><strong id="stBlueTok">0</strong><span>Always-On LB</span></div>
+          <div class="stat-cell"><strong id="stTotalTok">0</strong><span>Total Est.</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="field-top" style="margin-bottom:6px;">
+            <span class="field-title">Starter Templates</span>
+            <span style="font-size:11px;color:var(--ink-3);">Tap to fill</span>
+          </div>
+          <div class="chip-strip" id="tplStrip">
+            <button type="button" class="tpl-chip" data-tpl="minimal">✦ Minimal (Light)</button>
+            <button type="button" class="tpl-chip" data-tpl="modern">Modern / Slice-of-Life</button>
+            <button type="button" class="tpl-chip" data-tpl="fantasy">Fantasy / Action OC</button>
+            <button type="button" class="tpl-chip" data-tpl="compact">Ultra-Compact</button>
+            <button type="button" class="tpl-chip" data-tpl="blank">Blank</button>
+          </div>
+
+          <div class="field-top" style="margin-top:8px;">
+            <span class="field-title">Persona Description</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-family:var(--mono);font-size:11px;color:var(--ink-2);" id="descTok"># 0 tok</span>
+              <div class="seg" id="mdModeSeg">
+                <button type="button" class="active" data-md="write">Write</button>
+                <button type="button" class="grab" data-md="preview">Preview</button>
+              </div>
+            </div>
+          </div>
+          <div class="field-hint">Supports Markdown (**bold**, *italic*, headings, lists, quotes). Keep it focused on what bots can actually see & react to!</div>
+
+          <div id="mdWriteWrap" class="editor-box">
+            <textarea id="fSonaDesc" class="textarea" placeholder="Pick a template above or start writing your persona..."></textarea>
+            <button type="button" class="expand-btn" id="expSonaBtn" title="Fullscreen">⤢</button>
+          </div>
+          <div id="mdPreviewWrap" class="md-preview hidden"></div>
+
+          <!-- Live Smart Recommendations -->
+          <div class="health-list" id="sonaHealth"></div>
+        </div>
+      </main>
+
+      <!-- ============================================================ -->
+      <!-- TAB 2: AVATAR FRAME DECOR STUDIO (LUMIVERSE & SILLYTAVERN)   -->
+      <!-- ============================================================ -->
+      <main class="view" id="view-frame">
+        <div class="canvas-stage">
+          <canvas id="frameCanvas" width="600" height="600"></canvas>
+          <div class="btn-row">
+            <button type="button" class="btn sm primary" id="btnPickImg">📷 Upload Picture</button>
+            <button type="button" class="btn sm" id="btnDownloadFrame">⬇ Export Framed PNG</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="field-top" style="margin-bottom:8px;">
+            <span class="field-title">Aspect Ratio</span>
+            <div class="seg" id="ratioSeg">
+              <button type="button" class="active" data-ratio="square">1:1 (Lumi / Icon)</button>
+              <button type="button" data-ratio="portrait">2:3 (ST Card)</button>
+            </div>
+          </div>
+
+          <span class="sub-label" style="margin-top:10px;">Frame Style</span>
+          <div class="chip-strip" id="frameStyleStrip">
+            <button type="button" class="tpl-chip active" data-fr="none">Clean</button>
+            <button type="button" class="tpl-chip" data-fr="editorial">Editorial Line</button>
+            <button type="button" class="tpl-chip" data-fr="ornate">Corner Filigree</button>
+            <button type="button" class="tpl-chip" data-fr="polaroid">Polaroid</button>
+            <button type="button" class="tpl-chip" data-fr="film">35mm Film</button>
+            <button type="button" class="tpl-chip" data-fr="sparkle">Botanical Stars</button>
+            <button type="button" class="tpl-chip" data-fr="cyber">Silver Sigil</button>
+            <button type="button" class="tpl-chip" data-fr="vignette">Soft Rim</button>
+          </div>
+
+          <span class="sub-label" style="margin-top:8px;">Frame Accent Color</span>
+          <div class="swatch-row" id="swatchRow">
+            <button type="button" class="swatch active" data-col="#D7C8AE" style="background:#D7C8AE" title="Warm Gold"></button>
+            <button type="button" class="swatch" data-col="#F4F1EA" style="background:#F4F1EA" title="Alabaster"></button>
+            <button type="button" class="swatch" data-col="#C9D1D9" style="background:#C9D1D9" title="Chrome Silver"></button>
+            <button type="button" class="swatch" data-col="#18181A" style="background:#18181A" title="Obsidian"></button>
+            <button type="button" class="swatch" data-col="#C8524B" style="background:#C8524B" title="Crimson"></button>
+            <button type="button" class="swatch" data-col="#78A88C" style="background:#78A88C" title="Sage"></button>
+            <button type="button" class="swatch" data-col="#6898D6" style="background:#6898D6" title="Cobalt"></button>
+          </div>
+
+          <div class="range-row">
+            <div>
+              <span class="sub-label">Zoom (<span id="zoomVal">100%</span>)</span>
+              <input type="range" id="rZoom" min="100" max="220" value="100" />
+            </div>
+            <div>
+              <span class="sub-label">Vertical Shift</span>
+              <input type="range" id="rOffsetY" min="-50" max="50" value="0" />
+            </div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <span class="sub-label">Optional Caption (for Polaroid / Editorial)</span>
+            <input id="fCaption" class="input" placeholder="Leave blank to use Sona Name..." />
+          </div>
+        </div>
+      </main>
+
+      <!-- ============================================================ -->
+      <!-- TAB 3: SONA LOREBOOK (@yhul TEMPLATE + CUSTOM EDITOR)        -->
+      <!-- ============================================================ -->
+      <main class="view" id="view-lorebook">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <strong style="font-size:14px;">Sona Lorebook</strong>
+              <div style="font-size:11.5px;color:var(--ink-2);" id="lbSummary">0 entries · 0 blue · 0 green · ~0 tok</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn sm primary" id="btnLoadYhul">★ @yhul Template</button>
+              <button type="button" class="btn sm" id="btnAttachLb">Attach .json</button>
+            </div>
+          </div>
+
+          <div class="credit-banner">
+            <strong>Simple Sona / Chat Lorebook Template</strong> credited to <strong>@yhul</strong> — uses a clean 2-color system: <span style="color:var(--blue);font-weight:600;">Blue (Always On)</span> for your live NOW tracker, and <span style="color:var(--ok);font-weight:600;">Green (Keyword)</span> for People, Places & Chapters. Or build your own from scratch!
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn sm" id="btnNewLbEntry">+ Add Entry</button>
+            <button type="button" class="btn sm" id="btnExportLb">⬇ Export .json</button>
+            <button type="button" class="btn sm danger" id="btnClearLb">Clear All</button>
+          </div>
+        </div>
+
+        <div id="lbList"></div>
+      </main>
+
+      <!-- ============================================================ -->
+      <!-- TAB 4: SONA WRITING TIPS & BEST PRACTICES                    -->
+      <!-- ============================================================ -->
+      <main class="view" id="view-guide">
+        <div class="tip-card">
+          <h3>1. Sweet Spot: 150–450 Tokens</h3>
+          <p>Your Persona is sent on <strong>every single message</strong>. Keeping it concise leaves room for chat memory and prevents the AI from forgetting details or blurring your traits.</p>
+          <div class="vs-row">
+            <div class="vs-box bad"><strong>✕ Too heavy:</strong> 1,200 tokens of childhood history, family tree, and every item in their closet.</div>
+            <div class="vs-box good"><strong>✓ Smart split:</strong> Put appearance, vibe & immediate facts in Sona; move NPCs, backstory & chapter notes into the <strong>Lorebook</strong>.</div>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <h3>2. Write Observable Details, Not Just Labels</h3>
+          <p>Bots react much better to sensory and behavioral cues than generic adjectives.</p>
+          <div class="vs-row">
+            <div class="vs-box bad"><strong>✕ Vague:</strong> "Very shy, smart, mysterious, kind, has a dark past."</div>
+            <div class="vs-box good"><strong>✓ Concrete:</strong> "Fidgets with silver rings when lying; speaks quietly but holds eye contact; smells faintly of cedar and rain."</div>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <h3>3. Never Control {{char}}'s Feelings</h3>
+          <p>Don't write <em>"Everyone instantly falls in love with {{user}}"</em> or <em>"{{char}} is secretly obsessed with them"</em> inside your Sona — it hijacks the bot's personality and ruins slow-burn pacing. Let the relationship develop in chat (or track it in a Person lorebook entry!).</p>
+        </div>
+
+        <div class="tip-card">
+          <h3>4. Clear Formatting & Pronouns</h3>
+          <ul>
+            <li>Always state <strong>Name, Age (Adult), and Pronouns</strong> in the first two lines so the bot never misgenders your sona.</li>
+            <li>Use short bullet points or clean Markdown headers — LLMs parse structured lists far more accurately than walls of prose.</li>
+            <li>Use <strong>3rd-person</strong> (e.g. <em>"Has dark wavy hair"</em>) rather than <em>"I have..."</em> so the model doesn't confuse whose perspective is speaking.</li>
+          </ul>
+        </div>
+
+        <div class="tip-card">
+          <h3>5. Sona Lorebook Golden Rules</h3>
+          <ul>
+            <li><strong>Don't use your own Sona's name as a keyword</strong> — it appears in almost every message, so the entry will stay stuck ON forever.</li>
+            <li>Keep your <strong>★ NOW (Blue)</strong> entry short and <strong>overwrite</strong> old events instead of stacking them endlessly.</li>
+            <li>Use the <strong>Duplicate (❐)</strong> button on @yhul's <code>COPY ME</code> templates whenever a new NPC, location, or chapter arc shows up.</li>
+          </ul>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EMBEDDED @yhul SIMPLE SONA / CHAT LOREBOOK TEMPLATE
+    // =========================================================================
+    const YHUL_TEMPLATE = {"entries": {"0": {"uid": 0, "key": [], "keysecondary": [], "comment": "★ NOW — always on (blue)", "content": "━━ RIGHT NOW ━━\nCondition: <injuries, curses, exhaustion — anything still affecting {{user}}>\nNot saying (background): <at most one or two things {{user}} is keeping quiet, and from whom>\nDon't forget: <the one thing the bot keeps getting wrong>\n\n━━ THIS CHAPTER ━━\n1. <Full Name> did <what>; <what happened as a result>.\n2. <Full Name> did <what>; <what happened as a result>.\n3. \n\n━━ STILL OPEN (background threads: they can wait, drift, or go dormant; never force them into a scene) ━━\n- <a promise, threat, or question nobody has answered yet>\n- <another one — keep this list to two or three>\n\nEverything above is background context. Characters don't need to act on, mention, or resolve any of it in a given reply.", "constant": true, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 100, "position": 4, "disable": false, "excludeRecursion": true, "preventRecursion": true, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 2, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": null, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "1": {"uid": 1, "key": ["<chapter name>", "<a place only this chapter used>", "<a thing only this chapter used>"], "keysecondary": [], "comment": "Chapter 1 — <name it>", "content": "WHAT HAPPENED\n1. <Full Name> did <what>; <result>.\n2. <Full Name> did <what>; <result>.\n3. <Full Name> did <what>; <result>.\n\nWHAT IT CHANGED\n- <something about the world or the cast that is now permanently different>\n- <something from this chapter that could still come back later>", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 11, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "2": {"uid": 2, "key": ["<chapter name>"], "keysecondary": [], "comment": "Chapter — COPY ME (turn on when used)", "content": "WHAT HAPPENED\n1. \n2. \n3. \n\nWHAT IT CHANGED\n- \n- ", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 10, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "3": {"uid": 3, "key": ["<Full Name>", "<first name>", "<last name>", "<nickname>"], "keysecondary": [], "comment": "Person — <Name>", "content": "Feels about {{user}}: <one line — warm, wary, obsessed, furious, whatever it is now>\nBetween them: <the current state of the relationship, and the last big moment in it>\nHasn't said (background): <one thing this person feels or wants but hasn't admitted out loud — it can stay unsaid>\nNow knows: <what they learned during this story that they didn't know before>\nStill doesn't know: <what is being kept from them>\nOwes / is owed: <promises, debts, threats>\nRight now: <injured, missing, elsewhere — only if it matters>\n\nDon't retcon what has happened between them. Feelings can still warm, cool, or stall naturally from here.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "4": {"uid": 4, "key": ["<Full Name>"], "keysecondary": [], "comment": "Person — COPY ME (turn on when used)", "content": "Feels about {{user}}: \nBetween them: \nHasn't said (background): \nNow knows: \nStill doesn't know: \nOwes / is owed: \nRight now: \n\nDon't retcon what has happened between them. Feelings can still warm, cool, or stall naturally from here.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "5": {"uid": 5, "key": ["<Place Name>", "<something inside it people mention>", "<what characters call it casually>"], "keysecondary": [], "comment": "Place — <Name>", "content": "Looks and feels like: <2-3 details the bot should keep reusing so it stops re-describing the place differently>\nUsually here: <who you normally run into>\nRules: <what you can't do here, or what's dangerous about it>\nChanged: <damage, new occupants, anything the story altered>", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "6": {"uid": 6, "key": ["<Place Name>"], "keysecondary": [], "comment": "Place — COPY ME (turn on when used)", "content": "Looks and feels like: \nUsually here: \nRules: \nChanged: ", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "7": {"uid": 7, "key": [], "keysecondary": [], "comment": "☆ READ ME FIRST — delete when done (@yhul)", "content": "HOW TO USE THIS BOOK (Template by @yhul)\n\nThere are only two kinds of entry.\n\nBLUE (always on) — just the NOW entry. The bot sees it every single message. Keep it short. Overwrite it, never add to the bottom.\n\nGREEN (keyword) — everything else. The bot only sees it when one of its keywords shows up in the chat. Free until it triggers.\n\nSETTING UP\n1. Fill in NOW. Leave any line blank if it doesn't apply.\n2. Make one Person entry for each character who keeps showing up.\n3. Make one Place entry for each location you keep returning to.\n4. Chapters come later — you won't need one until your first big story beat wraps up.\nTo make a new one: tap Duplicate on a COPY ME entry, then turn it ON.\n\nKEYWORDS\nGOOD: names, nicknames, titles, place names, named objects.\nBAD: anything under 4 letters, and plain words like letter, tower, king, door, dress, forest.\nDon't use your own persona name as a key — it's in almost every message, so the entry would never turn off.\n\nKEEP IT CALM\nSecrets and open threads are background, not a to-do list. Keep \"Not saying\" to 1-2 lines and STILL OPEN to 2-3.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 1, "position": 0, "disable": true, "excludeRecursion": true, "preventRecursion": true, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": null, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}}};
+
+    const SONA_TEMPLATES = {
+      minimal: `**Name:** <Name> (<Age>, <Pronouns>)\n**Role:** <Occupation or role in this world>\n\n**Appearance**\n- Build & height: <e.g. 165cm, slim build>\n- Hair & eyes: <color, length, style>\n- Signature details: <scars, glasses, jewelry, scent>\n- Typical outfit: <2-3 visual cues>\n\n**Vibe & Mannerisms**\n- <How they speak or carry themselves>\n- <A subtle nervous habit or tell>\n- <What people notice first about them>`,
+
+      modern: `### <Full Name>\n- **Age / Pronouns:** <24> · <she/her>\n- **Occupation:** <e.g. Night-shift nurse, graduate student, barista>\n\n**Appearance**\n- <Height, build, hair, eye color>\n- <Usual style: oversized knit, silver rings, canvas tote>\n- <Noticeable detail: faint scar on knuckle, always smells like clean soap>\n\n**Demeanor & Speech**\n- <Dry humor, blunt when tired, observant>\n- <Voice tone & habits: taps pen when thinking, avoids small talk>\n\n**Current Context**\n- <1-2 lines on what they're doing right now — keep backstory in Lorebook>`,
+
+      fantasy: `### <Full Name / Alias>\n- **Race / Age / Pronouns:** <Human / Elf / etc.> · <Adult> · <they/them>\n- **Class / Role:** <e.g. Apothecary, wandering swordsmith, courier>\n\n**Appearance**\n- <Height, build, skin, hair & eyes>\n- <Gear & attire: weathered cloak, leather bracers, satchel of herbs>\n- <Distinctive mark or aura>\n\n**Abilities & Limits**\n- **Strength:** <1-2 clear skills>\n- **Weakness:** <1 real vulnerability so scenes have stakes>\n\n**Temperament**\n- <Grounded, pragmatic, slow to trust; observable habits>`,
+
+      compact: `Name: <Name> (<Age>, <Pronouns>)\nAppearance: <height/build>, <hair>, <eyes>, <1 signature detail>, wears <outfit>.\nVibe: <3 concrete traits + 1 habit>.\nRole: <1-line role or skill>.`,
+
+      blank: ''
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let sona = { name: '', pronouns: '', description: '' };
+    let lbEntries = [];
+    let avatarImgObj = null;
+    let frameState = { ratio: 'square', style: 'none', color: '#D7C8AE', zoom: 100, offsetY: 0, caption: '' };
+
+    const $ = id => document.getElementById(id);
+    const estTok = s => s ? Math.ceil(String(s).trim().length / 4) : 0;
+    const escHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2000); };
+
+    // =========================================================================
+    // NAV, DROPDOWN & THEME
+    // =========================================================================
+    document.querySelectorAll('.tab-pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('.tab-pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      $('view-' + p.dataset.view).classList.add('active');
+      if (p.dataset.view === 'frame') drawFrame();
+    }));
+
+    const dd = $('exportDropdown');
+    $('btnExportMenu').addEventListener('click', e => { e.stopPropagation(); dd.classList.toggle('open'); });
+    document.addEventListener('click', () => dd.classList.remove('open'));
+
+    const updateThemeIcon = t => { $('themeIcon').textContent = t === 'dark' ? '☀' : '☾'; };
+    updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'dark');
+    $('doToggleTheme').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('sona_v1_theme', next);
+      updateThemeIcon(next);
+    });
+
+    // =========================================================================
+    // LIGHTWEIGHT SAFE MARKDOWN RENDERER (FOR LIVE SONA PREVIEW)
+    // =========================================================================
+    function renderMarkdown(md) {
+      if (!md.trim()) return '<p style="color:var(--ink-3);font-style:italic;">Nothing to preview yet. Switch to Write or tap a starter template.</p>';
+      let html = escHtml(md);
+      // Code spans
+      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+      // Bold, Italic, Strikethrough
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      html = html.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+
+      const lines = html.split('\n');
+      let out = '', inUl = false, inOl = false;
+      const closeLists = () => { if (inUl) { out += '</ul>'; inUl = false; } if (inOl) { out += '</ol>'; inOl = false; } };
+
+      lines.forEach(line => {
+        const t = line.trim();
+        if (!t) { closeLists(); return; }
+        if (/^---+$/.test(t) || /^\*\*\*+$/.test(t)) { closeLists(); out += '<hr>'; return; }
+        if (/^###\s+/.test(t)) { closeLists(); out += `<h3>${t.replace(/^###\s+/, '')}</h3>`; return; }
+        if (/^##\s+/.test(t)) { closeLists(); out += `<h2>${t.replace(/^##\s+/, '')}</h2>`; return; }
+        if (/^#\s+/.test(t)) { closeLists(); out += `<h1>${t.replace(/^#\s+/, '')}</h1>`; return; }
+        if (/^&gt;\s?/.test(t)) { closeLists(); out += `<blockquote>${t.replace(/^&gt;\s?/, '')}</blockquote>`; return; }
+        if (/^[-*•]\s+/.test(t)) {
+          if (inOl) { out += '</ol>'; inOl = false; }
+          if (!inUl) { out += '<ul>'; inUl = true; }
+          out += `<li>${t.replace(/^[-*•]\s+/, '')}</li>`;
+          return;
+        }
+        if (/^\d+\.\s+/.test(t)) {
+          if (inUl) { out += '</ul>'; inUl = false; }
+          if (!inOl) { out += '<ol>'; inOl = true; }
+          out += `<li>${t.replace(/^\d+\.\s+/, '')}</li>`;
+          return;
+        }
+        closeLists();
+        out += `<p>${t}</p>`;
+      });
+      closeLists();
+      return out;
+    }
+
+    document.querySelectorAll('#mdModeSeg button').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#mdModeSeg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const isPrev = btn.dataset.md === 'preview';
+      $('mdWriteWrap').classList.toggle('hidden', isPrev);
+      $('mdPreviewWrap').classList.toggle('hidden', !isPrev);
+      if (isPrev) $('mdPreviewWrap').innerHTML = renderMarkdown(sona.description);
+    }));
+
+    // =========================================================================
+    // SONA LIVE TOKEN COUNTER & SMART RECOMMENDATIONS
+    // =========================================================================
+    function updateSonaStats() {
+      const sTok = estTok(sona.name) + estTok(sona.pronouns) + estTok(sona.description);
+      const blueTok = lbEntries.filter(e => e.constant && !e.disable).reduce((a, e) => a + estTok(e.content), 0);
+      const allLbTok = lbEntries.filter(e => !e.disable).reduce((a, e) => a + estTok(e.content), 0);
+      const total = sTok + allLbTok;
+
+      $('stSonaTok').textContent = sTok;
+      $('stBlueTok').textContent = blueTok;
+      $('stTotalTok').textContent = total;
+      $('hdrTok').textContent = (sTok + blueTok) + ' perm tok';
+      $('descTok').textContent = `# ${estTok(sona.description)} tok`;
+
+      const blueCount = lbEntries.filter(e => e.constant && !e.disable).length;
+      const greenCount = lbEntries.filter(e => !e.constant && !e.disable).length;
+      $('lbSummary').textContent = `${lbEntries.length} entries · ${blueCount} blue · ${greenCount} green · ~${allLbTok} tok`;
+
+      // Smart live health hints
+      const hEl = $('sonaHealth');
+      const tips = [];
+      const txt = sona.description.trim();
+      if (!txt) {
+        tips.push({ cls: 'info', msg: '💡 Pick a starter template above if you aren\'t sure where to begin.' });
+      } else {
+        if (sTok < 60) tips.push({ cls: 'info', msg: `Short & snappy (${sTok} tok). Add 2–3 visual cues or habits so bots have something concrete to react to.` });
+        else if (sTok <= 480) tips.push({ cls: 'ok', msg: `✓ Great token budget (${sTok} tok) — crisp enough for every turn without eating chat memory.` });
+        else tips.push({ cls: 'warn', msg: `⚠ Heavy persona (${sTok} tok). Consider moving backstory, NPCs, or secrets into the Lorebook tab so they only load when mentioned.` });
+
+        if (/<[^>]+>/.test(txt) && txt.includes('<') && txt.includes('>')) {
+          tips.push({ cls: 'info', msg: 'Note: You still have <placeholder> brackets left to fill in.' });
+        }
+        if (/\b(i am|my hair|my eyes|i have)\b/i.test(txt)) {
+          tips.push({ cls: 'warn', msg: 'Tip: 3rd-person phrasing ("Has dark hair") usually works cleaner than 1st-person ("My hair") in ST & Lumiverse.' });
+        }
+        if (sona.name.trim() && lbEntries.some(e => !e.constant && !e.disable && (e.key || []).some(k => k.toLowerCase() === sona.name.trim().toLowerCase()))) {
+          tips.push({ cls: 'warn', msg: `⚠ Your Sona name "${sona.name.trim()}" is used as a Lorebook keyword — it will stay triggered on almost every turn!` });
+        }
+      }
+      hEl.innerHTML = tips.map(t => `<div class="h-row ${t.cls}">${escHtml(t.msg)}</div>`).join('');
+    }
+
+    // Starter Templates Click
+    document.querySelectorAll('#tplStrip .tpl-chip').forEach(btn => btn.addEventListener('click', () => {
+      const tpl = btn.dataset.tpl;
+      if (sona.description.trim() && tpl !== 'blank' && !confirm('Replace current Sona description with this template?')) return;
+      sona.description = SONA_TEMPLATES[tpl];
+      $('fSonaDesc').value = sona.description;
+      $('mdPreviewWrap').innerHTML = renderMarkdown(sona.description);
+      updateSonaStats();
+      toast(`Loaded ${btn.textContent.trim()} template`);
+    }));
+
+    $('hdrNameIn').addEventListener('input', () => { sona.name = $('hdrNameIn').value; updateSonaStats(); drawFrame(); });
+    $('hdrProIn').addEventListener('input', () => { sona.pronouns = $('hdrProIn').value; updateSonaStats(); });
+    $('fSonaDesc').addEventListener('input', () => { sona.description = $('fSonaDesc').value; updateSonaStats(); });
+
+    // Fullscreen Focus Modal
+    let focusCb = null;
+    function openFocusModal(title, value, onSave) {
+      $('focusTitle').textContent = title;
+      $('focusTa').value = value;
+      $('focusTok').textContent = estTok(value) + ' tok';
+      focusCb = onSave;
+      $('focusModal').classList.add('open');
+      $('focusTa').focus();
+    }
+    $('focusTa').addEventListener('input', () => { $('focusTok').textContent = estTok($('focusTa').value) + ' tok'; if (focusCb) focusCb($('focusTa').value); });
+    $('closeFocusBtn').addEventListener('click', () => { $('focusModal').classList.remove('open'); focusCb = null; });
+    $('expSonaBtn').addEventListener('click', () => openFocusModal('Persona Description', sona.description, v => { sona.description = v; $('fSonaDesc').value = v; updateSonaStats(); }));
+
+    // =========================================================================
+    // AVATAR FRAME DECOR STUDIO (PURE CANVAS, EXPORTABLE PNG FOR LUMI & ST)
+    // =========================================================================
+    const canvas = $('frameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function handleAvatarUpload(file) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          avatarImgObj = img;
+          $('hdrAvatarImg').src = ev.target.result;
+          $('avatarBtn').classList.add('has-img');
+          drawFrame();
+          toast('Picture loaded!');
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+
+    $('avatarBtn').addEventListener('click', () => $('avatarFile').click());
+    $('btnPickImg').addEventListener('click', () => $('avatarFile').click());
+    $('avatarFile').addEventListener('change', e => handleAvatarUpload(e.target.files[0]));
+
+    function drawFrame() {
+      const W = 600;
+      const H = frameState.ratio === 'portrait' ? 900 : 600;
+      canvas.width = W;
+      canvas.height = H;
+
+      const col = frameState.color;
+      const st = frameState.style;
+
+      // Base background
+      ctx.fillStyle = '#141416';
+      ctx.fillRect(0, 0, W, H);
+
+      // Compute image draw area (Polaroid & Film inset the photo)
+      let padX = 0, padTop = 0, padBot = 0;
+      if (st === 'polaroid') { padX = 38; padTop = 38; padBot = 126; ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); }
+      else if (st === 'film') { padX = 48; padTop = 40; padBot = 40; ctx.fillStyle = '#111113'; ctx.fillRect(0, 0, W, H); }
+
+      const iw = W - padX * 2;
+      const ih = H - padTop - padBot;
+
+      // Draw image clipped to inner viewport
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(padX, padTop, iw, ih);
+      ctx.clip();
+
+      if (avatarImgObj) {
+        const scaleBase = Math.max(iw / avatarImgObj.naturalWidth, ih / avatarImgObj.naturalHeight);
+        const scale = scaleBase * (frameState.zoom / 100);
+        const dw = avatarImgObj.naturalWidth * scale;
+        const dh = avatarImgObj.naturalHeight * scale;
+        const dx = padX + (iw - dw) / 2;
+        const dy = padTop + (ih - dh) / 2 + (frameState.offsetY / 100) * ih;
+        ctx.drawImage(avatarImgObj, dx, dy, dw, dh);
+      } else {
+        // Sleek placeholder gradient
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#222226');
+        grad.addColorStop(1, '#141417');
+        ctx.fillStyle = grad;
+        ctx.fillRect(padX, padTop, iw, ih);
+        ctx.fillStyle = 'rgba(242,239,233,0.45)';
+        ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Upload a picture to preview frame', W / 2, padTop + ih / 2);
+      }
+
+      // Vignette overlay if selected
+      if (st === 'vignette') {
+        const rg = ctx.createRadialGradient(W/2, H/2, Math.min(W,H)*0.28, W/2, H/2, Math.max(W,H)*0.68);
+        rg.addColorStop(0, 'rgba(0,0,0,0)');
+        rg.addColorStop(1, 'rgba(10,10,12,0.72)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+
+      // Draw Frame Decor Overlays
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+
+      if (st === 'editorial') {
+        ctx.lineWidth = 3;
+        ctx.strokeRect(20, 20, W - 40, H - 40);
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 0.55;
+        ctx.strokeRect(30, 30, W - 60, H - 60);
+        ctx.globalAlpha = 1;
+        const cap = frameState.caption.trim() || sona.name.trim();
+        if (cap) {
+          ctx.fillStyle = 'rgba(17,17,18,0.72)';
+          ctx.fillRect(W/2 - 120, H - 52, 240, 28);
+          ctx.fillStyle = col;
+          ctx.font = '600 15px "Newsreader", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(cap.toUpperCase(), W / 2, H - 33);
+        }
+      }
+
+      if (st === 'ornate') {
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
+        const corners = [[24,24,1,1],[W-24,24,-1,1],[24,H-24,1,-1],[W-24,H-24,-1,-1]];
+        corners.forEach(([cx, cy, sx, sy]) => {
+          ctx.save(); ctx.translate(cx, cy); ctx.scale(sx, sy);
+          ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(0, 42); ctx.lineTo(0, 0); ctx.lineTo(42, 0); ctx.stroke();
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(10, 26); ctx.lineTo(10, 10); ctx.lineTo(26, 10); ctx.stroke();
+          ctx.beginPath(); ctx.arc(10, 10, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      if (st === 'polaroid') {
+        const cap = frameState.caption.trim() || sona.name.trim() || 'persona';
+        ctx.fillStyle = (col === '#18181A') ? '#F4F1EA' : '#1A1A1C';
+        ctx.font = 'italic 500 32px "Newsreader", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(cap, W / 2, H - 52);
+      }
+
+      if (st === 'film') {
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.78;
+        for (let y = 26; y < H - 20; y += 44) {
+          ctx.fillRect(14, y, 20, 24);
+          ctx.fillRect(W - 34, y, 20, 24);
+        }
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(padX, padTop, iw, ih);
+        ctx.font = '600 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('400TX · 01A', padX, 26);
+        ctx.textAlign = 'right';
+        ctx.fillText((sona.name || 'SONA').toUpperCase(), W - padX, H - 14);
+      }
+
+      if (st === 'sparkle') {
+        ctx.lineWidth = 2;
+        ctx.strokeRect(22, 22, W - 44, H - 44);
+        const drawStar = (x, y, r) => {
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.28;
+            const ang = (Math.PI / 4) * i;
+            const px = x + Math.cos(ang) * rad, py = y + Math.sin(ang) * rad;
+            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.fill();
+        };
+        drawStar(36, 36, 15);
+        drawStar(W - 36, 36, 12);
+        drawStar(36, H - 36, 12);
+        drawStar(W - 36, H - 36, 15);
+        drawStar(W / 2, 22, 9);
+        drawStar(W / 2, H - 22, 9);
+      }
+
+      if (st === 'cyber') {
+        ctx.lineWidth = 2.2;
+        const corners = [[18,18,1,1],[W-18,18,-1,1],[18,H-18,1,-1],[W-18,H-18,-1,-1]];
+        corners.forEach(([cx, cy, sx, sy]) => {
+          ctx.save(); ctx.translate(cx, cy); ctx.scale(sx, sy);
+          ctx.beginPath();
+          ctx.moveTo(0, 74); ctx.lineTo(0, 14); ctx.lineTo(14, 0); ctx.lineTo(74, 0);
+          ctx.moveTo(10, 48); ctx.quadraticCurveTo(10, 10, 48, 10);
+          ctx.moveTo(24, 24); ctx.lineTo(42, 42);
+          ctx.stroke();
+          ctx.beginPath(); ctx.arc(24, 24, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+        ctx.globalAlpha = 0.45; ctx.lineWidth = 1;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+        ctx.globalAlpha = 1;
+      }
+
+      if (st === 'vignette') {
+        ctx.lineWidth = 10;
+        ctx.globalAlpha = 0.35;
+        ctx.strokeRect(5, 5, W - 10, H - 10);
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    document.querySelectorAll('#ratioSeg button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#ratioSeg button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); frameState.ratio = b.dataset.ratio; drawFrame();
+    }));
+    document.querySelectorAll('#frameStyleStrip .tpl-chip').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#frameStyleStrip .tpl-chip').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); frameState.style = b.dataset.fr; drawFrame();
+    }));
+    document.querySelectorAll('#swatchRow .swatch').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#swatchRow .swatch').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); frameState.color = b.dataset.col; drawFrame();
+    }));
+    $('rZoom').addEventListener('input', () => { frameState.zoom = Number($('rZoom').value); $('zoomVal').textContent = frameState.zoom + '%'; drawFrame(); });
+    $('rOffsetY').addEventListener('input', () => { frameState.offsetY = Number($('rOffsetY').value); drawFrame(); });
+    $('fCaption').addEventListener('input', () => { frameState.caption = $('fCaption').value; drawFrame(); });
+
+    function exportFramedPng() {
+      drawFrame();
+      canvas.toBlob(blob => {
+        const fname = (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_framed.png';
+        downloadBlob(blob, fname, 'image/png');
+        toast('Exported Framed PNG!');
+      }, 'image/png');
+    }
+    $('btnDownloadFrame').addEventListener('click', exportFramedPng);
+    $('doExportAvatar').addEventListener('click', exportFramedPng);
+
+    // =========================================================================
+    // SONA LOREBOOK EDITOR (@yhul TEMPLATE + CUSTOM)
+    // =========================================================================
+    function normalizeEntry(x, i) {
+      return {
+        uid: i,
+        key: Array.isArray(x.key) ? [...x.key] : (Array.isArray(x.keys) ? [...x.keys] : []),
+        keysecondary: Array.isArray(x.keysecondary) ? [...x.keysecondary] : (Array.isArray(x.secondary_keys) ? [...x.secondary_keys] : []),
+        comment: x.comment || x.name || `Entry ${i + 1}`,
+        content: x.content || '',
+        constant: Boolean(x.constant),
+        vectorized: Boolean(x.vectorized),
+        selective: x.selective !== false,
+        selectiveLogic: Number(x.selectiveLogic ?? 0),
+        order: Number(x.order ?? x.insertion_order ?? 50),
+        position: Number(x.position ?? 1),
+        depth: Number(x.depth ?? 4),
+        role: Number(x.role ?? 0),
+        disable: Boolean(x.disable || x.enabled === false),
+        sticky: Number(x.sticky ?? 0),
+        cooldown: Number(x.cooldown ?? 0),
+        delay: Number(x.delay ?? 0),
+        scanDepth: x.scanDepth ?? null,
+        probability: Number(x.probability ?? 100),
+        useProbability: x.useProbability !== false,
+        matchWholeWords: x.matchWholeWords ?? null,
+        preventRecursion: Boolean(x.preventRecursion),
+        excludeRecursion: Boolean(x.excludeRecursion)
+      };
+    }
+
+    function renderLorebook() {
+      const host = $('lbList');
+      host.innerHTML = '';
+      if (!lbEntries.length) {
+        host.innerHTML = `<div style="text-align:center;padding:24px 12px;color:var(--ink-3);font-size:12.5px;">No lorebook entries yet. Tap <strong>★ @yhul Template</strong> to start with the Simple Sona Lorebook, or <strong>+ Add Entry</strong> to build your own.</div>`;
+        updateSonaStats();
+        return;
+      }
+
+      lbEntries.forEach((e, idx) => {
+        const stateCls = e.disable ? 'is-off' : (e.constant ? 'is-blue' : 'is-green');
+        const dotCls = e.disable ? 'off' : (e.constant ? 'blue' : 'green');
+        const det = document.createElement('details');
+        det.className = `lb-entry ${stateCls}`;
+
+        det.innerHTML = `
+          <summary>
+            <div class="lb-sum-left">
+              <span class="lb-dot ${dotCls}"></span>
+              <div style="min-width:0;flex:1;">
+                <div class="lb-sum-title">${escHtml(e.comment)}</div>
+                <div class="lb-sum-sub">${e.disable ? 'Disabled' : (e.constant ? 'Blue · Always On' : 'Green · ' + e.key.length + ' keys')} · Order ${e.order} · ${estTok(e.content)} tok</div>
+              </div>
+            </div>
+            <div class="lb-sum-actions">
+              <button type="button" class="btn xs lb-dup" title="Duplicate entry">❐</button>
+              <button type="button" class="btn xs lb-up" title="Move up" ${idx === 0 ? 'disabled style="opacity:0.35"' : ''}>↑</button>
+              <button type="button" class="btn xs lb-dn" title="Move down" ${idx === lbEntries.length - 1 ? 'disabled style="opacity:0.35"' : ''}>↓</button>
+              <button type="button" class="btn xs danger lb-rm" title="Delete">✕</button>
+            </div>
+          </summary>
+
+          <div class="lb-body">
+            <div style="margin-bottom:9px;">
+              <span class="sub-label">Title / Comment</span>
+              <input class="input l-title" value="${escHtml(e.comment)}" />
+            </div>
+
+            <div class="grid-2" style="margin-bottom:9px;">
+              <div>
+                <span class="sub-label">Mode (Blue / Green)</span>
+                <select class="select l-mode">
+                  <option value="blue" ${e.constant ? 'selected' : ''}>Blue — Always On</option>
+                  <option value="green" ${!e.constant ? 'selected' : ''}>Green — Keyword</option>
+                </select>
+              </div>
+              <div>
+                <span class="sub-label">Status</span>
+                <select class="select l-status">
+                  <option value="on" ${!e.disable ? 'selected' : ''}>Enabled</option>
+                  <option value="off" ${e.disable ? 'selected' : ''}>Disabled</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-bottom:9px;">
+              <span class="sub-label">Primary Keys (comma-separated)</span>
+              <input class="input mono l-keys" value="${escHtml(e.key.join(', '))}" placeholder="${e.constant ? 'Ignored when Blue (Always On)' : 'Name, nickname, place...'}" />
+            </div>
+
+            <div style="margin-bottom:6px;">
+              <div class="field-top" style="margin-bottom:4px;">
+                <span class="sub-label" style="margin:0;">Content</span>
+                <span style="font-family:var(--mono);font-size:11px;color:var(--ink-2);" class="l-tok"># ${estTok(e.content)} tok</span>
+              </div>
+              <div class="editor-box">
+                <textarea class="textarea sans l-content" style="min-height:110px;">${escHtml(e.content)}</textarea>
+                <button type="button" class="expand-btn l-exp" title="Fullscreen">⤢</button>
+              </div>
+            </div>
+
+            <details class="lb-sec">
+              <summary><span>Advanced (Order, Depth, Sticky, Recursion)</span><span style="color:var(--ink-2);font-size:11px;">Order ${e.order}</span></summary>
+              <div class="lb-sec-body">
+                <div class="grid-3">
+                  <div><span class="sub-label">Order</span><input type="number" class="input l-ord" value="${e.order}" /></div>
+                  <div><span class="sub-label">Depth</span><input type="number" class="input l-dep" value="${e.depth}" /></div>
+                  <div><span class="sub-label">Sticky</span><input type="number" class="input l-stk" value="${e.sticky}" /></div>
+                </div>
+                <div class="grid-2">
+                  <div><span class="sub-label">Scan Depth</span><input type="number" class="input l-scan" value="${e.scanDepth ?? ''}" placeholder="Default" /></div>
+                  <div><span class="sub-label">Secondary Keys</span><input class="input mono l-sec" value="${escHtml(e.keysecondary.join(', '))}" placeholder="Optional" /></div>
+                </div>
+                <div class="check-grid">
+                  <label><input type="checkbox" class="l-prec" ${e.preventRecursion ? 'checked' : ''} /> Prevent Recursion</label>
+                  <label><input type="checkbox" class="l-erec" ${e.excludeRecursion ? 'checked' : ''} /> Exclude Recursion</label>
+                </div>
+              </div>
+            </details>
+          </div>
+        `;
+
+        det.querySelector('.lb-dup').addEventListener('click', ev => {
+          ev.preventDefault(); ev.stopPropagation();
+          const copy = JSON.parse(JSON.stringify(e));
+          copy.comment = copy.comment.replace(/\s*—\s*COPY ME.*$/i, ' — New');
+          copy.disable = false;
+          lbEntries.splice(idx + 1, 0, copy);
+          renderLorebook(); toast('Duplicated & enabled entry!');
+        });
+        det.querySelector('.lb-up').addEventListener('click', ev => {
+          ev.preventDefault(); ev.stopPropagation();
+          if (idx === 0) return;
+          [lbEntries[idx - 1], lbEntries[idx]] = [lbEntries[idx], lbEntries[idx - 1]];
+          renderLorebook();
+        });
+        det.querySelector('.lb-dn').addEventListener('click', ev => {
+          ev.preventDefault(); ev.stopPropagation();
+          if (idx >= lbEntries.length - 1) return;
+          [lbEntries[idx + 1], lbEntries[idx]] = [lbEntries[idx], lbEntries[idx + 1]];
+          renderLorebook();
+        });
+        det.querySelector('.lb-rm').addEventListener('click', ev => {
+          ev.preventDefault(); ev.stopPropagation();
+          lbEntries.splice(idx, 1); renderLorebook();
+        });
+
+        det.querySelector('.l-title').addEventListener('input', ev => { e.comment = ev.target.value; det.querySelector('.lb-sum-title').textContent = e.comment; });
+        det.querySelector('.l-mode').addEventListener('change', ev => { e.constant = ev.target.value === 'blue'; renderLorebook(); });
+        det.querySelector('.l-status').addEventListener('change', ev => { e.disable = ev.target.value === 'off'; renderLorebook(); });
+        det.querySelector('.l-keys').addEventListener('input', ev => { e.key = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); updateSonaStats(); });
+        det.querySelector('.l-sec').addEventListener('input', ev => { e.keysecondary = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); });
+
+        const cTa = det.querySelector('.l-content');
+        cTa.addEventListener('input', () => { e.content = cTa.value; det.querySelector('.l-tok').textContent = `# ${estTok(cTa.value)} tok`; updateSonaStats(); });
+        det.querySelector('.l-exp').addEventListener('click', () => openFocusModal(e.comment, cTa.value, v => { cTa.value = v; cTa.dispatchEvent(new Event('input')); }));
+
+        det.querySelector('.l-ord').addEventListener('input', ev => { e.order = Number(ev.target.value) || 0; });
+        det.querySelector('.l-dep').addEventListener('input', ev => { e.depth = Number(ev.target.value) || 4; });
+        det.querySelector('.l-stk').addEventListener('input', ev => { e.sticky = Number(ev.target.value) || 0; });
+        det.querySelector('.l-scan').addEventListener('input', ev => { e.scanDepth = ev.target.value === '' ? null : Number(ev.target.value); });
+        det.querySelector('.l-prec').addEventListener('change', ev => { e.preventRecursion = ev.target.checked; });
+        det.querySelector('.l-erec').addEventListener('change', ev => { e.excludeRecursion = ev.target.checked; });
+
+        host.appendChild(det);
+      });
+      updateSonaStats();
+    }
+
+    $('btnLoadYhul').addEventListener('click', () => {
+      if (lbEntries.length && !confirm('Replace current lorebook with @yhul Simple Sona Lorebook template?')) return;
+      lbEntries = Object.values(YHUL_TEMPLATE.entries).map(normalizeEntry);
+      renderLorebook();
+      toast('Loaded @yhul Simple Sona Lorebook!');
+    });
+
+    $('btnNewLbEntry').addEventListener('click', () => {
+      lbEntries.push(normalizeEntry({ comment: 'New Sona Entry', constant: false, order: 50, matchWholeWords: true }, lbEntries.length));
+      renderLorebook();
+    });
+
+    $('btnAttachLb').addEventListener('click', () => $('importLoreFile').click());
+    $('importLoreFile').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          const raw = Array.isArray(d?.entries) ? d.entries : (d?.entries ? Object.values(d.entries) : (Array.isArray(d) ? d : []));
+          lbEntries = raw.map(normalizeEntry);
+          renderLorebook(); toast(`Attached ${lbEntries.length} entries!`);
+        } catch (err) { alert('Invalid JSON: ' + err.message); }
+      };
+      r.readAsText(f); e.target.value = '';
+    });
+
+    $('btnClearLb').addEventListener('click', () => {
+      if (!lbEntries.length) return;
+      if (!confirm('Clear all lorebook entries?')) return;
+      lbEntries = []; renderLorebook(); toast('Lorebook cleared');
+    });
+
+    function exportLorebookJson() {
+      const out = { entries: {} };
+      lbEntries.forEach((e, i) => {
+        out.entries[String(i)] = {
+          uid: i, key: e.key || [], keysecondary: e.keysecondary || [],
+          comment: e.comment || '', content: e.content || '',
+          constant: Boolean(e.constant), vectorized: Boolean(e.vectorized),
+          selective: e.selective !== false, selectiveLogic: Number(e.selectiveLogic ?? 0),
+          addMemo: true, order: Number(e.order ?? 50), position: Number(e.position ?? 1),
+          disable: Boolean(e.disable), excludeRecursion: Boolean(e.excludeRecursion),
+          preventRecursion: Boolean(e.preventRecursion), delayUntilRecursion: false,
+          probability: Number(e.probability ?? 100), useProbability: e.useProbability !== false,
+          depth: Number(e.depth ?? 4), group: '', groupOverride: false, groupWeight: 100,
+          scanDepth: e.scanDepth ?? null, caseSensitive: null, matchWholeWords: e.matchWholeWords ?? true,
+          role: Number(e.role ?? 0), sticky: Number(e.sticky ?? 0), cooldown: Number(e.cooldown ?? 0),
+          delay: Number(e.delay ?? 0), displayIndex: i
+        };
+      });
+      const fname = (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_lorebook.json';
+      downloadBlob(JSON.stringify(out, null, 2), fname, 'application/json');
+      toast('Exported Sona Lorebook JSON!');
+    }
+    $('btnExportLb').addEventListener('click', exportLorebookJson);
+    $('doExportLore').addEventListener('click', exportLorebookJson);
+
+    // =========================================================================
+    // SONA COPY & JSON IMPORT / EXPORT
+    // =========================================================================
+    function downloadBlob(data, filename, mime) {
+      const blob = data instanceof Blob ? data : new Blob([data], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    function copySonaText() {
+      navigator.clipboard.writeText(sona.description || '').then(() => toast('Copied Sona text!'));
+    }
+    $('btnCopySona').addEventListener('click', copySonaText);
+    $('doCopyMd').addEventListener('click', copySonaText);
+
+    $('doExportSonaJson').addEventListener('click', () => {
+      const payload = {
+        name: sona.name || 'Untitled Sona',
+        pronouns: sona.pronouns || '',
+        description: sona.description || '',
+        lorebook: { entries: lbEntries }
+      };
+      const fname = (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_persona.json';
+      downloadBlob(JSON.stringify(payload, null, 2), fname, 'application/json');
+      toast('Exported Sona JSON!');
+    });
+
+    $('doImportSona').addEventListener('click', () => $('importSonaFile').click());
+    $('importSonaFile').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          sona.name = d.name || '';
+          sona.pronouns = d.pronouns || '';
+          sona.description = d.description || '';
+          $('hdrNameIn').value = sona.name;
+          $('hdrProIn').value = sona.pronouns;
+          $('fSonaDesc').value = sona.description;
+          if (d.lorebook?.entries) {
+            const raw = Array.isArray(d.lorebook.entries) ? d.lorebook.entries : Object.values(d.lorebook.entries);
+            lbEntries = raw.map(normalizeEntry);
+          }
+          renderLorebook(); updateSonaStats(); drawFrame();
+          toast('Imported Sona JSON!');
+        } catch (err) { alert('Invalid Sona JSON: ' + err.message); }
+      };
+      r.readAsText(f); e.target.value = '';
+    });
+
+    $('doReset').addEventListener('click', () => {
+      if (!confirm('Reset Sona, Frame & Lorebook?')) return;
+      sona = { name: '', pronouns: '', description: '' };
+      lbEntries = []; avatarImgObj = null;
+      $('hdrNameIn').value = ''; $('hdrProIn').value = ''; $('fSonaDesc').value = '';
+      $('avatarBtn').classList.remove('has-img'); $('hdrAvatarImg').src = '';
+      renderLorebook(); updateSonaStats(); drawFrame(); toast('Reset complete');
+    });
+
+    // Init with @yhul template pre-loaded so users immediately see how it works!
+    lbEntries = Object.values(YHUL_TEMPLATE.entries).map(normalizeEntry);
+    renderLorebook();
+    updateSonaStats();
+    drawFrame();
+  </script>
+</body>
+</html>
