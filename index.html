@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Sona Studio · Persona, Tarot Frame & Lorebook</title>
+  <title>Sona Studio · Lumiverse & SillyTavern</title>
   <script>
     (function(){
-      var t = localStorage.getItem('sona_v2_theme') || 'dark';
+      var t = localStorage.getItem('sona_v3_theme') || 'dark';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root, [data-theme="dark"] {
       --bg: #111112;
@@ -41,6 +41,7 @@
       --r-sm: 8px;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --serif: 'Newsreader', Georgia, serif;
+      --tarot: 'Cinzel', Georgia, serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
       color-scheme: dark;
     }
@@ -161,7 +162,6 @@
     }
     .icon-btn.primary { background: var(--pill-active); color: var(--pill-active-ink); border-color: transparent; }
 
-    /* 4-Tab Bar */
     .tab-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -187,7 +187,6 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Panels, Stats, Controls */
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -195,28 +194,14 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .stat-cell { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 9px 6px; text-align: center; }
     .stat-cell strong { display: block; font-family: var(--mono); font-size: 15px; color: var(--ink); }
     .stat-cell span { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
 
-    .field-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 5px;
-    }
+    .field-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
     .field-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
     .field-hint { font-size: 12px; color: var(--ink-3); margin-bottom: 8px; line-height: 1.4; }
     .sub-label { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
@@ -234,15 +219,10 @@
       line-height: 1.58;
       outline: none;
     }
-    .input, .select {
-      font-family: var(--sans);
-      font-size: 13px;
-      padding: 8px 10px;
-      border-radius: var(--r-md);
-    }
+    .input, .select { font-family: var(--sans); font-size: 13px; padding: 8px 10px; border-radius: var(--r-md); }
     .textarea.sans { font-family: var(--sans); font-size: 13px; }
     .textarea.mono, .input.mono { font-family: var(--mono); font-size: 12px; }
-    .textarea { min-height: 170px; resize: vertical; padding-right: 38px; }
+    .textarea { min-height: 168px; resize: vertical; padding-right: 38px; }
     .textarea:focus, .input:focus, .select:focus { border-color: var(--line-2); background: var(--surface); }
 
     .expand-btn {
@@ -261,24 +241,8 @@
       font-size: 12px;
     }
 
-    .seg {
-      display: inline-flex;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 2px;
-    }
-    .seg button {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-family: var(--sans);
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
+    .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+    .seg button { border: none; background: transparent; color: var(--ink-2); font-family: var(--sans); font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
     .seg button.active { background: var(--pill-active); color: var(--pill-active-ink); }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -301,14 +265,7 @@
     .btn.sm { padding: 4px 10px; font-size: 11px; }
     .btn.xs { padding: 3px 7px; font-size: 11px; border-radius: 7px; }
 
-    .chip-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-      margin-bottom: 10px;
-    }
+    .chip-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: 10px; }
     .chip-strip::-webkit-scrollbar { display: none; }
     .tpl-chip {
       border: 1px solid var(--line);
@@ -324,45 +281,19 @@
     }
     .tpl-chip:hover, .tpl-chip.active { border-color: var(--accent); color: var(--ink); background: var(--surface-3); }
 
-    /* Pronouns Macro Box */
-    .pro-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin: 8px 0;
-    }
+    /* Pronouns */
+    .pro-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
     .pro-cell label { display: block; font-size: 9.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; text-align: center; }
     .pro-cell input { text-align: center; padding: 6px 4px; font-size: 12px; font-family: var(--mono); }
-    .pro-preview {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 9px 11px;
-      font-family: var(--serif);
-      font-size: 14px;
-      color: var(--ink-2);
-      margin-top: 8px;
-      line-height: 1.5;
-    }
+    .pro-preview { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 9px 11px; font-family: var(--serif); font-size: 14px; color: var(--ink-2); margin-top: 8px; line-height: 1.5; }
     .pro-preview strong { color: var(--accent); font-weight: 600; }
 
     /* Markdown Preview */
-    .md-preview {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 14px 15px;
-      min-height: 170px;
-      font-family: var(--sans);
-      font-size: 13.5px;
-      line-height: 1.65;
-      word-break: break-word;
-    }
-    .md-preview h1, .md-preview h2, .md-preview h3 { font-family: var(--serif); margin: 0.6em 0 0.25em; color: var(--ink); }
+    .md-preview { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 15px; min-height: 168px; font-size: 13.5px; line-height: 1.65; word-break: break-word; }
+    .md-preview h1, .md-preview h2, .md-preview h3 { font-family: var(--serif); margin: 0.6em 0 0.25em; }
     .md-preview h1:first-child, .md-preview h2:first-child, .md-preview h3:first-child { margin-top: 0; }
     .md-preview p { margin-bottom: 0.6em; }
     .md-preview ul, .md-preview ol { margin: 0.3em 0 0.7em 1.3em; }
-    .md-preview li { margin-bottom: 0.2em; }
     .md-preview blockquote { border-left: 2.5px solid var(--accent); padding-left: 10px; color: var(--ink-2); margin: 0.5em 0; font-style: italic; }
     .md-preview code { font-family: var(--mono); font-size: 12px; background: var(--surface-3); padding: 1px 5px; border-radius: 5px; }
     .md-preview hr { border: none; border-top: 1px solid var(--line-2); margin: 0.8em 0; }
@@ -374,7 +305,7 @@
     .h-row.info { background: var(--blue-bg); color: var(--blue); }
 
     /* =====================================================================
-       TAROT & DECOR AVATAR FRAME STUDIO
+       TAROT FRAME STUDIO
        ===================================================================== */
     .canvas-stage {
       background: var(--surface-2);
@@ -388,79 +319,48 @@
       margin-bottom: 12px;
     }
     #frameCanvas {
-      max-width: 270px;
+      max-width: 280px;
       width: 100%;
       height: auto;
       border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       background: #141416;
     }
-    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 5px; }
     .swatch {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
       outline: 1px solid var(--line-2);
     }
-    .swatch.active { border-color: var(--ink); transform: scale(1.12); }
+    .swatch.active { border-color: var(--ink); transform: scale(1.14); }
     .range-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     input[type="range"] { width: 100%; accent-color: var(--accent); }
 
-    /* =====================================================================
-       LOREBOOK EMPTY-STATE CHOOSER + ENTRIES
-       ===================================================================== */
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-top: 8px;
-    }
-    .choice-card {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 13px 12px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--ink);
-      font-family: var(--sans);
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
+    /* Lorebook */
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 8px; }
+    .choice-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 13px 12px; text-align: left; cursor: pointer; color: var(--ink); font-family: var(--sans); }
     .choice-card:hover { border-color: var(--accent); background: var(--surface-3); }
     .choice-card strong { display: block; font-size: 13px; margin-bottom: 3px; }
     .choice-card span { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
 
-    details.lb-entry {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-xl);
-      padding: 12px 13px;
-      margin-bottom: 10px;
-    }
+    details.lb-entry { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 12px 13px; margin-bottom: 10px; }
     details.lb-entry.is-blue { border-left: 3px solid var(--blue); }
     details.lb-entry.is-green { border-left: 3px solid var(--ok); }
     details.lb-entry.is-off { opacity: 0.62; border-left: 3px solid var(--ink-3); }
-    details.lb-entry > summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    details.lb-entry > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     details.lb-entry > summary::-webkit-details-marker { display: none; }
     .lb-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .lb-dot.blue { background: var(--blue); }
     .lb-dot.green { background: var(--ok); }
     .lb-dot.off { background: var(--ink-3); }
     .lb-sum-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-    .lb-sum-title { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-sum-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lb-sum-sub { font-size: 10.5px; color: var(--ink-2); font-family: var(--mono); margin-top: 1px; }
     .lb-sum-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .lb-body { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); }
-
     details.lb-sec { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 10px; margin-top: 8px; }
     details.lb-sec > summary { list-style: none; cursor: pointer; font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; }
     details.lb-sec > summary::-webkit-details-marker { display: none; }
@@ -471,12 +371,10 @@
     .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; color: var(--ink-2); }
     .check-grid label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
-    /* Tips */
     .tip-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 14px 15px; margin-bottom: 11px; }
-    .tip-card h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .tip-card h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 6px; }
     .tip-card p, .tip-card li { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
     .tip-card ul { margin: 6px 0 0 16px; }
-    .tip-card li { margin-bottom: 4px; }
     .vs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .vs-box { padding: 9px 10px; border-radius: var(--r-md); font-size: 12px; line-height: 1.45; }
     .vs-box.bad { background: var(--danger-bg); color: var(--danger); }
@@ -488,12 +386,12 @@
       position: absolute;
       right: 0;
       top: 36px;
-      width: 190px;
+      width: 212px;
       background: var(--surface);
       border: 1px solid var(--line-2);
       border-radius: var(--r-lg);
       padding: 6px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.44);
       display: none;
       z-index: 60;
     }
@@ -517,32 +415,10 @@
     .dropdown button:hover { background: var(--surface-3); }
     .dropdown hr { border: none; border-top: 1px solid var(--line); margin: 5px 0; }
 
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: color-mix(in srgb, var(--bg) 97%, transparent);
-      backdrop-filter: blur(12px);
-      z-index: 80;
-      display: none;
-      flex-direction: column;
-      padding: 14px 16px;
-    }
+    .modal-bg { position: fixed; inset: 0; background: color-mix(in srgb, var(--bg) 97%, transparent); backdrop-filter: blur(12px); z-index: 80; display: none; flex-direction: column; padding: 14px 16px; }
     .modal-bg.open { display: flex; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .modal-ta {
-      flex: 1;
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--line-2);
-      border-radius: var(--r-lg);
-      padding: 14px;
-      font-family: var(--serif);
-      font-size: 16px;
-      line-height: 1.65;
-      outline: none;
-      resize: none;
-    }
+    .modal-ta { flex: 1; width: 100%; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r-lg); padding: 14px; font-family: var(--serif); font-size: 16px; line-height: 1.65; outline: none; resize: none; }
 
     .toast {
       position: fixed;
@@ -563,10 +439,7 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .hidden { display: none; }
-    @media (max-width: 400px) {
-      .pro-grid { grid-template-columns: repeat(3, 1fr); }
-      .choice-grid, .vs-row { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 400px) { .pro-grid { grid-template-columns: repeat(3, 1fr); } .choice-grid, .vs-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -578,10 +451,7 @@
   <!-- Fullscreen Focus Modal -->
   <div class="modal-bg" id="focusModal">
     <div class="modal-head">
-      <div>
-        <strong id="focusTitle" style="font-size:14px;">Edit</strong>
-        <span id="focusTok" style="font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-left:8px;">0 tok</span>
-      </div>
+      <div><strong id="focusTitle" style="font-size:14px;">Edit</strong><span id="focusTok" style="font-family:var(--mono);font-size:11px;color:var(--ink-2);margin-left:8px;">0 tok</span></div>
       <button type="button" class="btn primary sm" id="closeFocusBtn">Done</button>
     </div>
     <textarea class="modal-ta" id="focusTa"></textarea>
@@ -606,16 +476,16 @@
         </div>
 
         <div class="hdr-actions">
-          <button type="button" class="icon-btn" id="btnCopySona">Copy</button>
+          <button type="button" class="icon-btn" id="btnImportSona">Import</button>
           <div class="menu-wrap">
             <button type="button" class="icon-btn primary" id="btnExportMenu">Export ▾</button>
             <div class="dropdown" id="exportDropdown">
-              <button type="button" id="doCopyMd"><span>Copy Sona Text</span><span style="opacity:0.5;font-size:10px;">MD</span></button>
-              <button type="button" id="doExportSonaJson"><span>Export Sona JSON</span><span style="opacity:0.5;font-size:10px;">.json</span></button>
-              <button type="button" id="doImportSona"><span>Import Sona JSON</span><span style="opacity:0.5;font-size:10px;">📂</span></button>
+              <button type="button" id="doExportLumi"><span>Lumiverse Persona</span><span style="opacity:0.55;font-size:10px;">LUMI</span></button>
+              <button type="button" id="doExportST"><span>SillyTavern Restore</span><span style="opacity:0.55;font-size:10px;">ST</span></button>
+              <button type="button" id="doCopyMd"><span>Copy Sona Text</span><span style="opacity:0.55;font-size:10px;">MD</span></button>
               <hr />
-              <button type="button" id="doExportAvatar"><span>Export Framed Avatar</span><span style="opacity:0.5;font-size:10px;">PNG</span></button>
-              <button type="button" id="doExportLore"><span>Export Sona Lorebook</span><span style="opacity:0.5;font-size:10px;">.json</span></button>
+              <button type="button" id="doExportAvatar"><span>Export Framed Avatar</span><span style="opacity:0.55;font-size:10px;">PNG</span></button>
+              <button type="button" id="doExportLore"><span>Export Sona Lorebook</span><span style="opacity:0.55;font-size:10px;">.json</span></button>
               <hr />
               <button type="button" id="doToggleTheme"><span>Switch Theme</span><span id="themeIcon">☀</span></button>
               <button type="button" id="doReset" style="color:var(--danger);"><span>Reset All</span><span>↺</span></button>
@@ -634,7 +504,7 @@
 
     <div class="content">
       <!-- ============================================================ -->
-      <!-- TAB 1: SONA BUILDER + PRONOUNS MACRO SECTION + MD PREVIEW    -->
+      <!-- TAB 1: SONA BUILDER + PRONOUNS + LUMIVERSE METADATA          -->
       <!-- ============================================================ -->
       <main class="view active" id="view-sona">
         <div class="stat-grid">
@@ -643,10 +513,21 @@
           <div class="stat-cell"><strong id="stTotalTok">0</strong><span>Total Est.</span></div>
         </div>
 
-        <!-- Pronouns & Macro Tweaker (JanitorAI / ST / Lumiverse) -->
+        <!-- Lumiverse Title & Folder + Pronouns -->
         <div class="panel">
-          <div class="field-top" style="margin-bottom:6px;">
-            <span class="field-title">Pronouns & Macro Helper</span>
+          <div class="grid-2" style="margin-bottom:11px;">
+            <div>
+              <span class="sub-label">Title / Role (Lumiverse)</span>
+              <input id="fTitle" class="input" placeholder="e.g. Fantasy / Magus" />
+            </div>
+            <div>
+              <span class="sub-label">Folder (Lumiverse)</span>
+              <input id="fFolder" class="input" placeholder="e.g. Fantasy" />
+            </div>
+          </div>
+
+          <div class="field-top" style="margin-bottom:5px;">
+            <span class="field-title">Pronouns & Macros</span>
             <div class="btn-row">
               <button type="button" class="btn xs" id="btnCopyPro">Copy</button>
               <button type="button" class="btn xs primary" id="btnInsertPro">+ Insert</button>
@@ -700,89 +581,104 @@
             <button type="button" class="expand-btn" id="expSonaBtn" title="Fullscreen">⤢</button>
           </div>
           <div id="mdPreviewWrap" class="md-preview hidden"></div>
-
           <div class="health-list" id="sonaHealth"></div>
         </div>
       </main>
 
       <!-- ============================================================ -->
-      <!-- TAB 2: TAROT & DECOR AVATAR FRAME STUDIO                     -->
+      <!-- TAB 2: HIGH-CRAFT TAROT & ILLUSTRATED FRAME STUDIO           -->
       <!-- ============================================================ -->
       <main class="view" id="view-frame">
         <div class="canvas-stage">
-          <canvas id="frameCanvas" width="600" height="600"></canvas>
+          <canvas id="frameCanvas" width="800" height="1200"></canvas>
           <div class="btn-row">
             <button type="button" class="btn sm primary" id="btnPickImg">📷 Upload Picture</button>
-            <button type="button" class="btn sm" id="btnDownloadFrame">⬇ Export PNG</button>
+            <button type="button" class="btn sm" id="btnDownloadFrame">⬇ Export Framed PNG</button>
           </div>
         </div>
 
+        <!-- Text & Arcana Controls RIGHT UNDER THE PREVIEW -->
         <div class="panel">
-          <div class="field-top" style="margin-bottom:8px;">
-            <span class="field-title">Aspect Ratio</span>
+          <div class="field-top" style="margin-bottom:6px;">
+            <span class="field-title">Tarot Text & Arcana</span>
             <div class="seg" id="ratioSeg">
-              <button type="button" class="active" data-ratio="square">1:1 (Lumi)</button>
-              <button type="button" data-ratio="portrait">2:3 (Tarot / ST)</button>
+              <button type="button" class="active" data-ratio="portrait">2:3 Tarot</button>
+              <button type="button" data-ratio="square">1:1 Icon</button>
             </div>
           </div>
 
-          <span class="sub-label" style="margin-top:10px;">Frame Style</span>
+          <div class="chip-strip" id="arcanaPresets" style="margin-bottom:8px;">
+            <button type="button" class="tpl-chip active" data-num="XVIII" data-tit="THE MOON">XVIII · The Moon</button>
+            <button type="button" class="tpl-chip" data-num="XIX" data-tit="THE SUN">XIX · The Sun</button>
+            <button type="button" class="tpl-chip" data-num="XVII" data-tit="THE STAR">XVII · The Star</button>
+            <button type="button" class="tpl-chip" data-num="I" data-tit="THE MAGICIAN">I · Magician</button>
+            <button type="button" class="tpl-chip" data-num="XV" data-tit="THE DEVIL">XV · Devil</button>
+            <button type="button" class="tpl-chip" data-num="0" data-tit="THE FOOL">0 · The Fool</button>
+            <button type="button" class="tpl-chip" data-num="XIII" data-tit="DEATH">XIII · Death</button>
+            <button type="button" class="tpl-chip" data-num="VI" data-tit="THE LOVERS">VI · Lovers</button>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div>
+              <span class="sub-label">Numeral</span>
+              <input id="fNumeral" class="input mono" value="XVIII" placeholder="XVIII" />
+            </div>
+            <div style="grid-column: span 2;">
+              <span class="sub-label">Main Title (e.g. THE MOON)</span>
+              <input id="fTarotTitle" class="input" value="THE MOON" placeholder="THE MOON / SONA NAME" />
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <span class="sub-label">Subtitle (optional, e.g. character name or epithet)</span>
+            <input id="fTarotSub" class="input" value="" placeholder="e.g. ZEROTH · leave blank to hide" />
+          </div>
+
+          <span class="sub-label">Frame Design</span>
           <div class="chip-strip" id="frameStyleStrip">
-            <button type="button" class="tpl-chip active" data-fr="tarot">✦ Tarot Arcana</button>
-            <button type="button" class="tpl-chip" data-fr="celestial">☾ Celestial Moon</button>
-            <button type="button" class="tpl-chip" data-fr="arch">Gothic Arch</button>
-            <button type="button" class="tpl-chip" data-fr="ornate">Corner Filigree</button>
-            <button type="button" class="tpl-chip" data-fr="polaroid">Polaroid</button>
-            <button type="button" class="tpl-chip" data-fr="film">35mm Film</button>
-            <button type="button" class="tpl-chip" data-fr="editorial">Editorial</button>
+            <button type="button" class="tpl-chip active" data-fr="baroque">✦ Baroque Ribbon</button>
+            <button type="button" class="tpl-chip" data-fr="deco">❖ Art Deco</button>
+            <button type="button" class="tpl-chip" data-fr="arcana">☾ Classic Arcana</button>
+            <button type="button" class="tpl-chip" data-fr="rope">✧ Mystic Rope</button>
+            <button type="button" class="tpl-chip" data-fr="medallion">★ Twin Medallion</button>
             <button type="button" class="tpl-chip" data-fr="none">Clean</button>
           </div>
 
-          <span class="sub-label" style="margin-top:6px;">Add Decor Overlays (Toggleable)</span>
+          <span class="sub-label">Decor Overlays</span>
           <div class="chip-strip" id="decorStrip">
-            <button type="button" class="tpl-chip active" data-dec="stars">✦ Sparkles</button>
-            <button type="button" class="tpl-chip active" data-dec="moon">☾ Moon & Sun</button>
-            <button type="button" class="tpl-chip" data-dec="corners">❖ Diamonds</button>
+            <button type="button" class="tpl-chip active" data-dec="stars">✦ Corner Stars</button>
             <button type="button" class="tpl-chip active" data-dec="vignette">◐ Soft Vignette</button>
-            <button type="button" class="tpl-chip" data-dec="grain">░ Vintage Grain</button>
+            <button type="button" class="tpl-chip" data-dec="grain">░ Paper Grain</button>
           </div>
 
-          <span class="sub-label" style="margin-top:6px;">Frame Accent Color</span>
-          <div class="swatch-row" id="swatchRow">
-            <button type="button" class="swatch active" data-col="#D7C8AE" style="background:#D7C8AE" title="Tarot Gold"></button>
-            <button type="button" class="swatch" data-col="#F4F1EA" style="background:#F4F1EA" title="Alabaster"></button>
-            <button type="button" class="swatch" data-col="#C9D1D9" style="background:#C9D1D9" title="Chrome Silver"></button>
-            <button type="button" class="swatch" data-col="#E2A4B4" style="background:#E2A4B4" title="Dusty Rose"></button>
-            <button type="button" class="swatch" data-col="#C8524B" style="background:#C8524B" title="Crimson"></button>
-            <button type="button" class="swatch" data-col="#78A88C" style="background:#78A88C" title="Sage"></button>
-            <button type="button" class="swatch" data-col="#6898D6" style="background:#6898D6" title="Cobalt"></button>
-            <button type="button" class="swatch" data-col="#18181A" style="background:#18181A" title="Obsidian"></button>
+          <div class="grid-2" style="margin-top:6px;">
+            <div>
+              <span class="sub-label">Border / Matte Color</span>
+              <div class="swatch-row" id="bgSwatchRow">
+                <button type="button" class="swatch active" data-bg="#F4EFE6" style="background:#F4EFE6" title="Warm Parchment"></button>
+                <button type="button" class="swatch" data-bg="#141417" style="background:#141417" title="Obsidian"></button>
+                <button type="button" class="swatch" data-bg="#151D2E" style="background:#151D2E" title="Midnight Navy"></button>
+                <button type="button" class="swatch" data-bg="#28161C" style="background:#28161C" title="Velvet Wine"></button>
+                <button type="button" class="swatch" data-bg="#16211B" style="background:#16211B" title="Deep Forest"></button>
+                <button type="button" class="swatch" data-bg="#2A203A" style="background:#2A203A" title="Plum Violet"></button>
+              </div>
+            </div>
+            <div>
+              <span class="sub-label">Line / Gold Ink Color</span>
+              <div class="swatch-row" id="inkSwatchRow">
+                <button type="button" class="swatch active" data-col="#8A7254" style="background:#8A7254" title="Antique Bronze"></button>
+                <button type="button" class="swatch" data-col="#D8C39A" style="background:#D8C39A" title="Tarot Gold"></button>
+                <button type="button" class="swatch" data-col="#F3EFE6" style="background:#F3EFE6" title="Ivory White"></button>
+                <button type="button" class="swatch" data-col="#C8D2DC" style="background:#C8D2DC" title="Chrome Silver"></button>
+                <button type="button" class="swatch" data-col="#254C96" style="background:#254C96" title="Cobalt Ink"></button>
+                <button type="button" class="swatch" data-col="#9E3B36" style="background:#9E3B36" title="Crimson"></button>
+              </div>
+            </div>
           </div>
 
           <div class="range-row">
-            <div>
-              <span class="sub-label">Zoom (<span id="zoomVal">100%</span>)</span>
-              <input type="range" id="rZoom" min="100" max="240" value="100" />
-            </div>
-            <div>
-              <span class="sub-label">Pan X</span>
-              <input type="range" id="rOffsetX" min="-50" max="50" value="0" />
-            </div>
-            <div>
-              <span class="sub-label">Pan Y</span>
-              <input type="range" id="rOffsetY" min="-50" max="50" value="0" />
-            </div>
-          </div>
-
-          <div class="grid-2" style="margin-top:10px;">
-            <div>
-              <span class="sub-label">Tarot Numeral (e.g. XVII)</span>
-              <input id="fNumeral" class="input mono" value="XVII" placeholder="0, VII, XVII..." />
-            </div>
-            <div>
-              <span class="sub-label">Bottom Title / Caption</span>
-              <input id="fCaption" class="input" placeholder="Uses Sona Name if blank" />
-            </div>
+            <div><span class="sub-label">Zoom (<span id="zoomVal">100%</span>)</span><input type="range" id="rZoom" min="100" max="240" value="100" /></div>
+            <div><span class="sub-label">Pan X</span><input type="range" id="rOffsetX" min="-50" max="50" value="0" /></div>
+            <div><span class="sub-label">Pan Y</span><input type="range" id="rOffsetY" min="-50" max="50" value="0" /></div>
           </div>
         </div>
       </main>
@@ -803,13 +699,12 @@
             </div>
           </div>
 
-          <!-- Empty State Chooser (Hidden once user creates or loads a book) -->
           <div id="lbEmptyChooser">
             <div class="field-hint" style="margin-bottom:6px;">Choose how you want to start your Sona Lorebook:</div>
             <div class="choice-grid">
               <button type="button" class="choice-card" id="chooseBlankBtn">
                 <strong>＋ Create New Lorebook</strong>
-                <span>Start from scratch with a clean blank entry and full custom control.</span>
+                <span>Start from scratch with a clean blank entry.</span>
               </button>
               <button type="button" class="choice-card" id="chooseYhulBtn">
                 <strong>★ @yhul Simple Template</strong>
@@ -818,7 +713,6 @@
             </div>
           </div>
 
-          <!-- Active Toolbar (Shown once lorebook has entries) -->
           <div id="lbActiveBar" class="hidden">
             <div class="btn-row">
               <button type="button" class="btn sm" id="btnSwitchYhul">★ Load @yhul Template</button>
@@ -836,34 +730,24 @@
       <!-- ============================================================ -->
       <main class="view" id="view-guide">
         <div class="tip-card">
-          <h3>1. Sweet Spot: 150–450 Tokens</h3>
-          <p>Your Persona is sent on <strong>every single message</strong>. Keeping it concise leaves room for chat memory and prevents the AI from blurring your traits.</p>
-          <div class="vs-row">
-            <div class="vs-box bad"><strong>✕ Too heavy:</strong> 1,200 tokens of childhood history and every item in their closet.</div>
-            <div class="vs-box good"><strong>✓ Smart split:</strong> Put appearance, vibe & pronouns in Sona; move NPCs & backstory into the <strong>Lorebook</strong>.</div>
-          </div>
+          <h3>1. Exporting to Lumiverse vs SillyTavern</h3>
+          <ul>
+            <li><strong>Lumiverse:</strong> Use <code>Export ▾ → Lumiverse Persona</code> — exports the exact <code>lumiverse_personas</code> v1 schema with your Title, Folder, and all 5 pronoun fields ready to import directly into Lumiverse.</li>
+            <li><strong>SillyTavern:</strong> Use <code>Export ▾ → SillyTavern Restore</code> — exports ST's native <code>personas</code> + <code>persona_descriptions</code> backup format (or just copy-paste your Sona text if you don't want to overwrite other ST personas).</li>
+          </ul>
         </div>
 
         <div class="tip-card">
-          <h3>2. Observable Details Over Generic Labels</h3>
-          <p>Bots react much better to sensory and behavioral cues than vague adjectives.</p>
+          <h3>2. Sweet Spot: 150–450 Tokens</h3>
+          <p>Your Persona is sent on <strong>every single message</strong>. Keep appearance, vibe, and pronouns in your Sona, and move NPCs, backstory, and chapter notes into the <strong>Lorebook</strong>.</p>
+        </div>
+
+        <div class="tip-card">
+          <h3>3. Observable Details Over Generic Labels</h3>
           <div class="vs-row">
             <div class="vs-box bad"><strong>✕ Vague:</strong> "Very shy, smart, mysterious, kind, has a dark past."</div>
             <div class="vs-box good"><strong>✓ Concrete:</strong> "Fidgets with silver rings when lying; speaks quietly but holds eye contact; smells faintly of cedar."</div>
           </div>
-        </div>
-
-        <div class="tip-card">
-          <h3>3. Pronouns & JanitorAI / ST Macros</h3>
-          <p>Use the <strong>Pronouns & Macro Helper</strong> on the Sona tab to verify all 5 forms (subject, object, possessive, independent possessive, reflexive) and paste a clean line at the top of your persona so bots never misgender {{user}}.</p>
-        </div>
-
-        <div class="tip-card">
-          <h3>4. Sona Lorebook Golden Rules</h3>
-          <ul>
-            <li><strong>Don't use your own Sona's name as a keyword</strong> — it appears in almost every message, so the entry will never turn off.</li>
-            <li>If using <strong>@yhul's template</strong>, keep the Blue <strong>★ NOW</strong> entry short and overwrite old events rather than stacking them.</li>
-          </ul>
         </div>
       </main>
     </div>
@@ -873,8 +757,8 @@
     const YHUL_TEMPLATE = {"entries": {"0": {"uid": 0, "key": [], "keysecondary": [], "comment": "★ NOW — always on (blue)", "content": "━━ RIGHT NOW ━━\nCondition: <injuries, curses, exhaustion — anything still affecting {{user}}>\nNot saying (background): <at most one or two things {{user}} is keeping quiet, and from whom>\nDon't forget: <the one thing the bot keeps getting wrong>\n\n━━ THIS CHAPTER ━━\n1. <Full Name> did <what>; <what happened as a result>.\n2. <Full Name> did <what>; <what happened as a result>.\n3. \n\n━━ STILL OPEN (background threads: they can wait, drift, or go dormant; never force them into a scene) ━━\n- <a promise, threat, or question nobody has answered yet>\n- <another one — keep this list to two or three>\n\nEverything above is background context. Characters don't need to act on, mention, or resolve any of it in a given reply.", "constant": true, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 100, "position": 4, "disable": false, "excludeRecursion": true, "preventRecursion": true, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 2, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": null, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "1": {"uid": 1, "key": ["<chapter name>", "<a place only this chapter used>", "<a thing only this chapter used>"], "keysecondary": [], "comment": "Chapter 1 — <name it>", "content": "WHAT HAPPENED\n1. <Full Name> did <what>; <result>.\n2. <Full Name> did <what>; <result>.\n3. <Full Name> did <what>; <result>.\n\nWHAT IT CHANGED\n- <something about the world or the cast that is now permanently different>\n- <something from this chapter that could still come back later>", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 11, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "2": {"uid": 2, "key": ["<chapter name>"], "keysecondary": [], "comment": "Chapter — COPY ME (turn on when used)", "content": "WHAT HAPPENED\n1. \n2. \n3. \n\nWHAT IT CHANGED\n- \n- ", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 10, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "3": {"uid": 3, "key": ["<Full Name>", "<first name>", "<last name>", "<nickname>"], "keysecondary": [], "comment": "Person — <Name>", "content": "Feels about {{user}}: <one line — warm, wary, obsessed, furious, whatever it is now>\nBetween them: <the current state of the relationship, and the last big moment in it>\nHasn't said (background): <one thing this person feels or wants but hasn't admitted out loud — it can stay unsaid>\nNow knows: <what they learned during this story that they didn't know before>\nStill doesn't know: <what is being kept from them>\nOwes / is owed: <promises, debts, threats>\nRight now: <injured, missing, elsewhere — only if it matters>\n\nDon't retcon what has happened between them. Feelings can still warm, cool, or stall naturally from here.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "4": {"uid": 4, "key": ["<Full Name>"], "keysecondary": [], "comment": "Person — COPY ME (turn on when used)", "content": "Feels about {{user}}: \nBetween them: \nHasn't said (background): \nNow knows: \nStill doesn't know: \nOwes / is owed: \nRight now: \n\nDon't retcon what has happened between them. Feelings can still warm, cool, or stall naturally from here.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "5": {"uid": 5, "key": ["<Place Name>", "<something inside it people mention>", "<what characters call it casually>"], "keysecondary": [], "comment": "Place — <Name>", "content": "Looks and feels like: <2-3 details the bot should keep reusing so it stops re-describing the place differently>\nUsually here: <who you normally run into>\nRules: <what you can't do here, or what's dangerous about it>\nChanged: <damage, new occupants, anything the story altered>", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "6": {"uid": 6, "key": ["<Place Name>"], "keysecondary": [], "comment": "Place — COPY ME (turn on when used)", "content": "Looks and feels like: \nUsually here: \nRules: \nChanged: ", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "7": {"uid": 7, "key": [], "keysecondary": [], "comment": "☆ READ ME FIRST — delete when done (@yhul)", "content": "HOW TO USE THIS BOOK (Template by @yhul)\n\nThere are only two kinds of entry.\n\nBLUE (always on) — just the NOW entry. The bot sees it every single message. Keep it short. Overwrite it, never add to the bottom.\n\nGREEN (keyword) — everything else. The bot only sees it when one of its keywords shows up in the chat. Free until it triggers.\n\nSETTING UP\n1. Fill in NOW. Leave any line blank if it doesn't apply.\n2. Make one Person entry for each character who keeps showing up.\n3. Make one Place entry for each location you keep returning to.\n4. Chapters come later — you won't need one until your first big story beat wraps up.\nTo make a new one: tap Duplicate (❐) on a COPY ME entry, then turn it ON.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 1, "position": 0, "disable": true, "excludeRecursion": true, "preventRecursion": true, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": null, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}}};
 
     const SONA_TEMPLATES = {
-      minimal: `**Name:** <Name> (<Age>)\n**Role:** <Occupation or role in this world>\n\n**Appearance**\n- Build & height: <e.g. 165cm, slim build>\n- Hair & eyes: <color, length, style>\n- Signature details: <scars, glasses, jewelry, scent>\n- Typical outfit: <2-3 visual cues>\n\n**Vibe & Mannerisms**\n- <How they speak or carry themselves>\n- <A subtle nervous habit or tell>`,
-      modern: `### <Full Name>\n- **Age / Role:** <24> · <e.g. Night-shift nurse, student, barista>\n\n**Appearance**\n- <Height, build, hair, eye color>\n- <Usual style: oversized knit, silver rings, canvas tote>\n- <Noticeable detail: faint scar on knuckle, smells like clean soap>\n\n**Demeanor & Speech**\n- <Dry humor, blunt when tired, observant>\n- <Habits: taps pen when thinking, avoids small talk>`,
+      minimal: `**Name:** <Name> (<Age>)\n**Role:** <Occupation or role>\n\n**Appearance**\n- Build & height: <e.g. 165cm, slim>\n- Hair & eyes: <color, length, style>\n- Signature details: <scars, glasses, jewelry, scent>\n- Typical outfit: <2-3 visual cues>\n\n**Vibe & Mannerisms**\n- <How they speak or carry themselves>\n- <A subtle nervous habit or tell>`,
+      modern: `### <Full Name>\n- **Age / Role:** <24> · <e.g. Night-shift nurse, student, barista>\n\n**Appearance**\n- <Height, build, hair, eye color>\n- <Usual style: oversized knit, silver rings, canvas tote>\n\n**Demeanor & Speech**\n- <Dry humor, blunt when tired, observant>\n- <Habits: taps pen when thinking, avoids small talk>`,
       fantasy: `### <Full Name / Alias>\n- **Race / Age / Role:** <Human> · <Adult> · <Apothecary / Wandering swordsmith>\n\n**Appearance**\n- <Height, build, skin, hair & eyes>\n- <Attire: weathered cloak, leather bracers, satchel of herbs>\n\n**Abilities & Limits**\n- **Strength:** <1-2 clear skills>\n- **Weakness:** <1 real vulnerability so scenes have stakes>`,
       compact: `Name: <Name> (<Age>)\nAppearance: <height/build>, <hair>, <eyes>, <1 signature detail>, wears <outfit>.\nVibe: <3 concrete traits + 1 habit>.`,
       blank: ''
@@ -888,25 +772,34 @@
       hethey:  { sub: 'he/they',  obj: 'him/them', pos: 'his/their', posP: 'his/theirs',  ref: 'himself/themselves' }
     };
 
-    let sona = { name: '', description: '', pronouns: { ...PRO_PRESETS.she } };
-    let lbEntries = []; // Starts EMPTY by default so user chooses New vs @yhul template!
+    let sona = {
+      name: '',
+      title: '',
+      folder: '',
+      description: '',
+      pronouns: { ...PRO_PRESETS.she }
+    };
+    let lbEntries = [];
     let avatarImgObj = null;
     let frameState = {
-      ratio: 'square',
-      style: 'tarot',
-      color: '#D7C8AE',
+      ratio: 'portrait',
+      style: 'baroque',
+      bgColor: '#F4EFE6',
+      inkColor: '#8A7254',
       zoom: 100,
       offsetX: 0,
       offsetY: 0,
-      numeral: 'XVII',
-      caption: '',
-      decor: { stars: true, moon: true, corners: false, vignette: true, grain: false }
+      numeral: 'XVIII',
+      title: 'THE MOON',
+      subtitle: '',
+      decor: { stars: true, vignette: true, grain: false }
     };
 
     const $ = id => document.getElementById(id);
     const estTok = s => s ? Math.ceil(String(s).trim().length / 4) : 0;
     const escHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2000); };
+    const makeUuid = () => (crypto?.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==='x'?r:(r&0x3|0x8)).toString(16); }));
 
     // =========================================================================
     // NAV, DROPDOWN & THEME
@@ -927,12 +820,12 @@
     $('doToggleTheme').addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('sona_v2_theme', next);
+      localStorage.setItem('sona_v3_theme', next);
       updateThemeIcon(next);
     });
 
     // =========================================================================
-    // PRONOUNS & MACRO HELPER
+    // PRONOUNS & MARKDOWN
     // =========================================================================
     function updatePronounUI() {
       const p = sona.pronouns;
@@ -940,21 +833,13 @@
       const nm = sona.name.trim() || '{{user}}';
       $('proPreview').innerHTML = `${escHtml(nm)} adjusted <strong>${escHtml(p.pos)}</strong> coat and smiled to <strong>${escHtml(p.ref)}</strong>, knowing <strong>${escHtml(p.sub)}</strong> still kept the key with <strong>${escHtml(p.obj)}</strong> — it was <strong>${escHtml(p.posP)}</strong>.`;
     }
-
-    function getPronounBlock() {
-      const p = sona.pronouns;
-      return `**Pronouns:** ${p.sub}/${p.obj}/${p.pos}/${p.posP}/${p.ref}`;
-    }
+    const getPronounBlock = () => `**Pronouns:** ${sona.pronouns.sub}/${sona.pronouns.obj}/${sona.pronouns.pos}/${sona.pronouns.posP}/${sona.pronouns.ref}`;
 
     document.querySelectorAll('#proPresets .tpl-chip').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('#proPresets .tpl-chip').forEach(x => x.classList.remove('active'));
       btn.classList.add('active');
       sona.pronouns = { ...PRO_PRESETS[btn.dataset.pro] };
-      $('pSub').value = sona.pronouns.sub;
-      $('pObj').value = sona.pronouns.obj;
-      $('pPos').value = sona.pronouns.pos;
-      $('pPosP').value = sona.pronouns.posP;
-      $('pRef').value = sona.pronouns.ref;
+      $('pSub').value = sona.pronouns.sub; $('pObj').value = sona.pronouns.obj; $('pPos').value = sona.pronouns.pos; $('pPosP').value = sona.pronouns.posP; $('pRef').value = sona.pronouns.ref;
       updatePronounUI();
     }));
 
@@ -968,24 +853,15 @@
 
     $('btnCopyPro').addEventListener('click', () => navigator.clipboard.writeText(getPronounBlock()).then(() => toast('Copied pronoun block!')));
     $('btnInsertPro').addEventListener('click', () => {
-      const blk = getPronounBlock();
-      sona.description = blk + (sona.description.trim() ? '\n' + sona.description : '');
+      sona.description = getPronounBlock() + (sona.description.trim() ? '\n' + sona.description : '');
       $('fSonaDesc').value = sona.description;
       $('mdPreviewWrap').innerHTML = renderMarkdown(sona.description);
-      updateSonaStats();
-      toast('Inserted pronouns at top of Sona!');
+      updateSonaStats(); toast('Inserted pronouns!');
     });
 
-    // =========================================================================
-    // MARKDOWN PREVIEW & SONA STATS
-    // =========================================================================
     function renderMarkdown(md) {
-      if (!md.trim()) return '<p style="color:var(--ink-3);font-style:italic;">Nothing to preview yet. Switch to Write or tap a starter template.</p>';
-      let html = escHtml(md);
-      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-      html = html.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+      if (!md.trim()) return '<p style="color:var(--ink-3);font-style:italic;">Nothing to preview yet.</p>';
+      let html = escHtml(md).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/~~([^~]+)~~/g, '<del>$1</del>');
       const lines = html.split('\n');
       let out = '', inUl = false, inOl = false;
       const close = () => { if (inUl) { out += '</ul>'; inUl = false; } if (inOl) { out += '</ol>'; inOl = false; } };
@@ -1001,13 +877,11 @@
         if (/^\d+\.\s+/.test(t)) { if (inUl) { out += '</ul>'; inUl = false; } if (!inOl) { out += '<ol>'; inOl = true; } out += `<li>${t.replace(/^\d+\.\s+/, '')}</li>`; return; }
         close(); out += `<p>${t}</p>`;
       });
-      close();
-      return out;
+      close(); return out;
     }
 
     document.querySelectorAll('#mdModeSeg button').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('#mdModeSeg button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('#mdModeSeg button').forEach(b => b.classList.remove('active')); btn.classList.add('active');
       const isPrev = btn.dataset.md === 'preview';
       $('mdWriteWrap').classList.toggle('hidden', isPrev);
       $('mdPreviewWrap').classList.toggle('hidden', !isPrev);
@@ -1029,15 +903,12 @@
       $('lbSummary').textContent = `${lbEntries.length} entries · ${blueCount} blue · ${greenCount} green · ~${allLbTok} tok`;
 
       const hEl = $('sonaHealth'), tips = [], txt = sona.description.trim();
-      if (!txt) tips.push({ cls: 'info', msg: '💡 Pick a starter template above or tap "+ Insert" on Pronouns to begin.' });
+      if (!txt) tips.push({ cls: 'info', msg: '💡 Pick a starter template above or import a Lumiverse / ST persona JSON.' });
       else {
-        if (sTok < 60) tips.push({ cls: 'info', msg: `Short & snappy (${sTok} tok). Add 2–3 visual cues or habits so bots have concrete details.` });
+        if (sTok < 60) tips.push({ cls: 'info', msg: `Short & snappy (${sTok} tok). Add 2–3 concrete visual cues or habits.` });
         else if (sTok <= 480) tips.push({ cls: 'ok', msg: `✓ Great token budget (${sTok} tok) — crisp enough for every turn.` });
         else tips.push({ cls: 'warn', msg: `⚠ Heavy persona (${sTok} tok). Move backstory or NPCs into the Lorebook tab.` });
         if (/\b(i am|my hair|my eyes|i have)\b/i.test(txt)) tips.push({ cls: 'warn', msg: 'Tip: 3rd-person ("Has dark hair") works cleaner than 1st-person ("My hair").' });
-        if (sona.name.trim() && lbEntries.some(e => !e.constant && !e.disable && (e.key || []).some(k => k.toLowerCase() === sona.name.trim().toLowerCase()))) {
-          tips.push({ cls: 'warn', msg: `⚠ Your Sona name "${sona.name.trim()}" is a Lorebook keyword — it will stay stuck ON every turn!` });
-        }
       }
       hEl.innerHTML = tips.map(t => `<div class="h-row ${t.cls}">${escHtml(t.msg)}</div>`).join('');
     }
@@ -1051,7 +922,9 @@
       updateSonaStats(); toast(`Loaded ${btn.textContent.trim()} template`);
     }));
 
-    $('hdrNameIn').addEventListener('input', () => { sona.name = $('hdrNameIn').value; updatePronounUI(); updateSonaStats(); drawFrame(); });
+    $('hdrNameIn').addEventListener('input', () => { sona.name = $('hdrNameIn').value; updatePronounUI(); updateSonaStats(); });
+    $('fTitle').addEventListener('input', () => { sona.title = $('fTitle').value; });
+    $('fFolder').addEventListener('input', () => { sona.folder = $('fFolder').value; });
     $('fSonaDesc').addEventListener('input', () => { sona.description = $('fSonaDesc').value; updateSonaStats(); });
 
     let focusCb = null;
@@ -1064,7 +937,7 @@
     $('expSonaBtn').addEventListener('click', () => openFocusModal('Persona Description', sona.description, v => { sona.description = v; $('fSonaDesc').value = v; updateSonaStats(); }));
 
     // =========================================================================
-    // FIXED & UPGRADED TAROT / DECOR AVATAR FRAME ENGINE
+    // HIGH-CRAFT TAROT FRAME ENGINE (800x1200 / 800x800 RETINA CANVAS)
     // =========================================================================
     const canvas = $('frameCanvas');
     const ctx = canvas.getContext('2d');
@@ -1076,14 +949,12 @@
         const img = new Image();
         img.onload = () => {
           avatarImgObj = img;
-          // Reset pan/zoom so every new photo fills cleanly with zero black gaps!
           frameState.zoom = 100; frameState.offsetX = 0; frameState.offsetY = 0;
           $('rZoom').value = 100; $('zoomVal').textContent = '100%';
           $('rOffsetX').value = 0; $('rOffsetY').value = 0;
           $('hdrAvatarImg').src = ev.target.result;
           $('avatarBtn').classList.add('has-img');
-          drawFrame();
-          toast('Picture loaded!');
+          drawFrame(); toast('Picture loaded!');
         };
         img.src = ev.target.result;
       };
@@ -1094,10 +965,21 @@
     $('btnPickImg').addEventListener('click', () => $('avatarFile').click());
     $('avatarFile').addEventListener('change', e => handleAvatarUpload(e.target.files[0]));
 
+    function drawStar8(cx, cy, rOuter, rInner) {
+      ctx.beginPath();
+      for (let i = 0; i < 16; i++) {
+        const r = i % 2 === 0 ? rOuter : rInner;
+        const a = (Math.PI / 8) * i - Math.PI / 2;
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+
     function drawStar4(cx, cy, r) {
       ctx.beginPath();
       for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? r : r * 0.24;
+        const rad = i % 2 === 0 ? r : r * 0.22;
         const a = (Math.PI / 4) * i;
         const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
         i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
@@ -1110,237 +992,401 @@
       ctx.fillStyle = fgCol;
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = bgCol;
-      ctx.beginPath(); ctx.arc(cx + r * 0.38, cy - r * 0.14, r * 0.85, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + r * 0.40, cy - r * 0.12, r * 0.84, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
-    function drawFrame() {
-      const W = 600;
-      const H = frameState.ratio === 'portrait' ? 900 : 600;
-      canvas.width = W;
-      canvas.height = H;
-
-      const col = frameState.color;
-      const st = frameState.style;
-      const dec = frameState.decor;
-      const isDarkCol = col === '#18181A';
-      const cardBg = (st === 'polaroid') ? col : '#121215';
-
-      ctx.fillStyle = cardBg;
-      ctx.fillRect(0, 0, W, H);
-
-      // Define inner image viewport
-      let padX = 0, padTop = 0, padBot = 0;
-      if (st === 'polaroid') { padX = 36; padTop = 36; padBot = 124; }
-      else if (st === 'film') { padX = 48; padTop = 42; padBot = 42; }
-      else if (st === 'tarot') { padX = 34; padTop = 64; padBot = 78; }
-      else if (st === 'arch') { padX = 30; padTop = 34; padBot = 58; }
-
-      const iw = W - padX * 2;
-      const ih = H - padTop - padBot;
-
-      // Clip path (Arched for Tarot / Gothic Arch, Rect for others)
-      ctx.save();
-      ctx.beginPath();
-      if (st === 'tarot' || st === 'arch') {
-        const archR = iw / 2;
-        const archCy = padTop + archR * 0.62;
-        ctx.moveTo(padX, padTop + ih);
-        ctx.lineTo(padX, archCy);
-        ctx.quadraticCurveTo(padX, padTop, padX + iw / 2, padTop);
-        ctx.quadraticCurveTo(padX + iw, padTop, padX + iw, archCy);
-        ctx.lineTo(padX + iw, padTop + ih);
-        ctx.closePath();
-      } else {
-        ctx.rect(padX, padTop, iw, ih);
-      }
-      ctx.clip();
-
-      // Draw Image with strict cover math + clamped pan (no accidental black voids!)
+    function drawCoverImage(x, y, w, h) {
       if (avatarImgObj && avatarImgObj.naturalWidth > 0) {
-        const coverScale = Math.max(iw / avatarImgObj.naturalWidth, ih / avatarImgObj.naturalHeight);
+        const coverScale = Math.max(w / avatarImgObj.naturalWidth, h / avatarImgObj.naturalHeight);
         const scale = coverScale * (frameState.zoom / 100);
         const dw = avatarImgObj.naturalWidth * scale;
         const dh = avatarImgObj.naturalHeight * scale;
-        const maxPanX = Math.max(0, (dw - iw) / 2);
-        const maxPanY = Math.max(0, (dh - ih) / 2);
-        // Allow gentle extra pan even at 100% only along the overflow axis
-        const dx = padX + (iw - dw) / 2 + (frameState.offsetX / 50) * maxPanX;
-        const dy = padTop + (ih - dh) / 2 + (frameState.offsetY / 50) * maxPanY;
+        const maxX = Math.max(0, (dw - w) / 2);
+        const maxY = Math.max(0, (dh - h) / 2);
+        const dx = x + (w - dw) / 2 + (frameState.offsetX / 50) * maxX;
+        const dy = y + (h - dh) / 2 + (frameState.offsetY / 50) * maxY;
         ctx.drawImage(avatarImgObj, dx, dy, dw, dh);
       } else {
-        const g = ctx.createLinearGradient(0, 0, W, H);
-        g.addColorStop(0, '#232328'); g.addColorStop(1, '#141417');
-        ctx.fillStyle = g; ctx.fillRect(padX, padTop, iw, ih);
+        const g = ctx.createLinearGradient(x, y, x + w, y + h);
+        g.addColorStop(0, '#23242B'); g.addColorStop(1, '#15161B');
+        ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
         ctx.fillStyle = 'rgba(242,239,233,0.45)';
-        ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+        ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('Upload a picture to preview', W / 2, padTop + ih / 2);
+        ctx.fillText('Upload a picture to preview', x + w / 2, y + h / 2);
       }
+    }
 
-      // Soft Vignette Overlay (toggleable)
+    function drawFrame() {
+      const W = 800;
+      const H = frameState.ratio === 'portrait' ? 1200 : 800;
+      canvas.width = W;
+      canvas.height = H;
+
+      const bg = frameState.bgColor;
+      const ink = frameState.inkColor;
+      const st = frameState.style;
+      const dec = frameState.decor;
+      const num = frameState.numeral.trim();
+      const title = frameState.title.trim();
+      const sub = frameState.subtitle.trim();
+
+      // Fill outer card matte
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Viewport geometry per style
+      let vx = 0, vy = 0, vw = W, vh = H;
+      if (st === 'baroque')    { vx = 62; vy = 66; vw = W - 124; vh = H - 156; }
+      else if (st === 'deco')  { vx = 86; vy = 86; vw = W - 172; vh = H - 230; }
+      else if (st === 'arcana'){ vx = 52; vy = 96; vw = W - 104; vh = H - 208; }
+      else if (st === 'rope')  { vx = 56; vy = 56; vw = W - 112; vh = H - 112; }
+      else if (st === 'medallion') { vx = 112; vy = 54; vw = W - 224; vh = H - 224; }
+
+      // Clip & Draw Artwork
+      ctx.save();
+      ctx.beginPath();
+      if (st === 'baroque' || st === 'rope') {
+        const r = 26;
+        ctx.roundRect(vx, vy, vw, vh, r);
+      } else if (st === 'deco') {
+        // Concave notched corners (like 1000707907.jpg)
+        const n = 34;
+        ctx.moveTo(vx + n, vy);
+        ctx.lineTo(vx + vw - n, vy);
+        ctx.arc(vx + vw, vy, n, Math.PI, Math.PI / 2, true);
+        ctx.lineTo(vx + vw, vy + vh - n);
+        ctx.arc(vx + vw, vy + vh, n, -Math.PI / 2, Math.PI, true);
+        ctx.lineTo(vx + n, vy + vh);
+        ctx.arc(vx, vy + vh, n, 0, -Math.PI / 2, true);
+        ctx.lineTo(vx, vy + n);
+        ctx.arc(vx, vy, n, Math.PI / 2, 0, true);
+        ctx.closePath();
+      } else if (st === 'arcana') {
+        ctx.roundRect(vx, vy, vw, vh, 18);
+      } else {
+        ctx.rect(vx, vy, vw, vh);
+      }
+      ctx.clip();
+
+      drawCoverImage(vx, vy, vw, vh);
+
+      // Soft Vignette inside art
       if (dec.vignette) {
-        const rg = ctx.createRadialGradient(W/2, padTop + ih/2, Math.min(iw,ih)*0.28, W/2, padTop + ih/2, Math.max(iw,ih)*0.72);
+        const rg = ctx.createRadialGradient(vx + vw/2, vy + vh/2, Math.min(vw,vh)*0.30, vx + vw/2, vy + vh/2, Math.max(vw,vh)*0.72);
         rg.addColorStop(0, 'rgba(0,0,0,0)');
-        rg.addColorStop(1, 'rgba(8,8,10,0.68)');
-        ctx.fillStyle = rg; ctx.fillRect(padX, padTop, iw, ih);
-      }
-
-      // Vintage Grain Overlay (toggleable)
-      if (dec.grain) {
-        ctx.fillStyle = 'rgba(255,255,255,0.04)';
-        for (let i = 0; i < 420; i++) {
-          ctx.fillRect(padX + Math.random() * iw, padTop + Math.random() * ih, 2, 2);
-        }
+        rg.addColorStop(1, 'rgba(8,8,12,0.52)');
+        ctx.fillStyle = rg; ctx.fillRect(vx, vy, vw, vh);
       }
       ctx.restore();
 
       // ===================================================================
-      // FRAME STYLES
+      // 1. BAROQUE RIBBON TAROT (Inspired by 1000707906.jpg)
       // ===================================================================
-      ctx.strokeStyle = col;
-      ctx.fillStyle = col;
-      const cap = frameState.caption.trim() || sona.name.trim() || 'THE STAR';
-      const num = frameState.numeral.trim() || 'XVII';
+      if (st === 'baroque') {
+        ctx.strokeStyle = ink; ctx.fillStyle = ink;
+        // Double outer frame with rounded corners
+        ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(vx, vy, vw, vh, 26); ctx.stroke();
+        ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(vx - 10, vy - 10, vw + 20, vh + 20, 32); ctx.stroke();
 
-      if (st === 'tarot') {
-        // Outer double tarot border
-        ctx.lineWidth = 2.5; ctx.strokeRect(14, 14, W - 28, H - 28);
-        ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.strokeRect(22, 22, W - 44, H - 44); ctx.globalAlpha = 1;
-
-        // Arched inner stroke
-        const archCy = padTop + (iw / 2) * 0.62;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(padX, padTop + ih);
-        ctx.lineTo(padX, archCy);
-        ctx.quadraticCurveTo(padX, padTop, padX + iw / 2, padTop);
-        ctx.quadraticCurveTo(padX + iw, padTop, padX + iw, archCy);
-        ctx.lineTo(padX + iw, padTop + ih);
-        ctx.closePath();
-        ctx.stroke();
-
-        // Top Roman Numeral Cartouche
-        ctx.font = '600 22px "Newsreader", Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(num, W / 2, 48);
-
-        // Bottom Tarot Title Cartouche
-        ctx.lineWidth = 1.4;
-        ctx.strokeRect(padX + 24, H - 62, iw - 48, 34);
-        ctx.font = '600 18px "Newsreader", Georgia, serif';
-        ctx.fillText(cap.toUpperCase(), W / 2, H - 39);
-      }
-
-      if (st === 'celestial') {
-        ctx.lineWidth = 2; ctx.strokeRect(18, 18, W - 36, H - 36);
-        ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.strokeRect(27, 27, W - 54, H - 54); ctx.globalAlpha = 1;
-        // Orbit arc at top
-        ctx.beginPath(); ctx.arc(W / 2, 46, 20, 0, Math.PI * 2); ctx.fillStyle = '#121215'; ctx.fill();
-        ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
-        drawCrescent(W / 2, 46, 11, '#121215', col);
-        // Bottom plate
-        ctx.fillStyle = 'rgba(18,18,21,0.78)'; ctx.fillRect(W/2 - 125, H - 54, 250, 28);
-        ctx.strokeRect(W/2 - 125, H - 54, 250, 28);
-        ctx.fillStyle = col; ctx.font = 'italic 500 16px "Newsreader", Georgia, serif'; ctx.textAlign = 'center';
-        ctx.fillText(cap, W / 2, H - 35);
-      }
-
-      if (st === 'arch') {
-        const archCy = padTop + (iw / 2) * 0.62;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(padX, padTop + ih); ctx.lineTo(padX, archCy);
-        ctx.quadraticCurveTo(padX, padTop, padX + iw / 2, padTop);
-        ctx.quadraticCurveTo(padX + iw, padTop, padX + iw, archCy);
-        ctx.lineTo(padX + iw, padTop + ih); ctx.closePath(); ctx.stroke();
-        ctx.lineWidth = 1; ctx.globalAlpha = 0.5; ctx.strokeRect(16, 16, W - 32, H - 32); ctx.globalAlpha = 1;
-        ctx.font = '500 17px "Newsreader", Georgia, serif'; ctx.textAlign = 'center';
-        ctx.fillText(cap.toUpperCase(), W / 2, H - 24);
-      }
-
-      if (st === 'ornate') {
-        ctx.lineWidth = 2; ctx.strokeRect(22, 22, W - 44, H - 44);
-        [[22,22,1,1],[W-22,22,-1,1],[22,H-22,1,-1],[W-22,H-22,-1,-1]].forEach(([cx,cy,sx,sy]) => {
-          ctx.save(); ctx.translate(cx,cy); ctx.scale(sx,sy);
-          ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(0,44); ctx.lineTo(0,0); ctx.lineTo(44,0); ctx.stroke();
-          ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(11,28); ctx.lineTo(11,11); ctx.lineTo(28,11); ctx.stroke();
-          ctx.beginPath(); ctx.arc(11,11,3.5,0,Math.PI*2); ctx.fill();
+        // Ornate scrolled corners
+        [[vx, vy, 1, 1], [vx + vw, vy, -1, 1], [vx, vy + vh, 1, -1], [vx + vw, vy + vh, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+          ctx.save(); ctx.translate(cx, cy); ctx.scale(sx, sy);
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-14, 48); ctx.bezierCurveTo(-24, 10, -10, -24, 48, -14);
+          ctx.stroke();
+          ctx.beginPath(); ctx.arc(-6, -6, 6, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         });
-      }
 
-      if (st === 'polaroid') {
-        ctx.fillStyle = isDarkCol ? '#F4F1EA' : '#1A1A1C';
-        ctx.font = 'italic 500 32px "Newsreader", Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(cap, W / 2, H - 48);
-      }
+        // Top Notched Shield for Roman Numeral + Hanging Star
+        if (num) {
+          const sw = 156, sh = 58, sx = W/2 - sw/2, sy = vy - 26;
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy); ctx.lineTo(sx + sw, sy);
+          ctx.lineTo(sx + sw - 12, sy + sh - 12);
+          ctx.lineTo(W/2, sy + sh + 10);
+          ctx.lineTo(sx + 12, sy + sh - 12);
+          ctx.closePath();
+          ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = ink; ctx.stroke();
 
-      if (st === 'film') {
-        ctx.fillStyle = col; ctx.globalAlpha = 0.78;
-        for (let y = 26; y < H - 20; y += 44) { ctx.fillRect(14, y, 20, 24); ctx.fillRect(W - 34, y, 20, 24); }
-        ctx.globalAlpha = 1; ctx.lineWidth = 1.5; ctx.strokeRect(padX, padTop, iw, ih);
-        ctx.font = '600 12px "JetBrains Mono", monospace';
-        ctx.textAlign = 'left'; ctx.fillText('400TX · ' + num, padX, 27);
-        ctx.textAlign = 'right'; ctx.fillText(cap.toUpperCase(), W - padX, H - 15);
-      }
+          ctx.fillStyle = ink;
+          ctx.font = '600 32px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(num, W/2, sy + 38);
+          drawStar8(W/2, sy + sh + 22, 14, 5);
+        }
 
-      if (st === 'editorial') {
-        ctx.lineWidth = 2.5; ctx.strokeRect(18, 18, W - 36, H - 36);
-        ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.strokeRect(28, 28, W - 56, H - 56); ctx.globalAlpha = 1;
+        // Bottom Curved Ribbon Banner
+        if (title) {
+          const rw = Math.min(vw - 40, 440), rh = 58, rx = W/2 - rw/2, ry = vy + vh - 24;
+          // Ribbon tails
+          ctx.fillStyle = ink; ctx.globalAlpha = 0.22;
+          ctx.fillRect(rx - 34, ry + 14, 38, rh - 10);
+          ctx.fillRect(rx + rw - 4, ry + 14, 38, rh - 10);
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+          ctx.strokeRect(rx - 34, ry + 14, 38, rh - 10);
+          ctx.strokeRect(rx + rw - 4, ry + 14, 38, rh - 10);
+
+          // Main ribbon plate
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, 12); ctx.fill();
+          ctx.lineWidth = 3; ctx.stroke();
+          ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(rx + 6, ry + 6, rw - 12, rh - 12, 8); ctx.stroke();
+
+          ctx.fillStyle = ink;
+          ctx.font = '600 26px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title.toUpperCase(), W/2, ry + 38);
+        }
+
+        // Clean Spaced Subtitle below ribbon
+        if (sub) {
+          ctx.fillStyle = ink;
+          ctx.font = '600 17px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(sub.toUpperCase().split('').join(' '), W/2, H - 24);
+        }
       }
 
       // ===================================================================
-      // TOGGLEABLE DECOR OVERLAYS
+      // 2. ART DECO GEOMETRIC (Inspired by 1000707907.jpg)
       // ===================================================================
-      ctx.fillStyle = col; ctx.strokeStyle = col;
-      if (dec.stars) {
-        drawStar4(44, 44, 13);
-        drawStar4(W - 44, 44, 10);
-        drawStar4(44, H - 44, 10);
-        drawStar4(W - 44, H - 44, 13);
-        drawStar4(W - 62, 62, 5);
-        drawStar4(62, H - 62, 5);
-      }
-      if (dec.moon && st !== 'celestial') {
-        drawCrescent(W - 56, 56, 12, '#121215', col);
-        ctx.beginPath(); ctx.arc(56, 56, 6, 0, Math.PI * 2); ctx.fill();
-      }
-      if (dec.corners) {
-        [[W/2, 22], [W/2, H - 22], [22, H/2], [W - 22, H/2]].forEach(([dx, dy]) => {
-          ctx.beginPath(); ctx.moveTo(dx, dy - 7); ctx.lineTo(dx + 5, dy); ctx.lineTo(dx, dy + 7); ctx.lineTo(dx - 5, dy); ctx.closePath(); ctx.fill();
+      if (st === 'deco') {
+        // Subtle architectural grid on matte
+        ctx.strokeStyle = ink; ctx.globalAlpha = 0.08; ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 36) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        for (let gy = 0; gy < H; gy += 36) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+        ctx.globalAlpha = 1;
+
+        // Double concave notched border
+        const drawNotched = (x, y, w, h, n) => {
+          ctx.beginPath();
+          ctx.moveTo(x + n, y); ctx.lineTo(x + w - n, y);
+          ctx.arc(x + w, y, n, Math.PI, Math.PI / 2, true);
+          ctx.lineTo(x + w, y + h - n);
+          ctx.arc(x + w, y + h, n, -Math.PI / 2, Math.PI, true);
+          ctx.lineTo(x + n, y + h);
+          ctx.arc(x, y + h, n, 0, -Math.PI / 2, true);
+          ctx.lineTo(x, y + n);
+          ctx.arc(x, y, n, Math.PI / 2, 0, true);
+          ctx.closePath(); ctx.stroke();
+        };
+        ctx.strokeStyle = ink; ctx.lineWidth = 3; drawNotched(vx, vy, vw, vh, 34);
+        ctx.lineWidth = 1.4; drawNotched(vx - 12, vy - 12, vw + 24, vh + 24, 40);
+
+        // Minimal geometric triangles at corners
+        ctx.fillStyle = ink;
+        [[vx - 26, vy - 26], [vx + vw + 26, vy - 26], [vx - 26, vy + vh + 26], [vx + vw + 26, vy + vh + 26]].forEach(([tx, ty]) => {
+          ctx.beginPath(); ctx.moveTo(tx, ty - 7); ctx.lineTo(tx + 7, ty + 6); ctx.lineTo(tx - 7, ty + 6); ctx.closePath(); ctx.fill();
         });
+
+        // Bottom Editorial Typography Stack (Numeral + Title + Subtitle)
+        const baseY = vy + vh + 58;
+        ctx.fillStyle = ink; ctx.textAlign = 'center';
+        if (num) {
+          ctx.font = '600 34px "Cinzel", Georgia, serif';
+          ctx.fillText(num, W/2, baseY);
+        }
+        if (title) {
+          ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(title.toUpperCase().split('').join(' '), W/2, baseY + 34);
+        }
+        if (sub) {
+          ctx.globalAlpha = 0.72;
+          ctx.font = '500 13px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(sub.toUpperCase(), W/2, baseY + 56);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // ===================================================================
+      // 3. CLASSIC ARCANA (Inspired by 1000707908.jpg)
+      // ===================================================================
+      if (st === 'arcana') {
+        ctx.strokeStyle = ink; ctx.fillStyle = ink;
+        ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(22, 22, W - 44, H - 44, 24); ctx.stroke();
+        ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(vx, vy, vw, vh, 18); ctx.stroke();
+
+        // Top oval arch cartouche for Numeral
+        if (num) {
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.ellipse(W/2, vy - 8, 92, 42, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = ink; ctx.stroke();
+          ctx.fillStyle = ink;
+          ctx.font = '600 34px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(num, W/2, vy + 4);
+        }
+
+        // Bottom clean title bar
+        if (title) {
+          ctx.fillStyle = ink;
+          ctx.font = '700 34px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title.toUpperCase(), W/2, H - 56);
+        }
+        if (sub) {
+          ctx.globalAlpha = 0.75;
+          ctx.font = 'italic 500 16px "Newsreader", Georgia, serif';
+          ctx.fillText(sub, W/2, H - 30);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // ===================================================================
+      // 4. MYSTIC ROPE & ARCH CUTOUT (Inspired by 1000707909.jpg)
+      // ===================================================================
+      if (st === 'rope') {
+        ctx.strokeStyle = ink; ctx.fillStyle = ink;
+        // Double border with dashed "rope" groove between them
+        ctx.lineWidth = 3.5; ctx.beginPath(); ctx.roundRect(vx, vy, vw, vh, 26); ctx.stroke();
+        ctx.save();
+        ctx.setLineDash([4, 6]); ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.roundRect(vx - 8, vy - 8, vw + 16, vh + 16, 30); ctx.stroke();
+        ctx.restore();
+        ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(vx - 15, vy - 15, vw + 30, vh + 30, 34); ctx.stroke();
+
+        // Top-left Numeral badge (like "XV" in 1000707909.jpg)
+        if (num) {
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.roundRect(vx + 18, vy + 18, 96, 62, 12); ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = ink; ctx.stroke();
+          ctx.fillStyle = ink;
+          ctx.font = '700 34px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(num, vx + 66, vy + 60);
+        }
+
+        // Bottom-center half-oval arch cutout for Title (like "DEVIL")
+        if (title) {
+          const aw = 280, ah = 84;
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.moveTo(W/2 - aw/2, vy + vh + 4);
+          ctx.quadraticCurveTo(W/2 - aw/2, vy + vh - ah, W/2, vy + vh - ah);
+          ctx.quadraticCurveTo(W/2 + aw/2, vy + vh - ah, W/2 + aw/2, vy + vh + 4);
+          ctx.closePath(); ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = ink; ctx.stroke();
+
+          ctx.fillStyle = ink;
+          ctx.font = '700 28px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title.toUpperCase(), W/2, vy + vh - 22);
+        }
+      }
+
+      // ===================================================================
+      // 5. TWIN MEDALLION (Inspired by 1000707905.jpg)
+      // ===================================================================
+      if (st === 'medallion') {
+        ctx.strokeStyle = ink; ctx.fillStyle = ink;
+        // Center art border
+        ctx.lineWidth = 3; ctx.strokeRect(vx, vy, vw, vh);
+
+        // Left & Right Decorative Side Pillars
+        ctx.lineWidth = 2;
+        ctx.strokeRect(24, vy + 110, 66, vh - 110);
+        ctx.strokeRect(W - 90, vy + 110, 66, vh - 110);
+
+        // Top-Left Moon Medallion & Top-Right Star Medallion
+        ctx.fillStyle = bg; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(24, vy, 66, 92, 33); ctx.fill(); ctx.stroke();
+        drawCrescent(57, vy + 46, 20, bg, ink);
+
+        ctx.beginPath(); ctx.roundRect(W - 90, vy, 66, 92, 33); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = ink; drawStar8(W - 57, vy + 46, 22, 8);
+
+        // Bottom Center Seal
+        ctx.fillStyle = bg; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(W/2, vy + vh, 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = ink;
+        if (num) {
+          ctx.font = '700 18px "Cinzel", Georgia, serif'; ctx.textAlign = 'center';
+          ctx.fillText(num, W/2, vy + vh + 7);
+        } else {
+          drawStar8(W/2, vy + vh, 16, 6);
+        }
+
+        // Bold Title flanked by 8-point stars + Pill Subtitle
+        if (title) {
+          const ty = vy + vh + 82;
+          ctx.fillStyle = ink;
+          ctx.font = '700 34px "Cinzel", Georgia, serif'; ctx.textAlign = 'center';
+          ctx.fillText(title.toUpperCase(), W/2, ty);
+          drawStar8(vx + 28, ty - 10, 20, 6);
+          drawStar8(vx + vw - 28, ty - 10, 20, 6);
+        }
+        if (sub) {
+          const sy = vy + vh + 114;
+          ctx.lineWidth = 2; ctx.strokeStyle = ink;
+          ctx.beginPath(); ctx.roundRect(W/2 - 110, sy - 16, 220, 30, 15); ctx.stroke();
+          ctx.fillStyle = ink; ctx.font = '600 15px "Cinzel", Georgia, serif'; ctx.textAlign = 'center';
+          ctx.fillText(sub.toUpperCase(), W/2, sy + 4);
+        }
+      }
+
+      // ===================================================================
+      // OPTIONAL DECOR OVERLAYS
+      // ===================================================================
+      if (dec.stars && st !== 'none') {
+        ctx.fillStyle = ink;
+        drawStar4(36, 36, 13);
+        drawStar4(W - 36, 36, 13);
+        drawStar4(36, H - 36, 13);
+        drawStar4(W - 36, H - 36, 13);
+      }
+      if (dec.grain) {
+        ctx.fillStyle = 'rgba(128,128,128,0.06)';
+        for (let i = 0; i < 900; i++) ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
       }
     }
 
+    // Bind Frame Controls
     document.querySelectorAll('#ratioSeg button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#ratioSeg button').forEach(x => x.classList.remove('active'));
       b.classList.add('active'); frameState.ratio = b.dataset.ratio; drawFrame();
+    }));
+    document.querySelectorAll('#arcanaPresets .tpl-chip').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#arcanaPresets .tpl-chip').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      frameState.numeral = b.dataset.num;
+      frameState.title = b.dataset.tit;
+      $('fNumeral').value = b.dataset.num;
+      $('fTarotTitle').value = b.dataset.tit;
+      drawFrame();
     }));
     document.querySelectorAll('#frameStyleStrip .tpl-chip').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#frameStyleStrip .tpl-chip').forEach(x => x.classList.remove('active'));
       b.classList.add('active'); frameState.style = b.dataset.fr; drawFrame();
     }));
     document.querySelectorAll('#decorStrip .tpl-chip').forEach(b => b.addEventListener('click', () => {
-      b.classList.toggle('active');
-      frameState.decor[b.dataset.dec] = b.classList.contains('active');
-      drawFrame();
+      b.classList.toggle('active'); frameState.decor[b.dataset.dec] = b.classList.contains('active'); drawFrame();
     }));
-    document.querySelectorAll('#swatchRow .swatch').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#swatchRow .swatch').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); frameState.color = b.dataset.col; drawFrame();
+    document.querySelectorAll('#bgSwatchRow .swatch').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#bgSwatchRow .swatch').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); frameState.bgColor = b.dataset.bg; drawFrame();
+    }));
+    document.querySelectorAll('#inkSwatchRow .swatch').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#inkSwatchRow .swatch').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); frameState.inkColor = b.dataset.col; drawFrame();
     }));
     $('rZoom').addEventListener('input', () => { frameState.zoom = Number($('rZoom').value); $('zoomVal').textContent = frameState.zoom + '%'; drawFrame(); });
     $('rOffsetX').addEventListener('input', () => { frameState.offsetX = Number($('rOffsetX').value); drawFrame(); });
     $('rOffsetY').addEventListener('input', () => { frameState.offsetY = Number($('rOffsetY').value); drawFrame(); });
     $('fNumeral').addEventListener('input', () => { frameState.numeral = $('fNumeral').value; drawFrame(); });
-    $('fCaption').addEventListener('input', () => { frameState.caption = $('fCaption').value; drawFrame(); });
+    $('fTarotTitle').addEventListener('input', () => { frameState.title = $('fTarotTitle').value; drawFrame(); });
+    $('fTarotSub').addEventListener('input', () => { frameState.subtitle = $('fTarotSub').value; drawFrame(); });
 
     function exportFramedPng() {
       drawFrame();
       canvas.toBlob(blob => {
-        const fname = (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_framed.png';
+        const fname = (sona.name || frameState.title || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_tarot.png';
         downloadBlob(blob, fname, 'image/png'); toast('Exported Framed PNG!');
       }, 'image/png');
     }
@@ -1348,7 +1394,7 @@
     $('doExportAvatar').addEventListener('click', exportFramedPng);
 
     // =========================================================================
-    // LOREBOOK EDITOR (USER-CHOSEN: CREATE NEW OR @yhul TEMPLATE)
+    // LOREBOOK EDITOR
     // =========================================================================
     function normalizeEntry(x, i) {
       return {
@@ -1390,7 +1436,6 @@
         const dotCls = e.disable ? 'off' : (e.constant ? 'blue' : 'green');
         const det = document.createElement('details');
         det.className = `lb-entry ${stateCls}`;
-
         det.innerHTML = `
           <summary>
             <div class="lb-sum-left">
@@ -1402,40 +1447,24 @@
             </div>
             <div class="lb-sum-actions">
               <button type="button" class="btn xs lb-dup" title="Duplicate">❐</button>
-              <button type="button" class="btn xs lb-up" title="Move up" ${idx === 0 ? 'disabled style="opacity:0.35"' : ''}>↑</button>
-              <button type="button" class="btn xs lb-dn" title="Move down" ${idx === lbEntries.length - 1 ? 'disabled style="opacity:0.35"' : ''}>↓</button>
-              <button type="button" class="btn xs danger lb-rm" title="Delete">✕</button>
+              <button type="button" class="btn xs lb-up" ${idx === 0 ? 'disabled style="opacity:0.35"' : ''}>↑</button>
+              <button type="button" class="btn xs lb-dn" ${idx === lbEntries.length - 1 ? 'disabled style="opacity:0.35"' : ''}>↓</button>
+              <button type="button" class="btn xs danger lb-rm">✕</button>
             </div>
           </summary>
-
           <div class="lb-body">
             <div style="margin-bottom:9px;"><span class="sub-label">Title / Comment</span><input class="input l-title" value="${escHtml(e.comment)}" /></div>
             <div class="grid-2" style="margin-bottom:9px;">
-              <div>
-                <span class="sub-label">Mode</span>
-                <select class="select l-mode">
-                  <option value="blue" ${e.constant ? 'selected' : ''}>Blue — Always On</option>
-                  <option value="green" ${!e.constant ? 'selected' : ''}>Green — Keyword</option>
-                </select>
-              </div>
-              <div>
-                <span class="sub-label">Status</span>
-                <select class="select l-status">
-                  <option value="on" ${!e.disable ? 'selected' : ''}>Enabled</option>
-                  <option value="off" ${e.disable ? 'selected' : ''}>Disabled</option>
-                </select>
-              </div>
+              <div><span class="sub-label">Mode</span><select class="select l-mode"><option value="blue" ${e.constant ? 'selected' : ''}>Blue — Always On</option><option value="green" ${!e.constant ? 'selected' : ''}>Green — Keyword</option></select></div>
+              <div><span class="sub-label">Status</span><select class="select l-status"><option value="on" ${!e.disable ? 'selected' : ''}>Enabled</option><option value="off" ${e.disable ? 'selected' : ''}>Disabled</option></select></div>
             </div>
-            <div style="margin-bottom:9px;"><span class="sub-label">Primary Keys (comma-separated)</span><input class="input mono l-keys" value="${escHtml(e.key.join(', '))}" placeholder="${e.constant ? 'Ignored when Blue' : 'Name, nickname, place...'}" /></div>
+            <div style="margin-bottom:9px;"><span class="sub-label">Primary Keys</span><input class="input mono l-keys" value="${escHtml(e.key.join(', '))}" /></div>
             <div style="margin-bottom:6px;">
               <div class="field-top" style="margin-bottom:4px;"><span class="sub-label" style="margin:0;">Content</span><span style="font-family:var(--mono);font-size:11px;color:var(--ink-2);" class="l-tok"># ${estTok(e.content)} tok</span></div>
-              <div class="editor-box">
-                <textarea class="textarea sans l-content" style="min-height:105px;">${escHtml(e.content)}</textarea>
-                <button type="button" class="expand-btn l-exp" title="Fullscreen">⤢</button>
-              </div>
+              <div class="editor-box"><textarea class="textarea sans l-content" style="min-height:105px;">${escHtml(e.content)}</textarea><button type="button" class="expand-btn l-exp">⤢</button></div>
             </div>
             <details class="lb-sec">
-              <summary><span>Advanced (Order, Depth, Sticky, Recursion)</span><span style="color:var(--ink-2);font-size:11px;">Order ${e.order}</span></summary>
+              <summary><span>Advanced</span><span style="color:var(--ink-2);font-size:11px;">Order ${e.order}</span></summary>
               <div class="lb-sec-body">
                 <div class="grid-3">
                   <div><span class="sub-label">Order</span><input type="number" class="input l-ord" value="${e.order}" /></div>
@@ -1444,7 +1473,7 @@
                 </div>
                 <div class="grid-2">
                   <div><span class="sub-label">Scan Depth</span><input type="number" class="input l-scan" value="${e.scanDepth ?? ''}" placeholder="Default" /></div>
-                  <div><span class="sub-label">Secondary Keys</span><input class="input mono l-sec" value="${escHtml(e.keysecondary.join(', '))}" placeholder="Optional" /></div>
+                  <div><span class="sub-label">Secondary Keys</span><input class="input mono l-sec" value="${escHtml(e.keysecondary.join(', '))}" /></div>
                 </div>
                 <div class="check-grid">
                   <label><input type="checkbox" class="l-prec" ${e.preventRecursion ? 'checked' : ''} /> Prevent Recursion</label>
@@ -1454,99 +1483,63 @@
             </details>
           </div>
         `;
-
-        det.querySelector('.lb-dup').addEventListener('click', ev => {
-          ev.preventDefault(); ev.stopPropagation();
-          const copy = JSON.parse(JSON.stringify(e));
-          copy.comment = copy.comment.replace(/\s*—\s*COPY ME.*$/i, ' — New');
-          copy.disable = false; lbEntries.splice(idx + 1, 0, copy); renderLorebook(); toast('Duplicated & enabled!');
-        });
+        det.querySelector('.lb-dup').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); const c = JSON.parse(JSON.stringify(e)); c.comment = c.comment.replace(/\s*—\s*COPY ME.*$/i, ' — New'); c.disable = false; lbEntries.splice(idx + 1, 0, c); renderLorebook(); toast('Duplicated!'); });
         det.querySelector('.lb-up').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (idx === 0) return; [lbEntries[idx - 1], lbEntries[idx]] = [lbEntries[idx], lbEntries[idx - 1]]; renderLorebook(); });
         det.querySelector('.lb-dn').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (idx >= lbEntries.length - 1) return; [lbEntries[idx + 1], lbEntries[idx]] = [lbEntries[idx], lbEntries[idx + 1]]; renderLorebook(); });
         det.querySelector('.lb-rm').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); lbEntries.splice(idx, 1); renderLorebook(); });
-
         det.querySelector('.l-title').addEventListener('input', ev => { e.comment = ev.target.value; det.querySelector('.lb-sum-title').textContent = e.comment; });
         det.querySelector('.l-mode').addEventListener('change', ev => { e.constant = ev.target.value === 'blue'; renderLorebook(); });
         det.querySelector('.l-status').addEventListener('change', ev => { e.disable = ev.target.value === 'off'; renderLorebook(); });
         det.querySelector('.l-keys').addEventListener('input', ev => { e.key = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); updateSonaStats(); });
         det.querySelector('.l-sec').addEventListener('input', ev => { e.keysecondary = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); });
-
         const cTa = det.querySelector('.l-content');
         cTa.addEventListener('input', () => { e.content = cTa.value; det.querySelector('.l-tok').textContent = `# ${estTok(cTa.value)} tok`; updateSonaStats(); });
         det.querySelector('.l-exp').addEventListener('click', () => openFocusModal(e.comment, cTa.value, v => { cTa.value = v; cTa.dispatchEvent(new Event('input')); }));
-
         det.querySelector('.l-ord').addEventListener('input', ev => { e.order = Number(ev.target.value) || 0; });
         det.querySelector('.l-dep').addEventListener('input', ev => { e.depth = Number(ev.target.value) || 4; });
         det.querySelector('.l-stk').addEventListener('input', ev => { e.sticky = Number(ev.target.value) || 0; });
         det.querySelector('.l-scan').addEventListener('input', ev => { e.scanDepth = ev.target.value === '' ? null : Number(ev.target.value); });
         det.querySelector('.l-prec').addEventListener('change', ev => { e.preventRecursion = ev.target.checked; });
         det.querySelector('.l-erec').addEventListener('change', ev => { e.excludeRecursion = ev.target.checked; });
-
         host.appendChild(det);
       });
       updateSonaStats();
     }
 
-    function loadYhul() {
-      if (lbEntries.length && !confirm('Replace current lorebook with @yhul Simple Sona Lorebook template?')) return;
-      lbEntries = Object.values(YHUL_TEMPLATE.entries).map(normalizeEntry);
-      renderLorebook(); toast('Loaded @yhul Template!');
-    }
-    $('chooseYhulBtn').addEventListener('click', loadYhul);
-    $('btnSwitchYhul').addEventListener('click', loadYhul);
-
-    function addBlankEntry() {
-      lbEntries.push(normalizeEntry({ comment: 'New Sona Entry', constant: false, order: 50, matchWholeWords: true }, lbEntries.length));
-      renderLorebook();
-    }
-    $('chooseBlankBtn').addEventListener('click', addBlankEntry);
-    $('btnNewLbEntry').addEventListener('click', addBlankEntry);
-
+    const loadYhul = () => { if (lbEntries.length && !confirm('Replace current lorebook with @yhul template?')) return; lbEntries = Object.values(YHUL_TEMPLATE.entries).map(normalizeEntry); renderLorebook(); toast('Loaded @yhul Template!'); };
+    const addBlank = () => { lbEntries.push(normalizeEntry({ comment: 'New Sona Entry', constant: false, order: 50, matchWholeWords: true }, lbEntries.length)); renderLorebook(); };
+    $('chooseYhulBtn').addEventListener('click', loadYhul); $('btnSwitchYhul').addEventListener('click', loadYhul);
+    $('chooseBlankBtn').addEventListener('click', addBlank); $('btnNewLbEntry').addEventListener('click', addBlank);
     $('btnAttachLb').addEventListener('click', () => $('importLoreFile').click());
     $('importLoreFile').addEventListener('change', e => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const d = JSON.parse(ev.target.result);
-          const raw = Array.isArray(d?.entries) ? d.entries : (d?.entries ? Object.values(d.entries) : (Array.isArray(d) ? d : []));
-          lbEntries = raw.map(normalizeEntry); renderLorebook(); toast(`Attached ${lbEntries.length} entries!`);
-        } catch (err) { alert('Invalid JSON: ' + err.message); }
-      };
+      r.onload = ev => { try { const d = JSON.parse(ev.target.result); const raw = Array.isArray(d?.entries) ? d.entries : (d?.entries ? Object.values(d.entries) : (Array.isArray(d) ? d : [])); lbEntries = raw.map(normalizeEntry); renderLorebook(); toast(`Attached ${lbEntries.length} entries!`); } catch (err) { alert('Invalid JSON: ' + err.message); } };
       r.readAsText(f); e.target.value = '';
     });
-
-    $('btnClearLb').addEventListener('click', () => {
-      if (!confirm('Clear all lorebook entries?')) return;
-      lbEntries = []; renderLorebook(); toast('Lorebook cleared');
-    });
+    $('btnClearLb').addEventListener('click', () => { if (!confirm('Clear all lorebook entries?')) return; lbEntries = []; renderLorebook(); toast('Cleared'); });
 
     function exportLorebookJson() {
       const out = { entries: {} };
       lbEntries.forEach((e, i) => {
         out.entries[String(i)] = {
-          uid: i, key: e.key || [], keysecondary: e.keysecondary || [],
-          comment: e.comment || '', content: e.content || '',
-          constant: Boolean(e.constant), vectorized: Boolean(e.vectorized),
-          selective: e.selective !== false, selectiveLogic: Number(e.selectiveLogic ?? 0),
-          addMemo: true, order: Number(e.order ?? 50), position: Number(e.position ?? 1),
-          disable: Boolean(e.disable), excludeRecursion: Boolean(e.excludeRecursion),
-          preventRecursion: Boolean(e.preventRecursion), delayUntilRecursion: false,
-          probability: Number(e.probability ?? 100), useProbability: e.useProbability !== false,
-          depth: Number(e.depth ?? 4), group: '', groupOverride: false, groupWeight: 100,
-          scanDepth: e.scanDepth ?? null, caseSensitive: null, matchWholeWords: e.matchWholeWords ?? true,
-          role: Number(e.role ?? 0), sticky: Number(e.sticky ?? 0), cooldown: Number(e.cooldown ?? 0),
-          delay: Number(e.delay ?? 0), displayIndex: i
+          uid: i, key: e.key || [], keysecondary: e.keysecondary || [], comment: e.comment || '', content: e.content || '',
+          constant: Boolean(e.constant), vectorized: Boolean(e.vectorized), selective: e.selective !== false, selectiveLogic: Number(e.selectiveLogic ?? 0),
+          addMemo: true, order: Number(e.order ?? 50), position: Number(e.position ?? 1), disable: Boolean(e.disable),
+          excludeRecursion: Boolean(e.excludeRecursion), preventRecursion: Boolean(e.preventRecursion), delayUntilRecursion: false,
+          probability: Number(e.probability ?? 100), useProbability: e.useProbability !== false, depth: Number(e.depth ?? 4),
+          group: '', groupOverride: false, groupWeight: 100, scanDepth: e.scanDepth ?? null, caseSensitive: null, matchWholeWords: e.matchWholeWords ?? true,
+          role: Number(e.role ?? 0), sticky: Number(e.sticky ?? 0), cooldown: Number(e.cooldown ?? 0), delay: Number(e.delay ?? 0), displayIndex: i
         };
       });
       downloadBlob(JSON.stringify(out, null, 2), (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_lorebook.json', 'application/json');
-      toast('Exported Sona Lorebook JSON!');
+      toast('Exported Lorebook JSON!');
     }
     $('btnExportLb').addEventListener('click', exportLorebookJson);
     $('doExportLore').addEventListener('click', exportLorebookJson);
 
     // =========================================================================
-    // SONA COPY & JSON IMPORT / EXPORT
+    // NATIVE LUMIVERSE & SILLYTAVERN PERSONA IMPORT / EXPORT
     // =========================================================================
     function downloadBlob(data, filename, mime) {
       const blob = data instanceof Blob ? data : new Blob([data], { type: mime });
@@ -1555,44 +1548,112 @@
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     }
 
-    const copySonaText = () => navigator.clipboard.writeText(sona.description || '').then(() => toast('Copied Sona text!'));
-    $('btnCopySona').addEventListener('click', copySonaText);
-    $('doCopyMd').addEventListener('click', copySonaText);
-
-    $('doExportSonaJson').addEventListener('click', () => {
-      const payload = { name: sona.name || 'Untitled Sona', pronouns: sona.pronouns, description: sona.description || '', lorebook: { entries: lbEntries } };
-      downloadBlob(JSON.stringify(payload, null, 2), (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_persona.json', 'application/json');
-      toast('Exported Sona JSON!');
+    // 1. Native Lumiverse Persona Export (Exact schema from lumiverse-personas-2026-12-13.json)
+    $('doExportLumi').addEventListener('click', () => {
+      const nowSec = Math.floor(Date.now() / 1000);
+      const id = makeUuid();
+      const payload = {
+        type: 'lumiverse_personas',
+        version: 1,
+        exported_at: new Date().toISOString(),
+        personas: [
+          {
+            id: id,
+            name: sona.name.trim() || 'Untitled Sona',
+            description: sona.description || '',
+            avatar_path: null,
+            is_default: false,
+            metadata: {},
+            created_at: nowSec,
+            updated_at: nowSec,
+            attached_world_book_id: null,
+            image_id: null,
+            user_id: null,
+            title: sona.title.trim() || '',
+            folder: sona.folder.trim() || '',
+            subjective_pronoun: sona.pronouns.sub || 'she',
+            objective_pronoun: sona.pronouns.obj || 'her',
+            possessive_pronoun: sona.pronouns.pos || 'her',
+            is_narrator: false,
+            reflexive_pronoun: sona.pronouns.ref || 'herself',
+            possessive_pronoun_standalone: sona.pronouns.posP || 'hers'
+          }
+        ]
+      };
+      const fname = 'lumiverse-persona-' + (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '.json';
+      downloadBlob(JSON.stringify(payload, null, 2), fname, 'application/json');
+      toast('Exported Lumiverse Persona JSON!');
     });
 
-    $('doImportSona').addEventListener('click', () => $('importSonaFile').click());
+    // 2. Native SillyTavern Persona Restore Export (Exact schema from personas_20261213.json)
+    $('doExportST').addEventListener('click', () => {
+      const cleanName = sona.name.trim() || 'User';
+      const avatarKey = cleanName.toLowerCase().replace(/[^a-z0-9_-]/gi, '-') + '.png';
+      const payload = {
+        personas: { [avatarKey]: cleanName },
+        persona_descriptions: {
+          [avatarKey]: {
+            description: sona.description || '',
+            position: 0
+          }
+        },
+        default_persona: null
+      };
+      const fname = 'st-persona-' + cleanName.replace(/[^a-z0-9_-]/gi, '_') + '.json';
+      downloadBlob(JSON.stringify(payload, null, 2), fname, 'application/json');
+      toast('Exported SillyTavern Persona JSON!');
+    });
+
+    $('doCopyMd').addEventListener('click', () => navigator.clipboard.writeText(sona.description || '').then(() => toast('Copied Sona text!')));
+
+    // Smart Auto-Detect Import (Supports Lumiverse Personas JSON + SillyTavern Personas JSON)
+    $('btnImportSona').addEventListener('click', () => $('importSonaFile').click());
     $('importSonaFile').addEventListener('change', e => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = ev => {
         try {
           const d = JSON.parse(ev.target.result);
-          sona.name = d.name || '';
-          if (d.pronouns && typeof d.pronouns === 'object') sona.pronouns = { ...PRO_PRESETS.she, ...d.pronouns };
-          sona.description = d.description || '';
-          $('hdrNameIn').value = sona.name; $('fSonaDesc').value = sona.description;
-          $('pSub').value = sona.pronouns.sub; $('pObj').value = sona.pronouns.obj; $('pPos').value = sona.pronouns.pos; $('pPosP').value = sona.pronouns.posP; $('pRef').value = sona.pronouns.ref;
-          if (d.lorebook?.entries) {
-            const raw = Array.isArray(d.lorebook.entries) ? d.lorebook.entries : Object.values(d.lorebook.entries);
-            lbEntries = raw.map(normalizeEntry);
+          if (d.type === 'lumiverse_personas' && Array.isArray(d.personas) && d.personas.length) {
+            const p = d.personas[0];
+            sona.name = p.name || '';
+            sona.title = p.title || '';
+            sona.folder = p.folder || '';
+            sona.description = p.description || '';
+            sona.pronouns = {
+              sub: p.subjective_pronoun || 'she',
+              obj: p.objective_pronoun || 'her',
+              pos: p.possessive_pronoun || 'her',
+              posP: p.possessive_pronoun_standalone || 'hers',
+              ref: p.reflexive_pronoun || 'herself'
+            };
+            toast(`Imported Lumiverse persona "${sona.name}"!`);
+          } else if (d.personas && d.persona_descriptions) {
+            const firstKey = Object.keys(d.personas)[0];
+            sona.name = d.personas[firstKey] || '';
+            sona.description = d.persona_descriptions[firstKey]?.description || '';
+            toast(`Imported SillyTavern persona "${sona.name}"!`);
+          } else {
+            sona.name = d.name || '';
+            sona.description = d.description || '';
+            toast('Imported Persona JSON!');
           }
-          updatePronounUI(); renderLorebook(); updateSonaStats(); drawFrame();
-          toast('Imported Sona JSON!');
-        } catch (err) { alert('Invalid Sona JSON: ' + err.message); }
+          $('hdrNameIn').value = sona.name;
+          $('fTitle').value = sona.title;
+          $('fFolder').value = sona.folder;
+          $('fSonaDesc').value = sona.description;
+          $('pSub').value = sona.pronouns.sub; $('pObj').value = sona.pronouns.obj; $('pPos').value = sona.pronouns.pos; $('pPosP').value = sona.pronouns.posP; $('pRef').value = sona.pronouns.ref;
+          updatePronounUI(); updateSonaStats();
+        } catch (err) { alert('Invalid JSON: ' + err.message); }
       };
       r.readAsText(f); e.target.value = '';
     });
 
     $('doReset').addEventListener('click', () => {
       if (!confirm('Reset Sona, Frame & Lorebook?')) return;
-      sona = { name: '', description: '', pronouns: { ...PRO_PRESETS.she } };
+      sona = { name: '', title: '', folder: '', description: '', pronouns: { ...PRO_PRESETS.she } };
       lbEntries = []; avatarImgObj = null;
-      $('hdrNameIn').value = ''; $('fSonaDesc').value = '';
+      $('hdrNameIn').value = ''; $('fTitle').value = ''; $('fFolder').value = ''; $('fSonaDesc').value = '';
       $('avatarBtn').classList.remove('has-img'); $('hdrAvatarImg').src = '';
       updatePronounUI(); renderLorebook(); updateSonaStats(); drawFrame(); toast('Reset complete');
     });
@@ -1600,7 +1661,8 @@
     updatePronounUI();
     renderLorebook();
     updateSonaStats();
+    document.fonts.ready.then(drawFrame);
     drawFrame();
   </script>
 </body>
-              </html>
+  </html>
