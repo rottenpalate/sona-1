@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Sona Studio · Persona, Lorebook & Frame Editor</title>
+  <title>Sona Studio · Persona, Tarot Frame & Lorebook</title>
   <script>
     (function(){
-      var t = localStorage.getItem('sona_v1_theme') || 'dark';
+      var t = localStorage.getItem('sona_v2_theme') || 'dark';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
@@ -140,17 +140,6 @@
     .hdr-name-in::placeholder { color: var(--ink-2); opacity: 0.7; }
 
     .hdr-sub-row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-2); }
-    .hdr-pro-in {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-family: var(--sans);
-      font-size: 11.5px;
-      outline: none;
-      width: 78px;
-    }
-    .hdr-pro-in:focus { color: var(--ink); }
-    .hdr-pro-in::placeholder { color: var(--ink-3); }
     .tok-dot { font-family: var(--mono); font-size: 10.5px; color: var(--accent); white-space: nowrap; }
 
     .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -248,12 +237,12 @@
     .input, .select {
       font-family: var(--sans);
       font-size: 13px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: var(--r-md);
     }
     .textarea.sans { font-family: var(--sans); font-size: 13px; }
     .textarea.mono, .input.mono { font-family: var(--mono); font-size: 12px; }
-    .textarea { min-height: 180px; resize: vertical; padding-right: 38px; }
+    .textarea { min-height: 170px; resize: vertical; padding-right: 38px; }
     .textarea:focus, .input:focus, .select:focus { border-color: var(--line-2); background: var(--surface); }
 
     .expand-btn {
@@ -312,7 +301,6 @@
     .btn.sm { padding: 4px 10px; font-size: 11px; }
     .btn.xs { padding: 3px 7px; font-size: 11px; border-radius: 7px; }
 
-    /* Template Strip */
     .chip-strip {
       display: flex;
       gap: 6px;
@@ -336,13 +324,35 @@
     }
     .tpl-chip:hover, .tpl-chip.active { border-color: var(--accent); color: var(--ink); background: var(--surface-3); }
 
-    /* Markdown Preview Box */
+    /* Pronouns Macro Box */
+    .pro-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .pro-cell label { display: block; font-size: 9.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; text-align: center; }
+    .pro-cell input { text-align: center; padding: 6px 4px; font-size: 12px; font-family: var(--mono); }
+    .pro-preview {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 9px 11px;
+      font-family: var(--serif);
+      font-size: 14px;
+      color: var(--ink-2);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .pro-preview strong { color: var(--accent); font-weight: 600; }
+
+    /* Markdown Preview */
     .md-preview {
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: var(--r-lg);
       padding: 14px 15px;
-      min-height: 180px;
+      min-height: 170px;
       font-family: var(--sans);
       font-size: 13.5px;
       line-height: 1.65;
@@ -357,7 +367,6 @@
     .md-preview code { font-family: var(--mono); font-size: 12px; background: var(--surface-3); padding: 1px 5px; border-radius: 5px; }
     .md-preview hr { border: none; border-top: 1px solid var(--line-2); margin: 0.8em 0; }
 
-    /* Live Sona Health Feedback */
     .health-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
     .h-row { font-size: 12px; padding: 7px 10px; border-radius: var(--r-sm); line-height: 1.45; }
     .h-row.ok { background: var(--ok-bg); color: var(--ok); }
@@ -365,13 +374,13 @@
     .h-row.info { background: var(--blue-bg); color: var(--blue); }
 
     /* =====================================================================
-       AVATAR FRAME DECOR STUDIO
+       TAROT & DECOR AVATAR FRAME STUDIO
        ===================================================================== */
     .canvas-stage {
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: var(--r-xl);
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -379,40 +388,49 @@
       margin-bottom: 12px;
     }
     #frameCanvas {
-      max-width: 280px;
+      max-width: 270px;
       width: 100%;
       height: auto;
       border-radius: 12px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       background: #141416;
     }
-    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
     .swatch {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
       outline: 1px solid var(--line-2);
     }
-    .swatch.active { border-color: var(--ink); transform: scale(1.1); }
-    .range-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .swatch.active { border-color: var(--ink); transform: scale(1.12); }
+    .range-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     input[type="range"] { width: 100%; accent-color: var(--accent); }
 
     /* =====================================================================
-       LOREBOOK TAB (BLUE = CONSTANT, GREEN = KEYWORD, + @yhul CREDIT)
+       LOREBOOK EMPTY-STATE CHOOSER + ENTRIES
        ===================================================================== */
-    .credit-banner {
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .choice-card {
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--ink-2);
-      line-height: 1.48;
-      margin-bottom: 10px;
+      border-radius: var(--r-lg);
+      padding: 13px 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--sans);
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .credit-banner strong { color: var(--ink); }
+    .choice-card:hover { border-color: var(--accent); background: var(--surface-3); }
+    .choice-card strong { display: block; font-size: 13px; margin-bottom: 3px; }
+    .choice-card span { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
 
     details.lb-entry {
       background: var(--surface);
@@ -433,12 +451,7 @@
       gap: 8px;
     }
     details.lb-entry > summary::-webkit-details-marker { display: none; }
-    .lb-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .lb-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .lb-dot.blue { background: var(--blue); }
     .lb-dot.green { background: var(--ok); }
     .lb-dot.off { background: var(--ink-3); }
@@ -448,13 +461,7 @@
     .lb-sum-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .lb-body { margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); }
 
-    details.lb-sec {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 8px 10px;
-      margin-top: 8px;
-    }
+    details.lb-sec { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 10px; margin-top: 8px; }
     details.lb-sec > summary { list-style: none; cursor: pointer; font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; }
     details.lb-sec > summary::-webkit-details-marker { display: none; }
     .lb-sec-body { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
@@ -464,14 +471,8 @@
     .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; color: var(--ink-2); }
     .check-grid label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 
-    /* Tips / Guide Cards */
-    .tip-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-xl);
-      padding: 14px 15px;
-      margin-bottom: 11px;
-    }
+    /* Tips */
+    .tip-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 14px 15px; margin-bottom: 11px; }
     .tip-card h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
     .tip-card p, .tip-card li { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
     .tip-card ul { margin: 6px 0 0 16px; }
@@ -487,7 +488,7 @@
       position: absolute;
       right: 0;
       top: 36px;
-      width: 188px;
+      width: 190px;
       background: var(--surface);
       border: 1px solid var(--line-2);
       border-radius: var(--r-lg);
@@ -562,7 +563,10 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .hidden { display: none; }
-    @media (max-width: 390px) { .vs-row { grid-template-columns: 1fr; } }
+    @media (max-width: 400px) {
+      .pro-grid { grid-template-columns: repeat(3, 1fr); }
+      .choice-grid, .vs-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -594,9 +598,9 @@
           <div class="sona-meta">
             <input id="hdrNameIn" class="hdr-name-in" placeholder="Untitled Sona" />
             <div class="hdr-sub-row">
-              <input id="hdrProIn" class="hdr-pro-in" placeholder="she/her" />
+              <span id="hdrProDisplay">she/her</span>
               <span>·</span>
-              <span class="tok-dot" id="hdrTok">0 tok</span>
+              <span class="tok-dot" id="hdrTok">0 perm tok</span>
             </div>
           </div>
         </div>
@@ -630,7 +634,7 @@
 
     <div class="content">
       <!-- ============================================================ -->
-      <!-- TAB 1: SONA BUILDER + TEMPLATES + MARKDOWN LIVE PREVIEW      -->
+      <!-- TAB 1: SONA BUILDER + PRONOUNS MACRO SECTION + MD PREVIEW    -->
       <!-- ============================================================ -->
       <main class="view active" id="view-sona">
         <div class="stat-grid">
@@ -639,15 +643,42 @@
           <div class="stat-cell"><strong id="stTotalTok">0</strong><span>Total Est.</span></div>
         </div>
 
+        <!-- Pronouns & Macro Tweaker (JanitorAI / ST / Lumiverse) -->
+        <div class="panel">
+          <div class="field-top" style="margin-bottom:6px;">
+            <span class="field-title">Pronouns & Macro Helper</span>
+            <div class="btn-row">
+              <button type="button" class="btn xs" id="btnCopyPro">Copy</button>
+              <button type="button" class="btn xs primary" id="btnInsertPro">+ Insert</button>
+            </div>
+          </div>
+          <div class="chip-strip" id="proPresets" style="margin-bottom:6px;">
+            <button type="button" class="tpl-chip active" data-pro="she">she/her</button>
+            <button type="button" class="tpl-chip" data-pro="he">he/him</button>
+            <button type="button" class="tpl-chip" data-pro="they">they/them</button>
+            <button type="button" class="tpl-chip" data-pro="shethey">she/they</button>
+            <button type="button" class="tpl-chip" data-pro="hethey">he/they</button>
+          </div>
+          <div class="pro-grid">
+            <div class="pro-cell"><label>Subj</label><input id="pSub" class="input" value="she" /></div>
+            <div class="pro-cell"><label>Obj</label><input id="pObj" class="input" value="her" /></div>
+            <div class="pro-cell"><label>Poss</label><input id="pPos" class="input" value="her" /></div>
+            <div class="pro-cell"><label>Mine</label><input id="pPosP" class="input" value="hers" /></div>
+            <div class="pro-cell"><label>Self</label><input id="pRef" class="input" value="herself" /></div>
+          </div>
+          <div class="pro-preview" id="proPreview"></div>
+        </div>
+
+        <!-- Sona Description + Templates + Markdown Preview -->
         <div class="panel">
           <div class="field-top" style="margin-bottom:6px;">
             <span class="field-title">Starter Templates</span>
             <span style="font-size:11px;color:var(--ink-3);">Tap to fill</span>
           </div>
           <div class="chip-strip" id="tplStrip">
-            <button type="button" class="tpl-chip" data-tpl="minimal">✦ Minimal (Light)</button>
-            <button type="button" class="tpl-chip" data-tpl="modern">Modern / Slice-of-Life</button>
-            <button type="button" class="tpl-chip" data-tpl="fantasy">Fantasy / Action OC</button>
+            <button type="button" class="tpl-chip" data-tpl="minimal">✦ Minimal</button>
+            <button type="button" class="tpl-chip" data-tpl="modern">Modern / SoL</button>
+            <button type="button" class="tpl-chip" data-tpl="fantasy">Fantasy / OC</button>
             <button type="button" class="tpl-chip" data-tpl="compact">Ultra-Compact</button>
             <button type="button" class="tpl-chip" data-tpl="blank">Blank</button>
           </div>
@@ -658,11 +689,11 @@
               <span style="font-family:var(--mono);font-size:11px;color:var(--ink-2);" id="descTok"># 0 tok</span>
               <div class="seg" id="mdModeSeg">
                 <button type="button" class="active" data-md="write">Write</button>
-                <button type="button" class="grab" data-md="preview">Preview</button>
+                <button type="button" data-md="preview">Preview</button>
               </div>
             </div>
           </div>
-          <div class="field-hint">Supports Markdown (**bold**, *italic*, headings, lists, quotes). Keep it focused on what bots can actually see & react to!</div>
+          <div class="field-hint">Supports Markdown (**bold**, *italic*, headings, lists, quotes).</div>
 
           <div id="mdWriteWrap" class="editor-box">
             <textarea id="fSonaDesc" class="textarea" placeholder="Pick a template above or start writing your persona..."></textarea>
@@ -670,20 +701,19 @@
           </div>
           <div id="mdPreviewWrap" class="md-preview hidden"></div>
 
-          <!-- Live Smart Recommendations -->
           <div class="health-list" id="sonaHealth"></div>
         </div>
       </main>
 
       <!-- ============================================================ -->
-      <!-- TAB 2: AVATAR FRAME DECOR STUDIO (LUMIVERSE & SILLYTAVERN)   -->
+      <!-- TAB 2: TAROT & DECOR AVATAR FRAME STUDIO                     -->
       <!-- ============================================================ -->
       <main class="view" id="view-frame">
         <div class="canvas-stage">
           <canvas id="frameCanvas" width="600" height="600"></canvas>
           <div class="btn-row">
             <button type="button" class="btn sm primary" id="btnPickImg">📷 Upload Picture</button>
-            <button type="button" class="btn sm" id="btnDownloadFrame">⬇ Export Framed PNG</button>
+            <button type="button" class="btn sm" id="btnDownloadFrame">⬇ Export PNG</button>
           </div>
         </div>
 
@@ -691,76 +721,110 @@
           <div class="field-top" style="margin-bottom:8px;">
             <span class="field-title">Aspect Ratio</span>
             <div class="seg" id="ratioSeg">
-              <button type="button" class="active" data-ratio="square">1:1 (Lumi / Icon)</button>
-              <button type="button" data-ratio="portrait">2:3 (ST Card)</button>
+              <button type="button" class="active" data-ratio="square">1:1 (Lumi)</button>
+              <button type="button" data-ratio="portrait">2:3 (Tarot / ST)</button>
             </div>
           </div>
 
           <span class="sub-label" style="margin-top:10px;">Frame Style</span>
           <div class="chip-strip" id="frameStyleStrip">
-            <button type="button" class="tpl-chip active" data-fr="none">Clean</button>
-            <button type="button" class="tpl-chip" data-fr="editorial">Editorial Line</button>
+            <button type="button" class="tpl-chip active" data-fr="tarot">✦ Tarot Arcana</button>
+            <button type="button" class="tpl-chip" data-fr="celestial">☾ Celestial Moon</button>
+            <button type="button" class="tpl-chip" data-fr="arch">Gothic Arch</button>
             <button type="button" class="tpl-chip" data-fr="ornate">Corner Filigree</button>
             <button type="button" class="tpl-chip" data-fr="polaroid">Polaroid</button>
             <button type="button" class="tpl-chip" data-fr="film">35mm Film</button>
-            <button type="button" class="tpl-chip" data-fr="sparkle">Botanical Stars</button>
-            <button type="button" class="tpl-chip" data-fr="cyber">Silver Sigil</button>
-            <button type="button" class="tpl-chip" data-fr="vignette">Soft Rim</button>
+            <button type="button" class="tpl-chip" data-fr="editorial">Editorial</button>
+            <button type="button" class="tpl-chip" data-fr="none">Clean</button>
           </div>
 
-          <span class="sub-label" style="margin-top:8px;">Frame Accent Color</span>
+          <span class="sub-label" style="margin-top:6px;">Add Decor Overlays (Toggleable)</span>
+          <div class="chip-strip" id="decorStrip">
+            <button type="button" class="tpl-chip active" data-dec="stars">✦ Sparkles</button>
+            <button type="button" class="tpl-chip active" data-dec="moon">☾ Moon & Sun</button>
+            <button type="button" class="tpl-chip" data-dec="corners">❖ Diamonds</button>
+            <button type="button" class="tpl-chip active" data-dec="vignette">◐ Soft Vignette</button>
+            <button type="button" class="tpl-chip" data-dec="grain">░ Vintage Grain</button>
+          </div>
+
+          <span class="sub-label" style="margin-top:6px;">Frame Accent Color</span>
           <div class="swatch-row" id="swatchRow">
-            <button type="button" class="swatch active" data-col="#D7C8AE" style="background:#D7C8AE" title="Warm Gold"></button>
+            <button type="button" class="swatch active" data-col="#D7C8AE" style="background:#D7C8AE" title="Tarot Gold"></button>
             <button type="button" class="swatch" data-col="#F4F1EA" style="background:#F4F1EA" title="Alabaster"></button>
             <button type="button" class="swatch" data-col="#C9D1D9" style="background:#C9D1D9" title="Chrome Silver"></button>
-            <button type="button" class="swatch" data-col="#18181A" style="background:#18181A" title="Obsidian"></button>
+            <button type="button" class="swatch" data-col="#E2A4B4" style="background:#E2A4B4" title="Dusty Rose"></button>
             <button type="button" class="swatch" data-col="#C8524B" style="background:#C8524B" title="Crimson"></button>
             <button type="button" class="swatch" data-col="#78A88C" style="background:#78A88C" title="Sage"></button>
             <button type="button" class="swatch" data-col="#6898D6" style="background:#6898D6" title="Cobalt"></button>
+            <button type="button" class="swatch" data-col="#18181A" style="background:#18181A" title="Obsidian"></button>
           </div>
 
           <div class="range-row">
             <div>
               <span class="sub-label">Zoom (<span id="zoomVal">100%</span>)</span>
-              <input type="range" id="rZoom" min="100" max="220" value="100" />
+              <input type="range" id="rZoom" min="100" max="240" value="100" />
             </div>
             <div>
-              <span class="sub-label">Vertical Shift</span>
+              <span class="sub-label">Pan X</span>
+              <input type="range" id="rOffsetX" min="-50" max="50" value="0" />
+            </div>
+            <div>
+              <span class="sub-label">Pan Y</span>
               <input type="range" id="rOffsetY" min="-50" max="50" value="0" />
             </div>
           </div>
 
-          <div style="margin-top:10px;">
-            <span class="sub-label">Optional Caption (for Polaroid / Editorial)</span>
-            <input id="fCaption" class="input" placeholder="Leave blank to use Sona Name..." />
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <span class="sub-label">Tarot Numeral (e.g. XVII)</span>
+              <input id="fNumeral" class="input mono" value="XVII" placeholder="0, VII, XVII..." />
+            </div>
+            <div>
+              <span class="sub-label">Bottom Title / Caption</span>
+              <input id="fCaption" class="input" placeholder="Uses Sona Name if blank" />
+            </div>
           </div>
         </div>
       </main>
 
       <!-- ============================================================ -->
-      <!-- TAB 3: SONA LOREBOOK (@yhul TEMPLATE + CUSTOM EDITOR)        -->
+      <!-- TAB 3: SONA LOREBOOK (CHOOSE TEMPLATE OR CREATE NEW)         -->
       <!-- ============================================================ -->
       <main class="view" id="view-lorebook">
         <div class="panel">
           <div class="panel-head">
             <div>
               <strong style="font-size:14px;">Sona Lorebook</strong>
-              <div style="font-size:11.5px;color:var(--ink-2);" id="lbSummary">0 entries · 0 blue · 0 green · ~0 tok</div>
+              <div style="font-size:11.5px;color:var(--ink-2);" id="lbSummary">0 entries · ~0 tok</div>
             </div>
             <div class="btn-row">
-              <button type="button" class="btn sm primary" id="btnLoadYhul">★ @yhul Template</button>
               <button type="button" class="btn sm" id="btnAttachLb">Attach .json</button>
+              <button type="button" class="btn sm primary" id="btnNewLbEntry">+ Entry</button>
             </div>
           </div>
 
-          <div class="credit-banner">
-            <strong>Simple Sona / Chat Lorebook Template</strong> credited to <strong>@yhul</strong> — uses a clean 2-color system: <span style="color:var(--blue);font-weight:600;">Blue (Always On)</span> for your live NOW tracker, and <span style="color:var(--ok);font-weight:600;">Green (Keyword)</span> for People, Places & Chapters. Or build your own from scratch!
+          <!-- Empty State Chooser (Hidden once user creates or loads a book) -->
+          <div id="lbEmptyChooser">
+            <div class="field-hint" style="margin-bottom:6px;">Choose how you want to start your Sona Lorebook:</div>
+            <div class="choice-grid">
+              <button type="button" class="choice-card" id="chooseBlankBtn">
+                <strong>＋ Create New Lorebook</strong>
+                <span>Start from scratch with a clean blank entry and full custom control.</span>
+              </button>
+              <button type="button" class="choice-card" id="chooseYhulBtn">
+                <strong>★ @yhul Simple Template</strong>
+                <span>Pre-configured Blue (NOW) & Green (People, Places, Chapters) template by <b>@yhul</b>.</span>
+              </button>
+            </div>
           </div>
 
-          <div class="btn-row">
-            <button type="button" class="btn sm" id="btnNewLbEntry">+ Add Entry</button>
-            <button type="button" class="btn sm" id="btnExportLb">⬇ Export .json</button>
-            <button type="button" class="btn sm danger" id="btnClearLb">Clear All</button>
+          <!-- Active Toolbar (Shown once lorebook has entries) -->
+          <div id="lbActiveBar" class="hidden">
+            <div class="btn-row">
+              <button type="button" class="btn sm" id="btnSwitchYhul">★ Load @yhul Template</button>
+              <button type="button" class="btn sm" id="btnExportLb">⬇ Export .json</button>
+              <button type="button" class="btn sm danger" id="btnClearLb">Clear All</button>
+            </div>
           </div>
         </div>
 
@@ -768,47 +832,37 @@
       </main>
 
       <!-- ============================================================ -->
-      <!-- TAB 4: SONA WRITING TIPS & BEST PRACTICES                    -->
+      <!-- TAB 4: SONA WRITING TIPS                                     -->
       <!-- ============================================================ -->
       <main class="view" id="view-guide">
         <div class="tip-card">
           <h3>1. Sweet Spot: 150–450 Tokens</h3>
-          <p>Your Persona is sent on <strong>every single message</strong>. Keeping it concise leaves room for chat memory and prevents the AI from forgetting details or blurring your traits.</p>
+          <p>Your Persona is sent on <strong>every single message</strong>. Keeping it concise leaves room for chat memory and prevents the AI from blurring your traits.</p>
           <div class="vs-row">
-            <div class="vs-box bad"><strong>✕ Too heavy:</strong> 1,200 tokens of childhood history, family tree, and every item in their closet.</div>
-            <div class="vs-box good"><strong>✓ Smart split:</strong> Put appearance, vibe & immediate facts in Sona; move NPCs, backstory & chapter notes into the <strong>Lorebook</strong>.</div>
+            <div class="vs-box bad"><strong>✕ Too heavy:</strong> 1,200 tokens of childhood history and every item in their closet.</div>
+            <div class="vs-box good"><strong>✓ Smart split:</strong> Put appearance, vibe & pronouns in Sona; move NPCs & backstory into the <strong>Lorebook</strong>.</div>
           </div>
         </div>
 
         <div class="tip-card">
-          <h3>2. Write Observable Details, Not Just Labels</h3>
-          <p>Bots react much better to sensory and behavioral cues than generic adjectives.</p>
+          <h3>2. Observable Details Over Generic Labels</h3>
+          <p>Bots react much better to sensory and behavioral cues than vague adjectives.</p>
           <div class="vs-row">
             <div class="vs-box bad"><strong>✕ Vague:</strong> "Very shy, smart, mysterious, kind, has a dark past."</div>
-            <div class="vs-box good"><strong>✓ Concrete:</strong> "Fidgets with silver rings when lying; speaks quietly but holds eye contact; smells faintly of cedar and rain."</div>
+            <div class="vs-box good"><strong>✓ Concrete:</strong> "Fidgets with silver rings when lying; speaks quietly but holds eye contact; smells faintly of cedar."</div>
           </div>
         </div>
 
         <div class="tip-card">
-          <h3>3. Never Control {{char}}'s Feelings</h3>
-          <p>Don't write <em>"Everyone instantly falls in love with {{user}}"</em> or <em>"{{char}} is secretly obsessed with them"</em> inside your Sona — it hijacks the bot's personality and ruins slow-burn pacing. Let the relationship develop in chat (or track it in a Person lorebook entry!).</p>
+          <h3>3. Pronouns & JanitorAI / ST Macros</h3>
+          <p>Use the <strong>Pronouns & Macro Helper</strong> on the Sona tab to verify all 5 forms (subject, object, possessive, independent possessive, reflexive) and paste a clean line at the top of your persona so bots never misgender {{user}}.</p>
         </div>
 
         <div class="tip-card">
-          <h3>4. Clear Formatting & Pronouns</h3>
+          <h3>4. Sona Lorebook Golden Rules</h3>
           <ul>
-            <li>Always state <strong>Name, Age (Adult), and Pronouns</strong> in the first two lines so the bot never misgenders your sona.</li>
-            <li>Use short bullet points or clean Markdown headers — LLMs parse structured lists far more accurately than walls of prose.</li>
-            <li>Use <strong>3rd-person</strong> (e.g. <em>"Has dark wavy hair"</em>) rather than <em>"I have..."</em> so the model doesn't confuse whose perspective is speaking.</li>
-          </ul>
-        </div>
-
-        <div class="tip-card">
-          <h3>5. Sona Lorebook Golden Rules</h3>
-          <ul>
-            <li><strong>Don't use your own Sona's name as a keyword</strong> — it appears in almost every message, so the entry will stay stuck ON forever.</li>
-            <li>Keep your <strong>★ NOW (Blue)</strong> entry short and <strong>overwrite</strong> old events instead of stacking them endlessly.</li>
-            <li>Use the <strong>Duplicate (❐)</strong> button on @yhul's <code>COPY ME</code> templates whenever a new NPC, location, or chapter arc shows up.</li>
+            <li><strong>Don't use your own Sona's name as a keyword</strong> — it appears in almost every message, so the entry will never turn off.</li>
+            <li>If using <strong>@yhul's template</strong>, keep the Blue <strong>★ NOW</strong> entry short and overwrite old events rather than stacking them.</li>
           </ul>
         </div>
       </main>
@@ -816,30 +870,38 @@
   </div>
 
   <script>
-    // =========================================================================
-    // EMBEDDED @yhul SIMPLE SONA / CHAT LOREBOOK TEMPLATE
-    // =========================================================================
-    const YHUL_TEMPLATE = {"entries": {"0": {"uid": 0, "key": [], "keysecondary": [], "comment": "★ NOW — always on (blue)", "content": "━━ RIGHT NOW ━━\nCondition: <injuries, curses, exhaustion — anything still affecting {{user}}>\nNot saying (background): <at most one or two things {{user}} is keeping quiet, and from whom>\nDon't forget: <the one thing the bot keeps getting wrong>\n\n━━ THIS CHAPTER ━━\n1. <Full Name> did <what>; <what happened as a result>.\n2. <Full Name> did <what>; <what happened as a result>.\n3. \n\n━━ STILL OPEN (background threads: they can wait, drift, or go dormant; never force them into a scene) ━━\n- <a promise, threat, or question nobody has answered yet>\n- <another one — keep this list to two or three>\n\nEverything above is background context. Characters don't need to act on, mention, or resolve any of it in a given reply.", "constant": true, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 100, "position": 4, "disable": false, "excludeRecursion": true, "preventRecursion": true, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 2, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": null, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "1": {"uid": 1, "key": ["<chapter name>", "<a place only this chapter used>", "<a thing only this chapter used>"], "keysecondary": [], "comment": "Chapter 1 — <name it>", "content": "WHAT HAPPENED\n1. <Full Name> did <what>; <result>.\n2. <Full Name> did <what>; <result>.\n3. <Full Name> did <what>; <result>.\n\nWHAT IT CHANGED\n- <something about the world or the cast that is now permanently different>\n- <something from this chapter that could still come back later>", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 11, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "2": {"uid": 2, "key": ["<chapter name>"], "keysecondary": [], "comment": "Chapter — COPY ME (turn on when used)", "content": "WHAT HAPPENED\n1. \n2. \n3. \n\nWHAT IT CHANGED\n- \n- ", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 10, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "3": {"uid": 3, "key": ["<Full Name>", "<first name>", "<last name>", "<nickname>"], "keysecondary": [], "comment": "Person — <Name>", "content": "Feels about {{user}}: <one line — warm, wary, obsessed, furious, whatever it is now>\nBetween them: <the current state of the relationship, and the last big moment in it>\nHasn't said (background): <one thing this person feels or wants but hasn't admitted out loud — it can stay unsaid>\nNow knows: <what they learned during this story that they didn't know before>\nStill doesn't know: <what is being kept from them>\nOwes / is owed: <promises, debts, threats>\nRight now: <injured, missing, elsewhere — only if it matters>\n\nDon't retcon what has happened between them. Feelings can still warm, cool, or stall naturally from here.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "4": {"uid": 4, "key": ["<Full Name>"], "keysecondary": [], "comment": "Person — COPY ME (turn on when used)", "content": "Feels about {{user}}: \nBetween them: \nHasn't said (background): \nNow knows: \nStill doesn't know: \nOwes / is owed: \nRight now: \n\nDon't retcon what has happened between them. Feelings can still warm, cool, or stall naturally from here.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "5": {"uid": 5, "key": ["<Place Name>", "<something inside it people mention>", "<what characters call it casually>"], "keysecondary": [], "comment": "Place — <Name>", "content": "Looks and feels like: <2-3 details the bot should keep reusing so it stops re-describing the place differently>\nUsually here: <who you normally run into>\nRules: <what you can't do here, or what's dangerous about it>\nChanged: <damage, new occupants, anything the story altered>", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "6": {"uid": 6, "key": ["<Place Name>"], "keysecondary": [], "comment": "Place — COPY ME (turn on when used)", "content": "Looks and feels like: \nUsually here: \nRules: \nChanged: ", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "7": {"uid": 7, "key": [], "keysecondary": [], "comment": "☆ READ ME FIRST — delete when done (@yhul)", "content": "HOW TO USE THIS BOOK (Template by @yhul)\n\nThere are only two kinds of entry.\n\nBLUE (always on) — just the NOW entry. The bot sees it every single message. Keep it short. Overwrite it, never add to the bottom.\n\nGREEN (keyword) — everything else. The bot only sees it when one of its keywords shows up in the chat. Free until it triggers.\n\nSETTING UP\n1. Fill in NOW. Leave any line blank if it doesn't apply.\n2. Make one Person entry for each character who keeps showing up.\n3. Make one Place entry for each location you keep returning to.\n4. Chapters come later — you won't need one until your first big story beat wraps up.\nTo make a new one: tap Duplicate on a COPY ME entry, then turn it ON.\n\nKEYWORDS\nGOOD: names, nicknames, titles, place names, named objects.\nBAD: anything under 4 letters, and plain words like letter, tower, king, door, dress, forest.\nDon't use your own persona name as a key — it's in almost every message, so the entry would never turn off.\n\nKEEP IT CALM\nSecrets and open threads are background, not a to-do list. Keep \"Not saying\" to 1-2 lines and STILL OPEN to 2-3.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 1, "position": 0, "disable": true, "excludeRecursion": true, "preventRecursion": true, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": null, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}}};
+    const YHUL_TEMPLATE = {"entries": {"0": {"uid": 0, "key": [], "keysecondary": [], "comment": "★ NOW — always on (blue)", "content": "━━ RIGHT NOW ━━\nCondition: <injuries, curses, exhaustion — anything still affecting {{user}}>\nNot saying (background): <at most one or two things {{user}} is keeping quiet, and from whom>\nDon't forget: <the one thing the bot keeps getting wrong>\n\n━━ THIS CHAPTER ━━\n1. <Full Name> did <what>; <what happened as a result>.\n2. <Full Name> did <what>; <what happened as a result>.\n3. \n\n━━ STILL OPEN (background threads: they can wait, drift, or go dormant; never force them into a scene) ━━\n- <a promise, threat, or question nobody has answered yet>\n- <another one — keep this list to two or three>\n\nEverything above is background context. Characters don't need to act on, mention, or resolve any of it in a given reply.", "constant": true, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 100, "position": 4, "disable": false, "excludeRecursion": true, "preventRecursion": true, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 2, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": null, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "1": {"uid": 1, "key": ["<chapter name>", "<a place only this chapter used>", "<a thing only this chapter used>"], "keysecondary": [], "comment": "Chapter 1 — <name it>", "content": "WHAT HAPPENED\n1. <Full Name> did <what>; <result>.\n2. <Full Name> did <what>; <result>.\n3. <Full Name> did <what>; <result>.\n\nWHAT IT CHANGED\n- <something about the world or the cast that is now permanently different>\n- <something from this chapter that could still come back later>", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 11, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "2": {"uid": 2, "key": ["<chapter name>"], "keysecondary": [], "comment": "Chapter — COPY ME (turn on when used)", "content": "WHAT HAPPENED\n1. \n2. \n3. \n\nWHAT IT CHANGED\n- \n- ", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 10, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}, "3": {"uid": 3, "key": ["<Full Name>", "<first name>", "<last name>", "<nickname>"], "keysecondary": [], "comment": "Person — <Name>", "content": "Feels about {{user}}: <one line — warm, wary, obsessed, furious, whatever it is now>\nBetween them: <the current state of the relationship, and the last big moment in it>\nHasn't said (background): <one thing this person feels or wants but hasn't admitted out loud — it can stay unsaid>\nNow knows: <what they learned during this story that they didn't know before>\nStill doesn't know: <what is being kept from them>\nOwes / is owed: <promises, debts, threats>\nRight now: <injured, missing, elsewhere — only if it matters>\n\nDon't retcon what has happened between them. Feelings can still warm, cool, or stall naturally from here.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "4": {"uid": 4, "key": ["<Full Name>"], "keysecondary": [], "comment": "Person — COPY ME (turn on when used)", "content": "Feels about {{user}}: \nBetween them: \nHasn't said (background): \nNow knows: \nStill doesn't know: \nOwes / is owed: \nRight now: \n\nDon't retcon what has happened between them. Feelings can still warm, cool, or stall naturally from here.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "5": {"uid": 5, "key": ["<Place Name>", "<something inside it people mention>", "<what characters call it casually>"], "keysecondary": [], "comment": "Place — <Name>", "content": "Looks and feels like: <2-3 details the bot should keep reusing so it stops re-describing the place differently>\nUsually here: <who you normally run into>\nRules: <what you can't do here, or what's dangerous about it>\nChanged: <damage, new occupants, anything the story altered>", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": false, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "6": {"uid": 6, "key": ["<Place Name>"], "keysecondary": [], "comment": "Place — COPY ME (turn on when used)", "content": "Looks and feels like: \nUsually here: \nRules: \nChanged: ", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 50, "position": 1, "disable": true, "excludeRecursion": false, "preventRecursion": false, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": 3, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 2, "cooldown": 0, "delay": 0, "outletName": ""}, "7": {"uid": 7, "key": [], "keysecondary": [], "comment": "☆ READ ME FIRST — delete when done (@yhul)", "content": "HOW TO USE THIS BOOK (Template by @yhul)\n\nThere are only two kinds of entry.\n\nBLUE (always on) — just the NOW entry. The bot sees it every single message. Keep it short. Overwrite it, never add to the bottom.\n\nGREEN (keyword) — everything else. The bot only sees it when one of its keywords shows up in the chat. Free until it triggers.\n\nSETTING UP\n1. Fill in NOW. Leave any line blank if it doesn't apply.\n2. Make one Person entry for each character who keeps showing up.\n3. Make one Place entry for each location you keep returning to.\n4. Chapters come later — you won't need one until your first big story beat wraps up.\nTo make a new one: tap Duplicate (❐) on a COPY ME entry, then turn it ON.", "constant": false, "vectorized": false, "selective": true, "selectiveLogic": 0, "addMemo": true, "order": 1, "position": 0, "disable": true, "excludeRecursion": true, "preventRecursion": true, "delayUntilRecursion": false, "probability": 100, "useProbability": true, "depth": 4, "group": "", "groupOverride": false, "groupWeight": 100, "scanDepth": null, "caseSensitive": null, "matchWholeWords": null, "role": 0, "sticky": 0, "cooldown": 0, "delay": 0, "outletName": ""}}};
 
     const SONA_TEMPLATES = {
-      minimal: `**Name:** <Name> (<Age>, <Pronouns>)\n**Role:** <Occupation or role in this world>\n\n**Appearance**\n- Build & height: <e.g. 165cm, slim build>\n- Hair & eyes: <color, length, style>\n- Signature details: <scars, glasses, jewelry, scent>\n- Typical outfit: <2-3 visual cues>\n\n**Vibe & Mannerisms**\n- <How they speak or carry themselves>\n- <A subtle nervous habit or tell>\n- <What people notice first about them>`,
-
-      modern: `### <Full Name>\n- **Age / Pronouns:** <24> · <she/her>\n- **Occupation:** <e.g. Night-shift nurse, graduate student, barista>\n\n**Appearance**\n- <Height, build, hair, eye color>\n- <Usual style: oversized knit, silver rings, canvas tote>\n- <Noticeable detail: faint scar on knuckle, always smells like clean soap>\n\n**Demeanor & Speech**\n- <Dry humor, blunt when tired, observant>\n- <Voice tone & habits: taps pen when thinking, avoids small talk>\n\n**Current Context**\n- <1-2 lines on what they're doing right now — keep backstory in Lorebook>`,
-
-      fantasy: `### <Full Name / Alias>\n- **Race / Age / Pronouns:** <Human / Elf / etc.> · <Adult> · <they/them>\n- **Class / Role:** <e.g. Apothecary, wandering swordsmith, courier>\n\n**Appearance**\n- <Height, build, skin, hair & eyes>\n- <Gear & attire: weathered cloak, leather bracers, satchel of herbs>\n- <Distinctive mark or aura>\n\n**Abilities & Limits**\n- **Strength:** <1-2 clear skills>\n- **Weakness:** <1 real vulnerability so scenes have stakes>\n\n**Temperament**\n- <Grounded, pragmatic, slow to trust; observable habits>`,
-
-      compact: `Name: <Name> (<Age>, <Pronouns>)\nAppearance: <height/build>, <hair>, <eyes>, <1 signature detail>, wears <outfit>.\nVibe: <3 concrete traits + 1 habit>.\nRole: <1-line role or skill>.`,
-
+      minimal: `**Name:** <Name> (<Age>)\n**Role:** <Occupation or role in this world>\n\n**Appearance**\n- Build & height: <e.g. 165cm, slim build>\n- Hair & eyes: <color, length, style>\n- Signature details: <scars, glasses, jewelry, scent>\n- Typical outfit: <2-3 visual cues>\n\n**Vibe & Mannerisms**\n- <How they speak or carry themselves>\n- <A subtle nervous habit or tell>`,
+      modern: `### <Full Name>\n- **Age / Role:** <24> · <e.g. Night-shift nurse, student, barista>\n\n**Appearance**\n- <Height, build, hair, eye color>\n- <Usual style: oversized knit, silver rings, canvas tote>\n- <Noticeable detail: faint scar on knuckle, smells like clean soap>\n\n**Demeanor & Speech**\n- <Dry humor, blunt when tired, observant>\n- <Habits: taps pen when thinking, avoids small talk>`,
+      fantasy: `### <Full Name / Alias>\n- **Race / Age / Role:** <Human> · <Adult> · <Apothecary / Wandering swordsmith>\n\n**Appearance**\n- <Height, build, skin, hair & eyes>\n- <Attire: weathered cloak, leather bracers, satchel of herbs>\n\n**Abilities & Limits**\n- **Strength:** <1-2 clear skills>\n- **Weakness:** <1 real vulnerability so scenes have stakes>`,
+      compact: `Name: <Name> (<Age>)\nAppearance: <height/build>, <hair>, <eyes>, <1 signature detail>, wears <outfit>.\nVibe: <3 concrete traits + 1 habit>.`,
       blank: ''
     };
 
-    // =========================================================================
-    // STATE
-    // =========================================================================
-    let sona = { name: '', pronouns: '', description: '' };
-    let lbEntries = [];
+    const PRO_PRESETS = {
+      she:     { sub: 'she',  obj: 'her',  pos: 'her',   posP: 'hers',   ref: 'herself' },
+      he:      { sub: 'he',   obj: 'him',  pos: 'his',   posP: 'his',    ref: 'himself' },
+      they:    { sub: 'they', obj: 'them', pos: 'their', posP: 'theirs', ref: 'themselves' },
+      shethey: { sub: 'she/they', obj: 'her/them', pos: 'her/their', posP: 'hers/theirs', ref: 'herself/themselves' },
+      hethey:  { sub: 'he/they',  obj: 'him/them', pos: 'his/their', posP: 'his/theirs',  ref: 'himself/themselves' }
+    };
+
+    let sona = { name: '', description: '', pronouns: { ...PRO_PRESETS.she } };
+    let lbEntries = []; // Starts EMPTY by default so user chooses New vs @yhul template!
     let avatarImgObj = null;
-    let frameState = { ratio: 'square', style: 'none', color: '#D7C8AE', zoom: 100, offsetY: 0, caption: '' };
+    let frameState = {
+      ratio: 'square',
+      style: 'tarot',
+      color: '#D7C8AE',
+      zoom: 100,
+      offsetX: 0,
+      offsetY: 0,
+      numeral: 'XVII',
+      caption: '',
+      decor: { stars: true, moon: true, corners: false, vignette: true, grain: false }
+    };
 
     const $ = id => document.getElementById(id);
     const estTok = s => s ? Math.ceil(String(s).trim().length / 4) : 0;
@@ -865,51 +927,81 @@
     $('doToggleTheme').addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('sona_v1_theme', next);
+      localStorage.setItem('sona_v2_theme', next);
       updateThemeIcon(next);
     });
 
     // =========================================================================
-    // LIGHTWEIGHT SAFE MARKDOWN RENDERER (FOR LIVE SONA PREVIEW)
+    // PRONOUNS & MACRO HELPER
+    // =========================================================================
+    function updatePronounUI() {
+      const p = sona.pronouns;
+      $('hdrProDisplay').textContent = `${p.sub}/${p.obj}`;
+      const nm = sona.name.trim() || '{{user}}';
+      $('proPreview').innerHTML = `${escHtml(nm)} adjusted <strong>${escHtml(p.pos)}</strong> coat and smiled to <strong>${escHtml(p.ref)}</strong>, knowing <strong>${escHtml(p.sub)}</strong> still kept the key with <strong>${escHtml(p.obj)}</strong> — it was <strong>${escHtml(p.posP)}</strong>.`;
+    }
+
+    function getPronounBlock() {
+      const p = sona.pronouns;
+      return `**Pronouns:** ${p.sub}/${p.obj}/${p.pos}/${p.posP}/${p.ref}`;
+    }
+
+    document.querySelectorAll('#proPresets .tpl-chip').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#proPresets .tpl-chip').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      sona.pronouns = { ...PRO_PRESETS[btn.dataset.pro] };
+      $('pSub').value = sona.pronouns.sub;
+      $('pObj').value = sona.pronouns.obj;
+      $('pPos').value = sona.pronouns.pos;
+      $('pPosP').value = sona.pronouns.posP;
+      $('pRef').value = sona.pronouns.ref;
+      updatePronounUI();
+    }));
+
+    [['pSub','sub'],['pObj','obj'],['pPos','pos'],['pPosP','posP'],['pRef','ref']].forEach(([id, key]) => {
+      $(id).addEventListener('input', () => {
+        sona.pronouns[key] = $(id).value.trim() || key;
+        document.querySelectorAll('#proPresets .tpl-chip').forEach(x => x.classList.remove('active'));
+        updatePronounUI();
+      });
+    });
+
+    $('btnCopyPro').addEventListener('click', () => navigator.clipboard.writeText(getPronounBlock()).then(() => toast('Copied pronoun block!')));
+    $('btnInsertPro').addEventListener('click', () => {
+      const blk = getPronounBlock();
+      sona.description = blk + (sona.description.trim() ? '\n' + sona.description : '');
+      $('fSonaDesc').value = sona.description;
+      $('mdPreviewWrap').innerHTML = renderMarkdown(sona.description);
+      updateSonaStats();
+      toast('Inserted pronouns at top of Sona!');
+    });
+
+    // =========================================================================
+    // MARKDOWN PREVIEW & SONA STATS
     // =========================================================================
     function renderMarkdown(md) {
       if (!md.trim()) return '<p style="color:var(--ink-3);font-style:italic;">Nothing to preview yet. Switch to Write or tap a starter template.</p>';
       let html = escHtml(md);
-      // Code spans
       html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-      // Bold, Italic, Strikethrough
       html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
       html = html.replace(/~~([^~]+)~~/g, '<del>$1</del>');
-
       const lines = html.split('\n');
       let out = '', inUl = false, inOl = false;
-      const closeLists = () => { if (inUl) { out += '</ul>'; inUl = false; } if (inOl) { out += '</ol>'; inOl = false; } };
-
+      const close = () => { if (inUl) { out += '</ul>'; inUl = false; } if (inOl) { out += '</ol>'; inOl = false; } };
       lines.forEach(line => {
         const t = line.trim();
-        if (!t) { closeLists(); return; }
-        if (/^---+$/.test(t) || /^\*\*\*+$/.test(t)) { closeLists(); out += '<hr>'; return; }
-        if (/^###\s+/.test(t)) { closeLists(); out += `<h3>${t.replace(/^###\s+/, '')}</h3>`; return; }
-        if (/^##\s+/.test(t)) { closeLists(); out += `<h2>${t.replace(/^##\s+/, '')}</h2>`; return; }
-        if (/^#\s+/.test(t)) { closeLists(); out += `<h1>${t.replace(/^#\s+/, '')}</h1>`; return; }
-        if (/^&gt;\s?/.test(t)) { closeLists(); out += `<blockquote>${t.replace(/^&gt;\s?/, '')}</blockquote>`; return; }
-        if (/^[-*•]\s+/.test(t)) {
-          if (inOl) { out += '</ol>'; inOl = false; }
-          if (!inUl) { out += '<ul>'; inUl = true; }
-          out += `<li>${t.replace(/^[-*•]\s+/, '')}</li>`;
-          return;
-        }
-        if (/^\d+\.\s+/.test(t)) {
-          if (inUl) { out += '</ul>'; inUl = false; }
-          if (!inOl) { out += '<ol>'; inOl = true; }
-          out += `<li>${t.replace(/^\d+\.\s+/, '')}</li>`;
-          return;
-        }
-        closeLists();
-        out += `<p>${t}</p>`;
+        if (!t) { close(); return; }
+        if (/^---+$/.test(t) || /^\*\*\*+$/.test(t)) { close(); out += '<hr>'; return; }
+        if (/^###\s+/.test(t)) { close(); out += `<h3>${t.replace(/^###\s+/, '')}</h3>`; return; }
+        if (/^##\s+/.test(t)) { close(); out += `<h2>${t.replace(/^##\s+/, '')}</h2>`; return; }
+        if (/^#\s+/.test(t)) { close(); out += `<h1>${t.replace(/^#\s+/, '')}</h1>`; return; }
+        if (/^&gt;\s?/.test(t)) { close(); out += `<blockquote>${t.replace(/^&gt;\s?/, '')}</blockquote>`; return; }
+        if (/^[-*•]\s+/.test(t)) { if (inOl) { out += '</ol>'; inOl = false; } if (!inUl) { out += '<ul>'; inUl = true; } out += `<li>${t.replace(/^[-*•]\s+/, '')}</li>`; return; }
+        if (/^\d+\.\s+/.test(t)) { if (inUl) { out += '</ul>'; inUl = false; } if (!inOl) { out += '<ol>'; inOl = true; } out += `<li>${t.replace(/^\d+\.\s+/, '')}</li>`; return; }
+        close(); out += `<p>${t}</p>`;
       });
-      closeLists();
+      close();
       return out;
     }
 
@@ -922,18 +1014,13 @@
       if (isPrev) $('mdPreviewWrap').innerHTML = renderMarkdown(sona.description);
     }));
 
-    // =========================================================================
-    // SONA LIVE TOKEN COUNTER & SMART RECOMMENDATIONS
-    // =========================================================================
     function updateSonaStats() {
-      const sTok = estTok(sona.name) + estTok(sona.pronouns) + estTok(sona.description);
+      const sTok = estTok(sona.name) + estTok(sona.description);
       const blueTok = lbEntries.filter(e => e.constant && !e.disable).reduce((a, e) => a + estTok(e.content), 0);
       const allLbTok = lbEntries.filter(e => !e.disable).reduce((a, e) => a + estTok(e.content), 0);
-      const total = sTok + allLbTok;
-
       $('stSonaTok').textContent = sTok;
       $('stBlueTok').textContent = blueTok;
-      $('stTotalTok').textContent = total;
+      $('stTotalTok').textContent = sTok + allLbTok;
       $('hdrTok').textContent = (sTok + blueTok) + ' perm tok';
       $('descTok').textContent = `# ${estTok(sona.description)} tok`;
 
@@ -941,61 +1028,43 @@
       const greenCount = lbEntries.filter(e => !e.constant && !e.disable).length;
       $('lbSummary').textContent = `${lbEntries.length} entries · ${blueCount} blue · ${greenCount} green · ~${allLbTok} tok`;
 
-      // Smart live health hints
-      const hEl = $('sonaHealth');
-      const tips = [];
-      const txt = sona.description.trim();
-      if (!txt) {
-        tips.push({ cls: 'info', msg: '💡 Pick a starter template above if you aren\'t sure where to begin.' });
-      } else {
-        if (sTok < 60) tips.push({ cls: 'info', msg: `Short & snappy (${sTok} tok). Add 2–3 visual cues or habits so bots have something concrete to react to.` });
-        else if (sTok <= 480) tips.push({ cls: 'ok', msg: `✓ Great token budget (${sTok} tok) — crisp enough for every turn without eating chat memory.` });
-        else tips.push({ cls: 'warn', msg: `⚠ Heavy persona (${sTok} tok). Consider moving backstory, NPCs, or secrets into the Lorebook tab so they only load when mentioned.` });
-
-        if (/<[^>]+>/.test(txt) && txt.includes('<') && txt.includes('>')) {
-          tips.push({ cls: 'info', msg: 'Note: You still have <placeholder> brackets left to fill in.' });
-        }
-        if (/\b(i am|my hair|my eyes|i have)\b/i.test(txt)) {
-          tips.push({ cls: 'warn', msg: 'Tip: 3rd-person phrasing ("Has dark hair") usually works cleaner than 1st-person ("My hair") in ST & Lumiverse.' });
-        }
+      const hEl = $('sonaHealth'), tips = [], txt = sona.description.trim();
+      if (!txt) tips.push({ cls: 'info', msg: '💡 Pick a starter template above or tap "+ Insert" on Pronouns to begin.' });
+      else {
+        if (sTok < 60) tips.push({ cls: 'info', msg: `Short & snappy (${sTok} tok). Add 2–3 visual cues or habits so bots have concrete details.` });
+        else if (sTok <= 480) tips.push({ cls: 'ok', msg: `✓ Great token budget (${sTok} tok) — crisp enough for every turn.` });
+        else tips.push({ cls: 'warn', msg: `⚠ Heavy persona (${sTok} tok). Move backstory or NPCs into the Lorebook tab.` });
+        if (/\b(i am|my hair|my eyes|i have)\b/i.test(txt)) tips.push({ cls: 'warn', msg: 'Tip: 3rd-person ("Has dark hair") works cleaner than 1st-person ("My hair").' });
         if (sona.name.trim() && lbEntries.some(e => !e.constant && !e.disable && (e.key || []).some(k => k.toLowerCase() === sona.name.trim().toLowerCase()))) {
-          tips.push({ cls: 'warn', msg: `⚠ Your Sona name "${sona.name.trim()}" is used as a Lorebook keyword — it will stay triggered on almost every turn!` });
+          tips.push({ cls: 'warn', msg: `⚠ Your Sona name "${sona.name.trim()}" is a Lorebook keyword — it will stay stuck ON every turn!` });
         }
       }
       hEl.innerHTML = tips.map(t => `<div class="h-row ${t.cls}">${escHtml(t.msg)}</div>`).join('');
     }
 
-    // Starter Templates Click
     document.querySelectorAll('#tplStrip .tpl-chip').forEach(btn => btn.addEventListener('click', () => {
       const tpl = btn.dataset.tpl;
       if (sona.description.trim() && tpl !== 'blank' && !confirm('Replace current Sona description with this template?')) return;
       sona.description = SONA_TEMPLATES[tpl];
       $('fSonaDesc').value = sona.description;
       $('mdPreviewWrap').innerHTML = renderMarkdown(sona.description);
-      updateSonaStats();
-      toast(`Loaded ${btn.textContent.trim()} template`);
+      updateSonaStats(); toast(`Loaded ${btn.textContent.trim()} template`);
     }));
 
-    $('hdrNameIn').addEventListener('input', () => { sona.name = $('hdrNameIn').value; updateSonaStats(); drawFrame(); });
-    $('hdrProIn').addEventListener('input', () => { sona.pronouns = $('hdrProIn').value; updateSonaStats(); });
+    $('hdrNameIn').addEventListener('input', () => { sona.name = $('hdrNameIn').value; updatePronounUI(); updateSonaStats(); drawFrame(); });
     $('fSonaDesc').addEventListener('input', () => { sona.description = $('fSonaDesc').value; updateSonaStats(); });
 
-    // Fullscreen Focus Modal
     let focusCb = null;
     function openFocusModal(title, value, onSave) {
-      $('focusTitle').textContent = title;
-      $('focusTa').value = value;
-      $('focusTok').textContent = estTok(value) + ' tok';
-      focusCb = onSave;
-      $('focusModal').classList.add('open');
-      $('focusTa').focus();
+      $('focusTitle').textContent = title; $('focusTa').value = value; $('focusTok').textContent = estTok(value) + ' tok';
+      focusCb = onSave; $('focusModal').classList.add('open'); $('focusTa').focus();
     }
     $('focusTa').addEventListener('input', () => { $('focusTok').textContent = estTok($('focusTa').value) + ' tok'; if (focusCb) focusCb($('focusTa').value); });
     $('closeFocusBtn').addEventListener('click', () => { $('focusModal').classList.remove('open'); focusCb = null; });
     $('expSonaBtn').addEventListener('click', () => openFocusModal('Persona Description', sona.description, v => { sona.description = v; $('fSonaDesc').value = v; updateSonaStats(); }));
 
     // =========================================================================
-    // AVATAR FRAME DECOR STUDIO (PURE CANVAS, EXPORTABLE PNG FOR LUMI & ST)
+    // FIXED & UPGRADED TAROT / DECOR AVATAR FRAME ENGINE
     // =========================================================================
     const canvas = $('frameCanvas');
     const ctx = canvas.getContext('2d');
@@ -1007,6 +1076,10 @@
         const img = new Image();
         img.onload = () => {
           avatarImgObj = img;
+          // Reset pan/zoom so every new photo fills cleanly with zero black gaps!
+          frameState.zoom = 100; frameState.offsetX = 0; frameState.offsetY = 0;
+          $('rZoom').value = 100; $('zoomVal').textContent = '100%';
+          $('rOffsetX').value = 0; $('rOffsetY').value = 0;
           $('hdrAvatarImg').src = ev.target.result;
           $('avatarBtn').classList.add('has-img');
           drawFrame();
@@ -1021,6 +1094,26 @@
     $('btnPickImg').addEventListener('click', () => $('avatarFile').click());
     $('avatarFile').addEventListener('change', e => handleAvatarUpload(e.target.files[0]));
 
+    function drawStar4(cx, cy, r) {
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.24;
+        const a = (Math.PI / 4) * i;
+        const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+
+    function drawCrescent(cx, cy, r, bgCol, fgCol) {
+      ctx.save();
+      ctx.fillStyle = fgCol;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = bgCol;
+      ctx.beginPath(); ctx.arc(cx + r * 0.38, cy - r * 0.14, r * 0.85, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
     function drawFrame() {
       const W = 600;
       const H = frameState.ratio === 'portrait' ? 900 : 600;
@@ -1029,165 +1122,195 @@
 
       const col = frameState.color;
       const st = frameState.style;
+      const dec = frameState.decor;
+      const isDarkCol = col === '#18181A';
+      const cardBg = (st === 'polaroid') ? col : '#121215';
 
-      // Base background
-      ctx.fillStyle = '#141416';
+      ctx.fillStyle = cardBg;
       ctx.fillRect(0, 0, W, H);
 
-      // Compute image draw area (Polaroid & Film inset the photo)
+      // Define inner image viewport
       let padX = 0, padTop = 0, padBot = 0;
-      if (st === 'polaroid') { padX = 38; padTop = 38; padBot = 126; ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); }
-      else if (st === 'film') { padX = 48; padTop = 40; padBot = 40; ctx.fillStyle = '#111113'; ctx.fillRect(0, 0, W, H); }
+      if (st === 'polaroid') { padX = 36; padTop = 36; padBot = 124; }
+      else if (st === 'film') { padX = 48; padTop = 42; padBot = 42; }
+      else if (st === 'tarot') { padX = 34; padTop = 64; padBot = 78; }
+      else if (st === 'arch') { padX = 30; padTop = 34; padBot = 58; }
 
       const iw = W - padX * 2;
       const ih = H - padTop - padBot;
 
-      // Draw image clipped to inner viewport
+      // Clip path (Arched for Tarot / Gothic Arch, Rect for others)
       ctx.save();
       ctx.beginPath();
-      ctx.rect(padX, padTop, iw, ih);
+      if (st === 'tarot' || st === 'arch') {
+        const archR = iw / 2;
+        const archCy = padTop + archR * 0.62;
+        ctx.moveTo(padX, padTop + ih);
+        ctx.lineTo(padX, archCy);
+        ctx.quadraticCurveTo(padX, padTop, padX + iw / 2, padTop);
+        ctx.quadraticCurveTo(padX + iw, padTop, padX + iw, archCy);
+        ctx.lineTo(padX + iw, padTop + ih);
+        ctx.closePath();
+      } else {
+        ctx.rect(padX, padTop, iw, ih);
+      }
       ctx.clip();
 
-      if (avatarImgObj) {
-        const scaleBase = Math.max(iw / avatarImgObj.naturalWidth, ih / avatarImgObj.naturalHeight);
-        const scale = scaleBase * (frameState.zoom / 100);
+      // Draw Image with strict cover math + clamped pan (no accidental black voids!)
+      if (avatarImgObj && avatarImgObj.naturalWidth > 0) {
+        const coverScale = Math.max(iw / avatarImgObj.naturalWidth, ih / avatarImgObj.naturalHeight);
+        const scale = coverScale * (frameState.zoom / 100);
         const dw = avatarImgObj.naturalWidth * scale;
         const dh = avatarImgObj.naturalHeight * scale;
-        const dx = padX + (iw - dw) / 2;
-        const dy = padTop + (ih - dh) / 2 + (frameState.offsetY / 100) * ih;
+        const maxPanX = Math.max(0, (dw - iw) / 2);
+        const maxPanY = Math.max(0, (dh - ih) / 2);
+        // Allow gentle extra pan even at 100% only along the overflow axis
+        const dx = padX + (iw - dw) / 2 + (frameState.offsetX / 50) * maxPanX;
+        const dy = padTop + (ih - dh) / 2 + (frameState.offsetY / 50) * maxPanY;
         ctx.drawImage(avatarImgObj, dx, dy, dw, dh);
       } else {
-        // Sleek placeholder gradient
-        const grad = ctx.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, '#222226');
-        grad.addColorStop(1, '#141417');
-        ctx.fillStyle = grad;
-        ctx.fillRect(padX, padTop, iw, ih);
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#232328'); g.addColorStop(1, '#141417');
+        ctx.fillStyle = g; ctx.fillRect(padX, padTop, iw, ih);
         ctx.fillStyle = 'rgba(242,239,233,0.45)';
-        ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+        ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('Upload a picture to preview frame', W / 2, padTop + ih / 2);
+        ctx.fillText('Upload a picture to preview', W / 2, padTop + ih / 2);
       }
 
-      // Vignette overlay if selected
-      if (st === 'vignette') {
-        const rg = ctx.createRadialGradient(W/2, H/2, Math.min(W,H)*0.28, W/2, H/2, Math.max(W,H)*0.68);
+      // Soft Vignette Overlay (toggleable)
+      if (dec.vignette) {
+        const rg = ctx.createRadialGradient(W/2, padTop + ih/2, Math.min(iw,ih)*0.28, W/2, padTop + ih/2, Math.max(iw,ih)*0.72);
         rg.addColorStop(0, 'rgba(0,0,0,0)');
-        rg.addColorStop(1, 'rgba(10,10,12,0.72)');
-        ctx.fillStyle = rg;
-        ctx.fillRect(0, 0, W, H);
+        rg.addColorStop(1, 'rgba(8,8,10,0.68)');
+        ctx.fillStyle = rg; ctx.fillRect(padX, padTop, iw, ih);
+      }
+
+      // Vintage Grain Overlay (toggleable)
+      if (dec.grain) {
+        ctx.fillStyle = 'rgba(255,255,255,0.04)';
+        for (let i = 0; i < 420; i++) {
+          ctx.fillRect(padX + Math.random() * iw, padTop + Math.random() * ih, 2, 2);
+        }
       }
       ctx.restore();
 
-      // Draw Frame Decor Overlays
+      // ===================================================================
+      // FRAME STYLES
+      // ===================================================================
       ctx.strokeStyle = col;
       ctx.fillStyle = col;
+      const cap = frameState.caption.trim() || sona.name.trim() || 'THE STAR';
+      const num = frameState.numeral.trim() || 'XVII';
 
-      if (st === 'editorial') {
-        ctx.lineWidth = 3;
-        ctx.strokeRect(20, 20, W - 40, H - 40);
-        ctx.lineWidth = 1;
-        ctx.globalAlpha = 0.55;
-        ctx.strokeRect(30, 30, W - 60, H - 60);
-        ctx.globalAlpha = 1;
-        const cap = frameState.caption.trim() || sona.name.trim();
-        if (cap) {
-          ctx.fillStyle = 'rgba(17,17,18,0.72)';
-          ctx.fillRect(W/2 - 120, H - 52, 240, 28);
-          ctx.fillStyle = col;
-          ctx.font = '600 15px "Newsreader", Georgia, serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(cap.toUpperCase(), W / 2, H - 33);
-        }
+      if (st === 'tarot') {
+        // Outer double tarot border
+        ctx.lineWidth = 2.5; ctx.strokeRect(14, 14, W - 28, H - 28);
+        ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.strokeRect(22, 22, W - 44, H - 44); ctx.globalAlpha = 1;
+
+        // Arched inner stroke
+        const archCy = padTop + (iw / 2) * 0.62;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(padX, padTop + ih);
+        ctx.lineTo(padX, archCy);
+        ctx.quadraticCurveTo(padX, padTop, padX + iw / 2, padTop);
+        ctx.quadraticCurveTo(padX + iw, padTop, padX + iw, archCy);
+        ctx.lineTo(padX + iw, padTop + ih);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Top Roman Numeral Cartouche
+        ctx.font = '600 22px "Newsreader", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(num, W / 2, 48);
+
+        // Bottom Tarot Title Cartouche
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(padX + 24, H - 62, iw - 48, 34);
+        ctx.font = '600 18px "Newsreader", Georgia, serif';
+        ctx.fillText(cap.toUpperCase(), W / 2, H - 39);
+      }
+
+      if (st === 'celestial') {
+        ctx.lineWidth = 2; ctx.strokeRect(18, 18, W - 36, H - 36);
+        ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.strokeRect(27, 27, W - 54, H - 54); ctx.globalAlpha = 1;
+        // Orbit arc at top
+        ctx.beginPath(); ctx.arc(W / 2, 46, 20, 0, Math.PI * 2); ctx.fillStyle = '#121215'; ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
+        drawCrescent(W / 2, 46, 11, '#121215', col);
+        // Bottom plate
+        ctx.fillStyle = 'rgba(18,18,21,0.78)'; ctx.fillRect(W/2 - 125, H - 54, 250, 28);
+        ctx.strokeRect(W/2 - 125, H - 54, 250, 28);
+        ctx.fillStyle = col; ctx.font = 'italic 500 16px "Newsreader", Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText(cap, W / 2, H - 35);
+      }
+
+      if (st === 'arch') {
+        const archCy = padTop + (iw / 2) * 0.62;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(padX, padTop + ih); ctx.lineTo(padX, archCy);
+        ctx.quadraticCurveTo(padX, padTop, padX + iw / 2, padTop);
+        ctx.quadraticCurveTo(padX + iw, padTop, padX + iw, archCy);
+        ctx.lineTo(padX + iw, padTop + ih); ctx.closePath(); ctx.stroke();
+        ctx.lineWidth = 1; ctx.globalAlpha = 0.5; ctx.strokeRect(16, 16, W - 32, H - 32); ctx.globalAlpha = 1;
+        ctx.font = '500 17px "Newsreader", Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText(cap.toUpperCase(), W / 2, H - 24);
       }
 
       if (st === 'ornate') {
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(24, 24, W - 48, H - 48);
-        const corners = [[24,24,1,1],[W-24,24,-1,1],[24,H-24,1,-1],[W-24,H-24,-1,-1]];
-        corners.forEach(([cx, cy, sx, sy]) => {
-          ctx.save(); ctx.translate(cx, cy); ctx.scale(sx, sy);
-          ctx.lineWidth = 3.5;
-          ctx.beginPath(); ctx.moveTo(0, 42); ctx.lineTo(0, 0); ctx.lineTo(42, 0); ctx.stroke();
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(10, 26); ctx.lineTo(10, 10); ctx.lineTo(26, 10); ctx.stroke();
-          ctx.beginPath(); ctx.arc(10, 10, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeRect(22, 22, W - 44, H - 44);
+        [[22,22,1,1],[W-22,22,-1,1],[22,H-22,1,-1],[W-22,H-22,-1,-1]].forEach(([cx,cy,sx,sy]) => {
+          ctx.save(); ctx.translate(cx,cy); ctx.scale(sx,sy);
+          ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(0,44); ctx.lineTo(0,0); ctx.lineTo(44,0); ctx.stroke();
+          ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(11,28); ctx.lineTo(11,11); ctx.lineTo(28,11); ctx.stroke();
+          ctx.beginPath(); ctx.arc(11,11,3.5,0,Math.PI*2); ctx.fill();
           ctx.restore();
         });
       }
 
       if (st === 'polaroid') {
-        const cap = frameState.caption.trim() || sona.name.trim() || 'persona';
-        ctx.fillStyle = (col === '#18181A') ? '#F4F1EA' : '#1A1A1C';
+        ctx.fillStyle = isDarkCol ? '#F4F1EA' : '#1A1A1C';
         ctx.font = 'italic 500 32px "Newsreader", Georgia, serif';
         ctx.textAlign = 'center';
-        ctx.fillText(cap, W / 2, H - 52);
+        ctx.fillText(cap, W / 2, H - 48);
       }
 
       if (st === 'film') {
-        ctx.fillStyle = col;
-        ctx.globalAlpha = 0.78;
-        for (let y = 26; y < H - 20; y += 44) {
-          ctx.fillRect(14, y, 20, 24);
-          ctx.fillRect(W - 34, y, 20, 24);
-        }
-        ctx.globalAlpha = 1;
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(padX, padTop, iw, ih);
+        ctx.fillStyle = col; ctx.globalAlpha = 0.78;
+        for (let y = 26; y < H - 20; y += 44) { ctx.fillRect(14, y, 20, 24); ctx.fillRect(W - 34, y, 20, 24); }
+        ctx.globalAlpha = 1; ctx.lineWidth = 1.5; ctx.strokeRect(padX, padTop, iw, ih);
         ctx.font = '600 12px "JetBrains Mono", monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText('400TX · 01A', padX, 26);
-        ctx.textAlign = 'right';
-        ctx.fillText((sona.name || 'SONA').toUpperCase(), W - padX, H - 14);
+        ctx.textAlign = 'left'; ctx.fillText('400TX · ' + num, padX, 27);
+        ctx.textAlign = 'right'; ctx.fillText(cap.toUpperCase(), W - padX, H - 15);
       }
 
-      if (st === 'sparkle') {
-        ctx.lineWidth = 2;
-        ctx.strokeRect(22, 22, W - 44, H - 44);
-        const drawStar = (x, y, r) => {
-          ctx.beginPath();
-          for (let i = 0; i < 8; i++) {
-            const rad = i % 2 === 0 ? r : r * 0.28;
-            const ang = (Math.PI / 4) * i;
-            const px = x + Math.cos(ang) * rad, py = y + Math.sin(ang) * rad;
-            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-          }
-          ctx.closePath(); ctx.fill();
-        };
-        drawStar(36, 36, 15);
-        drawStar(W - 36, 36, 12);
-        drawStar(36, H - 36, 12);
-        drawStar(W - 36, H - 36, 15);
-        drawStar(W / 2, 22, 9);
-        drawStar(W / 2, H - 22, 9);
+      if (st === 'editorial') {
+        ctx.lineWidth = 2.5; ctx.strokeRect(18, 18, W - 36, H - 36);
+        ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.strokeRect(28, 28, W - 56, H - 56); ctx.globalAlpha = 1;
       }
 
-      if (st === 'cyber') {
-        ctx.lineWidth = 2.2;
-        const corners = [[18,18,1,1],[W-18,18,-1,1],[18,H-18,1,-1],[W-18,H-18,-1,-1]];
-        corners.forEach(([cx, cy, sx, sy]) => {
-          ctx.save(); ctx.translate(cx, cy); ctx.scale(sx, sy);
-          ctx.beginPath();
-          ctx.moveTo(0, 74); ctx.lineTo(0, 14); ctx.lineTo(14, 0); ctx.lineTo(74, 0);
-          ctx.moveTo(10, 48); ctx.quadraticCurveTo(10, 10, 48, 10);
-          ctx.moveTo(24, 24); ctx.lineTo(42, 42);
-          ctx.stroke();
-          ctx.beginPath(); ctx.arc(24, 24, 3.5, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
+      // ===================================================================
+      // TOGGLEABLE DECOR OVERLAYS
+      // ===================================================================
+      ctx.fillStyle = col; ctx.strokeStyle = col;
+      if (dec.stars) {
+        drawStar4(44, 44, 13);
+        drawStar4(W - 44, 44, 10);
+        drawStar4(44, H - 44, 10);
+        drawStar4(W - 44, H - 44, 13);
+        drawStar4(W - 62, 62, 5);
+        drawStar4(62, H - 62, 5);
+      }
+      if (dec.moon && st !== 'celestial') {
+        drawCrescent(W - 56, 56, 12, '#121215', col);
+        ctx.beginPath(); ctx.arc(56, 56, 6, 0, Math.PI * 2); ctx.fill();
+      }
+      if (dec.corners) {
+        [[W/2, 22], [W/2, H - 22], [22, H/2], [W - 22, H/2]].forEach(([dx, dy]) => {
+          ctx.beginPath(); ctx.moveTo(dx, dy - 7); ctx.lineTo(dx + 5, dy); ctx.lineTo(dx, dy + 7); ctx.lineTo(dx - 5, dy); ctx.closePath(); ctx.fill();
         });
-        ctx.globalAlpha = 0.45; ctx.lineWidth = 1;
-        ctx.strokeRect(18, 18, W - 36, H - 36);
-        ctx.globalAlpha = 1;
-      }
-
-      if (st === 'vignette') {
-        ctx.lineWidth = 10;
-        ctx.globalAlpha = 0.35;
-        ctx.strokeRect(5, 5, W - 10, H - 10);
-        ctx.globalAlpha = 0.85;
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(18, 18, W - 36, H - 36);
-        ctx.globalAlpha = 1;
       }
     }
 
@@ -1199,27 +1322,33 @@
       document.querySelectorAll('#frameStyleStrip .tpl-chip').forEach(x => x.classList.remove('active'));
       b.classList.add('active'); frameState.style = b.dataset.fr; drawFrame();
     }));
+    document.querySelectorAll('#decorStrip .tpl-chip').forEach(b => b.addEventListener('click', () => {
+      b.classList.toggle('active');
+      frameState.decor[b.dataset.dec] = b.classList.contains('active');
+      drawFrame();
+    }));
     document.querySelectorAll('#swatchRow .swatch').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#swatchRow .swatch').forEach(x => x.classList.remove('active'));
       b.classList.add('active'); frameState.color = b.dataset.col; drawFrame();
     }));
     $('rZoom').addEventListener('input', () => { frameState.zoom = Number($('rZoom').value); $('zoomVal').textContent = frameState.zoom + '%'; drawFrame(); });
+    $('rOffsetX').addEventListener('input', () => { frameState.offsetX = Number($('rOffsetX').value); drawFrame(); });
     $('rOffsetY').addEventListener('input', () => { frameState.offsetY = Number($('rOffsetY').value); drawFrame(); });
+    $('fNumeral').addEventListener('input', () => { frameState.numeral = $('fNumeral').value; drawFrame(); });
     $('fCaption').addEventListener('input', () => { frameState.caption = $('fCaption').value; drawFrame(); });
 
     function exportFramedPng() {
       drawFrame();
       canvas.toBlob(blob => {
         const fname = (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_framed.png';
-        downloadBlob(blob, fname, 'image/png');
-        toast('Exported Framed PNG!');
+        downloadBlob(blob, fname, 'image/png'); toast('Exported Framed PNG!');
       }, 'image/png');
     }
     $('btnDownloadFrame').addEventListener('click', exportFramedPng);
     $('doExportAvatar').addEventListener('click', exportFramedPng);
 
     // =========================================================================
-    // SONA LOREBOOK EDITOR (@yhul TEMPLATE + CUSTOM)
+    // LOREBOOK EDITOR (USER-CHOSEN: CREATE NEW OR @yhul TEMPLATE)
     // =========================================================================
     function normalizeEntry(x, i) {
       return {
@@ -1251,12 +1380,10 @@
 
     function renderLorebook() {
       const host = $('lbList');
+      const hasEntries = lbEntries.length > 0;
+      $('lbEmptyChooser').classList.toggle('hidden', hasEntries);
+      $('lbActiveBar').classList.toggle('hidden', !hasEntries);
       host.innerHTML = '';
-      if (!lbEntries.length) {
-        host.innerHTML = `<div style="text-align:center;padding:24px 12px;color:var(--ink-3);font-size:12.5px;">No lorebook entries yet. Tap <strong>★ @yhul Template</strong> to start with the Simple Sona Lorebook, or <strong>+ Add Entry</strong> to build your own.</div>`;
-        updateSonaStats();
-        return;
-      }
 
       lbEntries.forEach((e, idx) => {
         const stateCls = e.disable ? 'is-off' : (e.constant ? 'is-blue' : 'is-green');
@@ -1274,7 +1401,7 @@
               </div>
             </div>
             <div class="lb-sum-actions">
-              <button type="button" class="btn xs lb-dup" title="Duplicate entry">❐</button>
+              <button type="button" class="btn xs lb-dup" title="Duplicate">❐</button>
               <button type="button" class="btn xs lb-up" title="Move up" ${idx === 0 ? 'disabled style="opacity:0.35"' : ''}>↑</button>
               <button type="button" class="btn xs lb-dn" title="Move down" ${idx === lbEntries.length - 1 ? 'disabled style="opacity:0.35"' : ''}>↓</button>
               <button type="button" class="btn xs danger lb-rm" title="Delete">✕</button>
@@ -1282,14 +1409,10 @@
           </summary>
 
           <div class="lb-body">
-            <div style="margin-bottom:9px;">
-              <span class="sub-label">Title / Comment</span>
-              <input class="input l-title" value="${escHtml(e.comment)}" />
-            </div>
-
+            <div style="margin-bottom:9px;"><span class="sub-label">Title / Comment</span><input class="input l-title" value="${escHtml(e.comment)}" /></div>
             <div class="grid-2" style="margin-bottom:9px;">
               <div>
-                <span class="sub-label">Mode (Blue / Green)</span>
+                <span class="sub-label">Mode</span>
                 <select class="select l-mode">
                   <option value="blue" ${e.constant ? 'selected' : ''}>Blue — Always On</option>
                   <option value="green" ${!e.constant ? 'selected' : ''}>Green — Keyword</option>
@@ -1303,23 +1426,14 @@
                 </select>
               </div>
             </div>
-
-            <div style="margin-bottom:9px;">
-              <span class="sub-label">Primary Keys (comma-separated)</span>
-              <input class="input mono l-keys" value="${escHtml(e.key.join(', '))}" placeholder="${e.constant ? 'Ignored when Blue (Always On)' : 'Name, nickname, place...'}" />
-            </div>
-
+            <div style="margin-bottom:9px;"><span class="sub-label">Primary Keys (comma-separated)</span><input class="input mono l-keys" value="${escHtml(e.key.join(', '))}" placeholder="${e.constant ? 'Ignored when Blue' : 'Name, nickname, place...'}" /></div>
             <div style="margin-bottom:6px;">
-              <div class="field-top" style="margin-bottom:4px;">
-                <span class="sub-label" style="margin:0;">Content</span>
-                <span style="font-family:var(--mono);font-size:11px;color:var(--ink-2);" class="l-tok"># ${estTok(e.content)} tok</span>
-              </div>
+              <div class="field-top" style="margin-bottom:4px;"><span class="sub-label" style="margin:0;">Content</span><span style="font-family:var(--mono);font-size:11px;color:var(--ink-2);" class="l-tok"># ${estTok(e.content)} tok</span></div>
               <div class="editor-box">
-                <textarea class="textarea sans l-content" style="min-height:110px;">${escHtml(e.content)}</textarea>
+                <textarea class="textarea sans l-content" style="min-height:105px;">${escHtml(e.content)}</textarea>
                 <button type="button" class="expand-btn l-exp" title="Fullscreen">⤢</button>
               </div>
             </div>
-
             <details class="lb-sec">
               <summary><span>Advanced (Order, Depth, Sticky, Recursion)</span><span style="color:var(--ink-2);font-size:11px;">Order ${e.order}</span></summary>
               <div class="lb-sec-body">
@@ -1345,26 +1459,11 @@
           ev.preventDefault(); ev.stopPropagation();
           const copy = JSON.parse(JSON.stringify(e));
           copy.comment = copy.comment.replace(/\s*—\s*COPY ME.*$/i, ' — New');
-          copy.disable = false;
-          lbEntries.splice(idx + 1, 0, copy);
-          renderLorebook(); toast('Duplicated & enabled entry!');
+          copy.disable = false; lbEntries.splice(idx + 1, 0, copy); renderLorebook(); toast('Duplicated & enabled!');
         });
-        det.querySelector('.lb-up').addEventListener('click', ev => {
-          ev.preventDefault(); ev.stopPropagation();
-          if (idx === 0) return;
-          [lbEntries[idx - 1], lbEntries[idx]] = [lbEntries[idx], lbEntries[idx - 1]];
-          renderLorebook();
-        });
-        det.querySelector('.lb-dn').addEventListener('click', ev => {
-          ev.preventDefault(); ev.stopPropagation();
-          if (idx >= lbEntries.length - 1) return;
-          [lbEntries[idx + 1], lbEntries[idx]] = [lbEntries[idx], lbEntries[idx + 1]];
-          renderLorebook();
-        });
-        det.querySelector('.lb-rm').addEventListener('click', ev => {
-          ev.preventDefault(); ev.stopPropagation();
-          lbEntries.splice(idx, 1); renderLorebook();
-        });
+        det.querySelector('.lb-up').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (idx === 0) return; [lbEntries[idx - 1], lbEntries[idx]] = [lbEntries[idx], lbEntries[idx - 1]]; renderLorebook(); });
+        det.querySelector('.lb-dn').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (idx >= lbEntries.length - 1) return; [lbEntries[idx + 1], lbEntries[idx]] = [lbEntries[idx], lbEntries[idx + 1]]; renderLorebook(); });
+        det.querySelector('.lb-rm').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); lbEntries.splice(idx, 1); renderLorebook(); });
 
         det.querySelector('.l-title').addEventListener('input', ev => { e.comment = ev.target.value; det.querySelector('.lb-sum-title').textContent = e.comment; });
         det.querySelector('.l-mode').addEventListener('change', ev => { e.constant = ev.target.value === 'blue'; renderLorebook(); });
@@ -1388,17 +1487,20 @@
       updateSonaStats();
     }
 
-    $('btnLoadYhul').addEventListener('click', () => {
+    function loadYhul() {
       if (lbEntries.length && !confirm('Replace current lorebook with @yhul Simple Sona Lorebook template?')) return;
       lbEntries = Object.values(YHUL_TEMPLATE.entries).map(normalizeEntry);
-      renderLorebook();
-      toast('Loaded @yhul Simple Sona Lorebook!');
-    });
+      renderLorebook(); toast('Loaded @yhul Template!');
+    }
+    $('chooseYhulBtn').addEventListener('click', loadYhul);
+    $('btnSwitchYhul').addEventListener('click', loadYhul);
 
-    $('btnNewLbEntry').addEventListener('click', () => {
+    function addBlankEntry() {
       lbEntries.push(normalizeEntry({ comment: 'New Sona Entry', constant: false, order: 50, matchWholeWords: true }, lbEntries.length));
       renderLorebook();
-    });
+    }
+    $('chooseBlankBtn').addEventListener('click', addBlankEntry);
+    $('btnNewLbEntry').addEventListener('click', addBlankEntry);
 
     $('btnAttachLb').addEventListener('click', () => $('importLoreFile').click());
     $('importLoreFile').addEventListener('change', e => {
@@ -1408,15 +1510,13 @@
         try {
           const d = JSON.parse(ev.target.result);
           const raw = Array.isArray(d?.entries) ? d.entries : (d?.entries ? Object.values(d.entries) : (Array.isArray(d) ? d : []));
-          lbEntries = raw.map(normalizeEntry);
-          renderLorebook(); toast(`Attached ${lbEntries.length} entries!`);
+          lbEntries = raw.map(normalizeEntry); renderLorebook(); toast(`Attached ${lbEntries.length} entries!`);
         } catch (err) { alert('Invalid JSON: ' + err.message); }
       };
       r.readAsText(f); e.target.value = '';
     });
 
     $('btnClearLb').addEventListener('click', () => {
-      if (!lbEntries.length) return;
       if (!confirm('Clear all lorebook entries?')) return;
       lbEntries = []; renderLorebook(); toast('Lorebook cleared');
     });
@@ -1439,8 +1539,7 @@
           delay: Number(e.delay ?? 0), displayIndex: i
         };
       });
-      const fname = (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_lorebook.json';
-      downloadBlob(JSON.stringify(out, null, 2), fname, 'application/json');
+      downloadBlob(JSON.stringify(out, null, 2), (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_lorebook.json', 'application/json');
       toast('Exported Sona Lorebook JSON!');
     }
     $('btnExportLb').addEventListener('click', exportLorebookJson);
@@ -1456,21 +1555,13 @@
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     }
 
-    function copySonaText() {
-      navigator.clipboard.writeText(sona.description || '').then(() => toast('Copied Sona text!'));
-    }
+    const copySonaText = () => navigator.clipboard.writeText(sona.description || '').then(() => toast('Copied Sona text!'));
     $('btnCopySona').addEventListener('click', copySonaText);
     $('doCopyMd').addEventListener('click', copySonaText);
 
     $('doExportSonaJson').addEventListener('click', () => {
-      const payload = {
-        name: sona.name || 'Untitled Sona',
-        pronouns: sona.pronouns || '',
-        description: sona.description || '',
-        lorebook: { entries: lbEntries }
-      };
-      const fname = (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_persona.json';
-      downloadBlob(JSON.stringify(payload, null, 2), fname, 'application/json');
+      const payload = { name: sona.name || 'Untitled Sona', pronouns: sona.pronouns, description: sona.description || '', lorebook: { entries: lbEntries } };
+      downloadBlob(JSON.stringify(payload, null, 2), (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_persona.json', 'application/json');
       toast('Exported Sona JSON!');
     });
 
@@ -1482,16 +1573,15 @@
         try {
           const d = JSON.parse(ev.target.result);
           sona.name = d.name || '';
-          sona.pronouns = d.pronouns || '';
+          if (d.pronouns && typeof d.pronouns === 'object') sona.pronouns = { ...PRO_PRESETS.she, ...d.pronouns };
           sona.description = d.description || '';
-          $('hdrNameIn').value = sona.name;
-          $('hdrProIn').value = sona.pronouns;
-          $('fSonaDesc').value = sona.description;
+          $('hdrNameIn').value = sona.name; $('fSonaDesc').value = sona.description;
+          $('pSub').value = sona.pronouns.sub; $('pObj').value = sona.pronouns.obj; $('pPos').value = sona.pronouns.pos; $('pPosP').value = sona.pronouns.posP; $('pRef').value = sona.pronouns.ref;
           if (d.lorebook?.entries) {
             const raw = Array.isArray(d.lorebook.entries) ? d.lorebook.entries : Object.values(d.lorebook.entries);
             lbEntries = raw.map(normalizeEntry);
           }
-          renderLorebook(); updateSonaStats(); drawFrame();
+          updatePronounUI(); renderLorebook(); updateSonaStats(); drawFrame();
           toast('Imported Sona JSON!');
         } catch (err) { alert('Invalid Sona JSON: ' + err.message); }
       };
@@ -1500,18 +1590,17 @@
 
     $('doReset').addEventListener('click', () => {
       if (!confirm('Reset Sona, Frame & Lorebook?')) return;
-      sona = { name: '', pronouns: '', description: '' };
+      sona = { name: '', description: '', pronouns: { ...PRO_PRESETS.she } };
       lbEntries = []; avatarImgObj = null;
-      $('hdrNameIn').value = ''; $('hdrProIn').value = ''; $('fSonaDesc').value = '';
+      $('hdrNameIn').value = ''; $('fSonaDesc').value = '';
       $('avatarBtn').classList.remove('has-img'); $('hdrAvatarImg').src = '';
-      renderLorebook(); updateSonaStats(); drawFrame(); toast('Reset complete');
+      updatePronounUI(); renderLorebook(); updateSonaStats(); drawFrame(); toast('Reset complete');
     });
 
-    // Init with @yhul template pre-loaded so users immediately see how it works!
-    lbEntries = Object.values(YHUL_TEMPLATE.entries).map(normalizeEntry);
+    updatePronounUI();
     renderLorebook();
     updateSonaStats();
     drawFrame();
   </script>
 </body>
-</html>
+              </html>
