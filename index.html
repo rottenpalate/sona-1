@@ -481,10 +481,11 @@
             <button type="button" class="icon-btn primary" id="btnExportMenu">Export ▾</button>
             <div class="dropdown" id="exportDropdown">
               <button type="button" id="doExportLumi"><span>Lumiverse Persona</span><span style="opacity:0.55;font-size:10px;">LUMI</span></button>
-              <button type="button" id="doExportST"><span>SillyTavern Restore</span><span style="opacity:0.55;font-size:10px;">ST</span></button>
+              <button type="button" id="doExportSTCard"><span>ST PNG Card (w/ Pic+LB)</span><span style="opacity:0.55;font-size:10px;">PNG</span></button>
+              <button type="button" id="doExportST"><span>ST Restore JSON</span><span style="opacity:0.55;font-size:10px;">JSON</span></button>
               <button type="button" id="doCopyMd"><span>Copy Sona Text</span><span style="opacity:0.55;font-size:10px;">MD</span></button>
               <hr />
-              <button type="button" id="doExportAvatar"><span>Export Framed Avatar</span><span style="opacity:0.55;font-size:10px;">PNG</span></button>
+              <button type="button" id="doExportAvatar"><span>Export Framed Image</span><span style="opacity:0.55;font-size:10px;">PNG</span></button>
               <button type="button" id="doExportLore"><span>Export Sona Lorebook</span><span style="opacity:0.55;font-size:10px;">.json</span></button>
               <hr />
               <button type="button" id="doToggleTheme"><span>Switch Theme</span><span id="themeIcon">☀</span></button>
@@ -593,7 +594,8 @@
           <canvas id="frameCanvas" width="800" height="1200"></canvas>
           <div class="btn-row">
             <button type="button" class="btn sm primary" id="btnPickImg">📷 Upload Picture</button>
-            <button type="button" class="btn sm" id="btnDownloadFrame">⬇ Export Framed PNG</button>
+            <button type="button" class="btn sm" id="btnDownloadFrame">⬇ Framed PNG</button>
+            <button type="button" class="btn sm" id="btnDownloadSTCard" title="Exports Framed PNG with Sona + Lorebook embedded for ST Convert to Persona">✦ ST Card PNG</button>
           </div>
         </div>
 
@@ -607,18 +609,19 @@
             </div>
           </div>
 
-          <span class="sub-label">Aesthetic & Editorial</span>
+          <span class="sub-label">Transparent Overlays & Aesthetic</span>
           <div class="chip-strip" id="frameStyleStripA" style="margin-bottom:8px;">
+            <button type="button" class="tpl-chip active" data-fr="starlight">✦ Starlight Chain</button>
+            <button type="button" class="tpl-chip" data-fr="lunar">☾ Lunar Phases</button>
+            <button type="button" class="tpl-chip" data-fr="mirror">🪞 Baroque Mirror</button>
             <button type="button" class="tpl-chip" data-fr="polaroid">📷 Polaroid</button>
             <button type="button" class="tpl-chip" data-fr="film">🎞 35mm Photoroll</button>
-            <button type="button" class="tpl-chip" data-fr="cyber">⚔ Cybersigilism</button>
-            <button type="button" class="tpl-chip" data-fr="elegant">✧ Elegant Frame</button>
             <button type="button" class="tpl-chip" data-fr="none">Clean</button>
           </div>
 
-          <span class="sub-label">Tarot & Mystical</span>
+          <span class="sub-label">Tarot Cards</span>
           <div class="chip-strip" id="frameStyleStripB" style="margin-bottom:10px;">
-            <button type="button" class="tpl-chip active" data-fr="baroque">✦ Baroque Ribbon</button>
+            <button type="button" class="tpl-chip" data-fr="baroque">✦ Baroque Ribbon</button>
             <button type="button" class="tpl-chip" data-fr="deco">❖ Art Deco</button>
             <button type="button" class="tpl-chip" data-fr="arcana">☾ Classic Arcana</button>
             <button type="button" class="tpl-chip" data-fr="rope">✧ Mystic Rope</button>
@@ -647,7 +650,7 @@
             </div>
             <div id="titleFieldWrap" style="grid-column: span 2;">
               <span class="sub-label">Title / Caption (leave blank to hide)</span>
-              <input id="fTarotTitle" class="input" value="THE MOON" placeholder="Title, caption, or Sona name..." />
+              <input id="fTarotTitle" class="input" value="" placeholder="Optional title / caption (blank = clean)" />
             </div>
           </div>
           <div style="margin-bottom:12px;">
@@ -657,7 +660,7 @@
 
           <span class="sub-label">Decor Overlays</span>
           <div class="chip-strip" id="decorStrip">
-            <button type="button" class="tpl-chip active" data-dec="stars">✦ Corner Stars</button>
+            <button type="button" class="tpl-chip" data-dec="stars">✦ Extra Stars</button>
             <button type="button" class="tpl-chip active" data-dec="vignette">◐ Soft Vignette</button>
             <button type="button" class="tpl-chip" data-dec="grain">░ Paper Grain</button>
           </div>
@@ -666,8 +669,8 @@
             <div>
               <span class="sub-label">Border / Matte Color</span>
               <div class="swatch-row" id="bgSwatchRow">
-                <button type="button" class="swatch active" data-bg="#F4EFE6" style="background:#F4EFE6" title="Warm Parchment"></button>
-                <button type="button" class="swatch" data-bg="#141417" style="background:#141417" title="Obsidian"></button>
+                <button type="button" class="swatch" data-bg="#F4EFE6" style="background:#F4EFE6" title="Warm Parchment"></button>
+                <button type="button" class="swatch active" data-bg="#141417" style="background:#141417" title="Obsidian"></button>
                 <button type="button" class="swatch" data-bg="#151D2E" style="background:#151D2E" title="Midnight Navy"></button>
                 <button type="button" class="swatch" data-bg="#28161C" style="background:#28161C" title="Velvet Wine"></button>
                 <button type="button" class="swatch" data-bg="#16211B" style="background:#16211B" title="Deep Forest"></button>
@@ -677,9 +680,9 @@
             <div>
               <span class="sub-label">Line / Gold Ink Color</span>
               <div class="swatch-row" id="inkSwatchRow">
-                <button type="button" class="swatch active" data-col="#8A7254" style="background:#8A7254" title="Antique Bronze"></button>
+                <button type="button" class="swatch" data-col="#8A7254" style="background:#8A7254" title="Antique Bronze"></button>
                 <button type="button" class="swatch" data-col="#D8C39A" style="background:#D8C39A" title="Tarot Gold"></button>
-                <button type="button" class="swatch" data-col="#F3EFE6" style="background:#F3EFE6" title="Ivory White"></button>
+                <button type="button" class="swatch active" data-col="#F3EFE6" style="background:#F3EFE6" title="Ivory White"></button>
                 <button type="button" class="swatch" data-col="#C8D2DC" style="background:#C8D2DC" title="Chrome Silver"></button>
                 <button type="button" class="swatch" data-col="#254C96" style="background:#254C96" title="Cobalt Ink"></button>
                 <button type="button" class="swatch" data-col="#9E3B36" style="background:#9E3B36" title="Crimson"></button>
@@ -795,16 +798,16 @@
     let avatarImgObj = null;
     let frameState = {
       ratio: 'portrait',
-      style: 'baroque',
-      bgColor: '#F4EFE6',
-      inkColor: '#8A7254',
+      style: 'starlight',
+      bgColor: '#141417',
+      inkColor: '#F3EFE6',
       zoom: 100,
       offsetX: 0,
       offsetY: 0,
       numeral: 'XVIII',
-      title: 'THE MOON',
+      title: '',
       subtitle: '',
-      decor: { stars: true, vignette: true, grain: false }
+      decor: { stars: false, vignette: true, grain: false }
     };
 
     const $ = id => document.getElementById(id);
@@ -1057,8 +1060,7 @@
       else if (st === 'medallion') { vx = 112; vy = 54; vw = W - 224; vh = H - 224; }
       else if (st === 'polaroid')  { vx = 48; vy = 48; vw = W - 96; vh = H - 216; }
       else if (st === 'film')      { vx = 72; vy = 56; vw = W - 144; vh = H - 112; }
-      else if (st === 'cyber')     { vx = 30; vy = 30; vw = W - 60; vh = H - 60; }
-      else if (st === 'elegant')   { vx = 44; vy = 44; vw = W - 88; vh = H - 88; }
+      else if (st === 'mirror')    { vx = 105; vy = 105; vw = W - 210; vh = H - 210; }
 
       // Clip & Draw Artwork
       ctx.save();
@@ -1081,6 +1083,8 @@
         ctx.closePath();
       } else if (st === 'arcana') {
         ctx.roundRect(vx, vy, vw, vh, 18);
+      } else if (st === 'mirror') {
+        ctx.ellipse(W/2, H/2, vw/2, vh/2, 0, 0, Math.PI * 2);
       } else {
         ctx.rect(vx, vy, vw, vh);
       }
@@ -1421,123 +1425,261 @@
       }
 
       // ===================================================================
-      // 8. CYBERSIGILISM (Sharp Chrome Thorn Filigree & Gothic Cross-Stars)
+      // 8. STARLIGHT CHAIN — TRANSPARENT OVERLAY ON FULL-BLEED PHOTO (Ref 3)
       // ===================================================================
-      if (st === 'cyber') {
+      if (st === 'starlight') {
+        ctx.save();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
+        // Soft drop shadow so thin overlay always pops over any photo
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 10;
 
-        // Hairline outer & inner chrome rails
-        ctx.globalAlpha = 0.45;
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(vx, vy, vw, vh);
-        ctx.globalAlpha = 1;
+        const mX = 52, mY = 48;
 
-        // Sweeping sharp cybersigil thorn clusters in all 4 corners
-        [[vx, vy, 1, 1], [vx + vw, vy, -1, 1], [vx, vy + vh, 1, -1], [vx + vw, vy + vh, -1, -1]].forEach(([cx, cy, sx, sy]) => {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.scale(sx, sy);
-
-          // Primary spiked thorn sweep along top & side
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(-4, 150);
-          ctx.bezierCurveTo(6, 75, 10, 26, 26, 26);
-          ctx.bezierCurveTo(26, 10, 75, 6, 150, -4);
-          ctx.stroke();
-
-          // Secondary inner tendril curving inward + sharp barb
+        // Top & Bottom hairline rules with 3 interlocking hollow diamonds in center
+        [mY, H - mY].forEach(ly => {
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(14, 104);
-          ctx.quadraticCurveTo(28, 42, 62, 62);
-          ctx.quadraticCurveTo(42, 28, 104, 14);
+          ctx.moveTo(160, ly); ctx.lineTo(W/2 - 42, ly);
+          ctx.moveTo(W/2 + 42, ly); ctx.lineTo(W - 160, ly);
           ctx.stroke();
 
-          // Diagonal cyber needle piercing corner
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.moveTo(-8, -8);
-          ctx.lineTo(74, 74);
-          ctx.stroke();
-
-          // Sharp needle star at intersection
-          drawStar4(34, 34, 14);
-          drawStar4(74, 74, 7);
-          ctx.restore();
+          // 3 overlapping hollow diamonds
+          [-18, 0, 18].forEach(ox => {
+            const dx = W/2 + ox, r = ox === 0 ? 18 : 14;
+            ctx.beginPath();
+            ctx.moveTo(dx, ly - r); ctx.lineTo(dx + r, ly);
+            ctx.lineTo(dx, ly + r); ctx.lineTo(dx - r, ly);
+            ctx.closePath(); ctx.stroke();
+          });
         });
 
-        // Top & bottom center gothic needle sigil
-        [vy, vy + vh].forEach((my, idx) => {
-          const dir = idx === 0 ? 1 : -1;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(W/2 - 90, my);
-          ctx.quadraticCurveTo(W/2 - 22, my + 12 * dir, W/2, my + 24 * dir);
-          ctx.quadraticCurveTo(W/2 + 22, my + 12 * dir, W/2 + 90, my);
-          ctx.stroke();
-          drawStar4(W/2, my + 12 * dir, 12);
-        });
-
-        // Optional sleek translucent title pill at bottom
-        if (title) {
-          const tw = Math.min(vw - 120, Math.max(220, title.length * 20 + 64));
-          ctx.fillStyle = 'rgba(12, 12, 16, 0.72)';
-          ctx.beginPath(); ctx.roundRect(W/2 - tw/2, vy + vh - 68, tw, 40, 20); ctx.fill();
-          ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.stroke();
-          ctx.fillStyle = ink;
-          ctx.font = '600 18px "Cinzel", Georgia, serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(title.toUpperCase().split('').join(' '), W/2, vy + vh - 42);
+        // Left & Right graduated vertical diamond chains
+        const chainTop = Math.round(H * 0.27);
+        const chainBot = Math.round(H * 0.73);
+        const count = frameState.ratio === 'portrait' ? 23 : 15;
+        for (let i = 0; i < count; i++) {
+          const t = count === 1 ? 0.5 : i / (count - 1);
+          const cy = chainTop + t * (chainBot - chainTop);
+          // Bell curve sizing: tiny at ends, fuller in center
+          const size = 3.5 + Math.sin(t * Math.PI) * 7.5;
+          [mX, W - mX].forEach(cx => {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - size); ctx.lineTo(cx + size * 0.85, cy);
+            ctx.lineTo(cx, cy + size); ctx.lineTo(cx - size * 0.85, cy);
+            ctx.closePath(); ctx.fill();
+          });
         }
+
+        // Helper for elongated needle star (top-right & bottom-left)
+        const drawNeedleStar = (cx, cy, tailDir) => {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - (tailDir < 0 ? 128 : 34));
+          ctx.quadraticCurveTo(cx + 3, cy - 8, cx + 32, cy);
+          ctx.quadraticCurveTo(cx + 3, cy + 8, cx, cy + (tailDir > 0 ? 128 : 34));
+          ctx.quadraticCurveTo(cx - 3, cy + 8, cx - 32, cy);
+          ctx.quadraticCurveTo(cx - 3, cy - 8, cx, cy - (tailDir < 0 ? 128 : 34));
+          ctx.closePath(); ctx.fill();
+        };
+
+        // Top-right downward needle star + Bottom-left upward needle star
+        drawNeedleStar(W - mX, mY + 42, 1);
+        drawNeedleStar(mX, H - mY - 42, -1);
+
+        // Helper for asymmetric 3-star sparkle cluster (top-left & bottom-right)
+        const drawCluster = (cx, cy, flip) => {
+          drawStar4(cx, cy, 34);
+          drawStar4(cx + 32 * flip, cy - 42 * flip, 12);
+          drawStar4(cx - 4 * flip, cy + 50 * flip, 18);
+        };
+        drawCluster(mX + 12, mY + 62, 1);
+        drawCluster(W - mX - 12, H - mY - 62, -1);
+
+        // Optional clean floating caption if user typed one
+        if (title) {
+          ctx.font = '600 22px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title.toUpperCase().split('').join(' '), W/2, H - mY - 26);
+        }
+        ctx.restore();
       }
 
       // ===================================================================
-      // 9. ELEGANT EDITORIAL FRAME (Refined Double Hairline + Diamond Plaque)
+      // 9. LUNAR PHASES — TRANSPARENT CELESTIAL OVERLAY (Ref 2)
       // ===================================================================
-      if (st === 'elegant') {
+      if (st === 'lunar') {
+        ctx.save();
+        ctx.strokeStyle = ink;
+        ctx.fillStyle = ink;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+        ctx.shadowBlur = 10;
+
+        const m = 42;
+        const n = 56; // concave corner cut
+
+        // Outer concave notched double hairline
+        const drawNotchedRect = (x, y, w, h, rad) => {
+          ctx.beginPath();
+          ctx.moveTo(x + rad, y); ctx.lineTo(x + w - rad, y);
+          ctx.arc(x + w, y, rad, Math.PI, Math.PI / 2, true);
+          ctx.lineTo(x + w, y + h - rad);
+          ctx.arc(x + w, y + h, rad, -Math.PI / 2, Math.PI, true);
+          ctx.lineTo(x + rad, y + h);
+          ctx.arc(x, y + h, rad, 0, -Math.PI / 2, true);
+          ctx.lineTo(x, y + rad);
+          ctx.arc(x, y, rad, Math.PI / 2, 0, true);
+          ctx.closePath(); ctx.stroke();
+        };
+        ctx.lineWidth = 2.2; drawNotchedRect(m, m, W - m*2, H - m*2, n);
+        ctx.lineWidth = 1.1; ctx.globalAlpha = 0.72; drawNotchedRect(m + 9, m + 9, W - (m+9)*2, H - (m+9)*2, n - 4); ctx.globalAlpha = 1;
+
+        // Inner arched pill double-hairline (sitting right over photo!)
+        const ax = m + 36, ay = m + 28, aw = W - (m + 36)*2, ah = H - (m + 28)*2;
+        const ar = Math.min(aw / 2.2, 240);
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(ax, ay, aw, ah, ar); ctx.stroke();
+        ctx.lineWidth = 1; ctx.globalAlpha = 0.65;
+        ctx.beginPath(); ctx.roundRect(ax + 10, ay + 10, aw - 20, ah - 20, ar - 8); ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // 4 Corner 8-point starbursts
+        [[m + 14, m + 14], [W - m - 14, m + 14], [m + 14, H - m - 14], [W - m - 14, H - m - 14]].forEach(([sx, sy]) => {
+          drawStar8(sx, sy, 26, 6);
+        });
+
+        // Side vertical bead & star ornaments
+        [m + 16, W - m - 16].forEach(sx => {
+          drawStar8(sx, H/2, 14, 4);
+          [-34, 34].forEach(dy => { ctx.beginPath(); ctx.arc(sx, H/2 + dy, 9, 0, Math.PI*2); ctx.fill(); });
+          [-56, 56].forEach(dy => { ctx.beginPath(); ctx.arc(sx, H/2 + dy, 4.5, 0, Math.PI*2); ctx.fill(); });
+        });
+
+        // 7-Phase Moon Sequence at Top & Bottom + Center Star + Cloud Scrolls
+        const drawMoonRow = (cy, flip) => {
+          // Center full moon
+          ctx.beginPath(); ctx.arc(W/2, cy, 17, 0, Math.PI*2); ctx.fill();
+          // Waxing & waning phases
+          const phases = [
+            { dx: -38, r: 14, cut: -7 }, { dx: 38, r: 14, cut: 7 },
+            { dx: -68, r: 12, cut: -11 }, { dx: 68, r: 12, cut: 11 },
+            { dx: -94, r: 10, cut: -13 }, { dx: 94, r: 10, cut: 13 }
+          ];
+          phases.forEach(p => {
+            ctx.save();
+            ctx.beginPath(); ctx.arc(W/2 + p.dx, cy, p.r, 0, Math.PI*2); ctx.clip();
+            ctx.fillStyle = ink; ctx.fillRect(W/2 + p.dx - p.r, cy - p.r, p.r*2, p.r*2);
+            // Carve shadow crescent using destination-out isn't good over photo, so draw hollow arc instead
+            ctx.restore();
+            ctx.beginPath();
+            const startA = p.dx < 0 ? -Math.PI/2 : Math.PI/2;
+            const endA = p.dx < 0 ? Math.PI/2 : -Math.PI/2;
+            ctx.arc(W/2 + p.dx, cy, p.r, startA, endA, false);
+            ctx.fill();
+          });
+          // Star directly under/over full moon
+          drawStar8(W/2, cy + 40 * flip, 16, 4.5);
+
+          // Delicate swirling cloud scrolls flanking the star
+          [-1, 1].forEach(dir => {
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(W/2 + 24*dir, cy + 44*flip);
+            ctx.bezierCurveTo(W/2 + 54*dir, cy + 56*flip, W/2 + 78*dir, cy + 20*flip, W/2 + 108*dir, cy + 36*flip);
+            ctx.bezierCurveTo(W/2 + 132*dir, cy + 48*flip, W/2 + 148*dir, cy + 22*flip, W/2 + 168*dir, cy + 40*flip);
+            ctx.stroke();
+          });
+
+          // Tiny constellation dots
+          [[-140, 12], [140, 12], [-180, 32], [180, 32], [-120, 56], [120, 56]].forEach(([dx, dy]) => {
+            ctx.beginPath(); ctx.arc(W/2 + dx, cy + dy * flip, 2.5, 0, Math.PI*2); ctx.fill();
+          });
+        };
+        drawMoonRow(ay + 34, 1);
+        drawMoonRow(ay + ah - 34, -1);
+
+        if (title) {
+          ctx.font = '600 22px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title.toUpperCase().split('').join(' '), W/2, ay + ah - 96);
+        }
+        ctx.restore();
+      }
+
+      // ===================================================================
+      // 10. BAROQUE OVAL MIRROR / CAMEO (Ref 1: 1000707918.jpg)
+      // ===================================================================
+      if (st === 'mirror') {
+        ctx.save();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
 
-        // Crisp double museum frame
-        ctx.lineWidth = 2.5; ctx.strokeRect(vx, vy, vw, vh);
-        ctx.lineWidth = 1; ctx.globalAlpha = 0.55; ctx.strokeRect(vx - 14, vy - 14, vw + 28, vh + 28); ctx.globalAlpha = 1;
+        const rx = vw / 2, ry = vh / 2, cx = W / 2, cy = H / 2;
 
-        // Delicate corner squares + filigree lines
-        [[vx, vy, 1, 1], [vx + vw, vy, -1, 1], [vx, vy + vh, 1, -1], [vx + vw, vy + vh, -1, -1]].forEach(([cx, cy, sx, sy]) => {
-          ctx.save(); ctx.translate(cx, cy); ctx.scale(sx, sy);
-          ctx.lineWidth = 2;
-          ctx.strokeRect(-14, -14, 14, 14);
-          ctx.beginPath(); ctx.arc(-7, -7, 2.5, 0, Math.PI * 2); ctx.fill();
+        // Multi-layered baroque oval rim
+        ctx.lineWidth = 12; ctx.beginPath(); ctx.ellipse(cx, cy, rx + 6, ry + 6, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(cx, cy, rx - 8, ry - 8, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, cy, rx + 22, ry + 22, 0, 0, Math.PI*2); ctx.stroke();
+
+        // Dotted beaded inner molding
+        ctx.save();
+        ctx.setLineDash([3, 9]); ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx - 15, ry - 15, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.restore();
+
+        // Rococo Crown & Base Acanthus Scrollwork
+        [-1, 1].forEach(vDir => {
+          const baseY = cy + vDir * (ry + 24);
+          ctx.save();
+          ctx.translate(cx, baseY);
+          ctx.scale(1, vDir);
+
+          // Central crest plume
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(0, 58); ctx.bezierCurveTo(-18, 28, -14, 0, 0, -10);
+          ctx.bezierCurveTo(14, 0, 18, 28, 0, 58); ctx.fill();
+
+          // Symmetrical curling rococo flourishes
+          [-1, 1].forEach(hDir => {
+            ctx.save(); ctx.scale(hDir, 1);
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(12, 6);
+            ctx.bezierCurveTo(38, 42, 78, 36, 92, 6);
+            ctx.bezierCurveTo(104, -18, 72, -30, 58, -8);
+            ctx.stroke();
+
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.moveTo(82, -10);
+            ctx.bezierCurveTo(128, 12, 162, -18, 178, -54);
+            ctx.stroke();
+
+            ctx.beginPath(); ctx.arc(58, -8, 6.5, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(136, -12, 5, 0, Math.PI*2); ctx.fill();
+            ctx.restore();
+          });
           ctx.restore();
         });
 
-        // Midpoint tiny diamonds
-        [[W/2, vy - 14], [W/2, vy + vh + 14], [vx - 14, H/2], [vx + vw + 14, H/2]].forEach(([dx, dy]) => {
-          ctx.beginPath(); ctx.moveTo(dx, dy - 7); ctx.lineTo(dx + 6, dy); ctx.lineTo(dx, dy + 7); ctx.lineTo(dx - 6, dy); ctx.closePath(); ctx.fill();
+        // Side rococo clasps
+        [-1, 1].forEach(hDir => {
+          const sx = cx + hDir * (rx + 24);
+          ctx.save(); ctx.translate(sx, cy); ctx.scale(hDir, 1);
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(-4, -56); ctx.bezierCurveTo(22, -32, 24, 32, -4, 56); ctx.stroke();
+          ctx.beginPath(); ctx.arc(14, 0, 8, 0, Math.PI*2); ctx.fill();
+          ctx.restore();
         });
 
-        // Minimal bottom editorial plaque
         if (title) {
-          const pw = Math.min(vw - 80, Math.max(250, title.length * 18 + 80));
-          const ph = sub ? 64 : 44;
-          const py = vy + vh - ph / 2;
-          ctx.fillStyle = bg;
-          ctx.fillRect(W/2 - pw/2, py, pw, ph);
-          ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
-          ctx.strokeRect(W/2 - pw/2, py, pw, ph);
-
-          ctx.fillStyle = ink; ctx.textAlign = 'center';
-          ctx.font = '600 22px "Newsreader", Georgia, serif';
-          ctx.fillText(title, W/2, py + (sub ? 30 : 29));
-          if (sub) {
-            ctx.globalAlpha = 0.72;
-            ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(sub.toUpperCase().split('').join(' '), W/2, py + 50);
-            ctx.globalAlpha = 1;
-          }
+          ctx.font = '600 24px "Cinzel", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(title.toUpperCase(), W/2, H - 22);
         }
+        ctx.restore();
       }
 
       // ===================================================================
@@ -1808,6 +1950,88 @@
       toast('Exported Lumiverse Persona JSON!');
     });
 
+    // 1.5. Export as V2 PNG Card (Framed Picture + Sona Description + Attached Lorebook!)
+    // Import into SillyTavern -> More... -> Convert to Persona to load Pic + Description together!
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+      return t;
+    })();
+    function crc32(bytes) { let c = 0xffffffff; for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+
+    function embedCharaInPng(pngBuf, cardObj) {
+      const view = new DataView(pngBuf), bytes = new Uint8Array(pngBuf);
+      const chunks = [bytes.slice(0, 8)];
+      let off = 8;
+      while (off < bytes.length) {
+        const len = view.getUint32(off);
+        const type = String.fromCharCode(bytes[off+4], bytes[off+5], bytes[off+6], bytes[off+7]);
+        const full = bytes.slice(off, off + 12 + len);
+        if (type === 'IEND') {
+          const jsonBytes = new TextEncoder().encode(JSON.stringify(cardObj));
+          let bin = ''; jsonBytes.forEach(b => bin += String.fromCharCode(b));
+          const kwBytes = new TextEncoder().encode('chara\0' + btoa(bin));
+          const typeBytes = new TextEncoder().encode('tEXt');
+          const crcIn = new Uint8Array(4 + kwBytes.length); crcIn.set(typeBytes, 0); crcIn.set(kwBytes, 4);
+          const out = new Uint8Array(12 + kwBytes.length), dv = new DataView(out.buffer);
+          dv.setUint32(0, kwBytes.length); out.set(typeBytes, 4); out.set(kwBytes, 8); dv.setUint32(8 + kwBytes.length, crc32(crcIn));
+          chunks.push(out);
+        }
+        chunks.push(full);
+        off += 12 + len;
+      }
+      const merged = new Uint8Array(chunks.reduce((a, c) => a + c.length, 0));
+      let pos = 0; chunks.forEach(c => { merged.set(c, pos); pos += c.length; });
+      return merged;
+    }
+
+    function exportSTPersonaPngCard() {
+      drawFrame();
+      const bookEntries = lbEntries.map((e, i) => ({
+        id: i, keys: e.key || [], secondary_keys: e.keysecondary || [],
+        comment: e.comment || '', content: e.content || '',
+        constant: Boolean(e.constant), selective: e.selective !== false,
+        insertion_order: Number(e.order ?? 50), enabled: !e.disable,
+        position: Number(e.position) === 0 ? 'before_char' : 'after_char',
+        extensions: {
+          position: Number(e.position ?? 1), depth: Number(e.depth ?? 4),
+          sticky: Number(e.sticky ?? 0), scan_depth: e.scanDepth ?? null,
+          prevent_recursion: Boolean(e.preventRecursion), exclude_recursion: Boolean(e.excludeRecursion),
+          match_whole_words: e.matchWholeWords !== false
+        }
+      }));
+      const v2Card = {
+        spec: 'chara_card_v2',
+        spec_version: '2.0',
+        data: {
+          name: sona.name.trim() || 'Untitled Sona',
+          description: sona.description || '',
+          personality: '',
+          scenario: '',
+          first_mes: '',
+          mes_example: '',
+          creator_notes: 'Created in Sona Studio. In SillyTavern, tap More... -> Convert to Persona to import Picture + Description together.',
+          tags: ['persona', 'sona'],
+          creator: '',
+          character_version: '1.0',
+          extensions: {
+            pronouns: sona.pronouns
+          },
+          character_book: bookEntries.length ? { name: (sona.name.trim() || 'Sona') + ' Lorebook', entries: bookEntries } : undefined
+        }
+      };
+      canvas.toBlob(blob => {
+        blob.arrayBuffer().then(buf => {
+          const outBytes = embedCharaInPng(buf, v2Card);
+          const fname = (sona.name || 'sona').replace(/[^a-z0-9_-]/gi, '_') + '_ST_persona_card.png';
+          downloadBlob(outBytes, fname, 'image/png');
+          toast('Exported ST PNG Card (Pic + Sona + LB)!');
+        });
+      }, 'image/png');
+    }
+    $('doExportSTCard').addEventListener('click', exportSTPersonaPngCard);
+    $('btnDownloadSTCard').addEventListener('click', exportSTPersonaPngCard);
+
     // 2. Native SillyTavern Persona Restore Export (Exact schema from personas_20261213.json)
     $('doExportST').addEventListener('click', () => {
       const cleanName = sona.name.trim() || 'User';
@@ -1888,4 +2112,4 @@
     drawFrame();
   </script>
 </body>
-  </html>
+</html>
